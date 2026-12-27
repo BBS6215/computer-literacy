@@ -77,10 +77,20 @@ async function verifyAnchor(page, id) {
 
 async function requireLocation(page, key, id) {
  await page.waitForURL(bookPath(key, id));
- await page.waitForFunction(id => {
-  const target = document.getElementById(id);
-  return target?.contains(document.activeElement);
- }, id, {timeout:5000});
+ // Focus can precede the final browser scroll and font layout on history traversal.
+ // Wait for both conditions; keep the viewport, outline and expansion checks intact.
+ await page.evaluate(() => document.fonts.ready.then(() => true));
+ try {
+  await page.waitForFunction(id => {
+   const target = document.getElementById(id);
+   if (!target?.contains(document.activeElement)) return false;
+   const rect = target.getBoundingClientRect();
+   return rect.bottom > 0 && rect.top >= -30 && rect.top < Math.min(innerHeight, 350);
+  }, id, {timeout:5000});
+ } catch (error) {
+  console.error('Unsettled anchor', id, await anchorDetails(page, id));
+  throw error;
+ }
  return verifyAnchor(page, id);
 }
 
