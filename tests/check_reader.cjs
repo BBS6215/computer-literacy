@@ -139,6 +139,29 @@ async function verifyRag(page) {
  assert.deepEqual(hrefs.sort(),expected.sort());
 }
 
+// With history.scrollRestoration=auto a back traversal can restore the
+// pre-click viewport after the reader has focused its deep link. Accept only
+// that measured location (with the search control in view) or the anchor.
+async function verifySearchReturn(page, key, id, previousY) {
+ await page.waitForURL(bookPath(key,id));
+ await page.waitForFunction(id=>document.getElementById(id)?.contains(document.activeElement),id);
+ await page.evaluate(async()=>{
+  await document.fonts.ready;
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+ });
+ const anchor=await anchorDetails(page,id);
+ const view=await page.evaluate(()=>{
+  const rect=document.getElementById('search-input').getBoundingClientRect();
+  return {mode:history.scrollRestoration, y:scrollY, inputVisible:rect.bottom>0 && rect.top<innerHeight};
+ });
+ assert(anchor.exists && anchor.focus && anchor.allDetailsOpen && anchor.outline,
+        'Lost returned bookmark: '+JSON.stringify(anchor));
+ if(anchor.visible) return 'chapter';
+ assert(view.mode==='auto' && Math.abs(view.y-previousY)<=2 && view.inputVisible,
+        'Unexpected return viewport: '+JSON.stringify({view,previousY,anchor}));
+ return 'search';
+}
+
 async function searchAlias(page, key, legacy, id, log, details) {
  await page.goto(bookPath(key, legacy));
  await page.waitForURL(bookPath(key, id));
@@ -155,10 +178,14 @@ async function searchAlias(page, key, legacy, id, log, details) {
  assert(details.status.includes('找到 '+ragTargets.length+' 处'));
  assert.equal(await page.locator('#search-results a').first().evaluate(a => a.href),
               bookPath('technology-reference','tech-rag'));
+ const first=page.locator('#search-results a').first();
+ await first.scrollIntoViewIfNeeded();
+ const previousY=await page.evaluate(()=>scrollY);
  await clickResult(page, 'technology-reference', 'tech-rag');
  details.ragLanding = 'tech-rag';
  await page.goBack();
- await requireLocation(page, key, id);
+ details.returnedTo=await verifySearchReturn(page,key,id,previousY);
+ console.log('Search return:',legacy,details.returnedTo);
  await findSearch(page, 'RAG', 'technology-reference', 'tech-rag');
  await page.locator('#search-clear').click();
  assert.equal(await input(page).inputValue(), '');
