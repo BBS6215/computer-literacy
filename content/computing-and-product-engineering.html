@@ -1,0 +1,415 @@
+<book-slot name="reading-controls"></book-slot>
+
+<book-slot name="search"></book-slot>
+
+<header id="top">
+			<p class="eyebrow">卷七 在线阅读</p>
+			<h1>计算与通信基础、设计产品工程理念</h1>
+			<p class="lead">回看一次报名和一次借书，从屏幕上的操作一路看进处理器、存储和网络，再回到人怎样看懂结果。</p>
+			<nav class="chapter-route" aria-label="卷七阅读顺序"><a href="#foundations-intro">导读</a><a href="#foundations-information">信息与计算</a><a href="#foundations-resources">处理器、内存与存储</a><a href="#foundations-os">操作系统</a><a href="#foundations-network">互联网</a><a href="#foundations-interaction">交互设计</a><a href="#foundations-principles">产品与工程</a><a href="#linear-case">Linear案例</a><a href="#foundations-finish">全书串联</a></nav></header>
+
+<div class="reading">
+			<article id="foundations-intro" class="chapter" data-reader data-title="手机和电脑靠什么运行程序、保存内容和通信？">
+			<p class="kicker">卷七　计算与通信基础、设计产品工程理念</p>
+			<h2 id="foundations-intro-title">手机和电脑靠什么运行程序、保存内容和通信？</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">回想前面两件事。你在手机网页填过报名表，也可能在馆里扫过一本书的码。你看到的是文字和按钮。手机与后台实际要处理的是能保存、能计算、也能通过网络传送的数据。</p>
+			<p>这卷沿着两次操作往里看。先看文字和书号怎样表示，程序由什么设备运行，消息怎样到后台；最后回到屏幕，看软件怎样让人明白事情办到哪一步。</p>
+			<section id="foundations-history" class="search-unit" data-title="技术怎样逐层积累" data-context="卷七">
+			<h3 id="foundations-history-title">技术怎样逐层积累</h3>
+			<p>计算设备逐步把处理器和其他能力做进更小的机器，个人才更容易使用电脑。网络发展出共同的通信约定，让不同设备可以交换消息。界面和工程做法也在发展，帮助人们看得懂操作结果，并把软件持续做下去。</p>
+			<p class="related-reading"><a href="/zh/jisuanji/#event-2">微处理器的早期节点</a>　<a href="/zh/jisuanji/#event-3">IBM PC 推出</a>　<a href="/zh/jisuanji/#event-8">网络采用共同通信约定</a>　<a href="/zh/jisuanji/#event-28">敏捷宣言</a></p>
+			<details class="extend"><summary>查看本领域的时间线</summary>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>历史节点</th><th>理解方向</th></tr></thead><tbody>
+			<tr><td>早期电子计算与存储程序</td><td>把数据和指令保存后交给机器执行，逐步形成通用计算方式。</td></tr>
+			<tr><td>1971年 Intel 4004 商业推出</td><td>微处理器把处理核心集成到芯片上，后来形成许多面向不同任务的路线。</td></tr>
+			<tr><td>1981年 IBM PC 推出</td><td>个人计算生态的重要产品节点，电脑和软件配套继续发展。</td></tr>
+			<tr><td>1980年代 <a href="/zh/jisuanji/technology-reference/#tech-ip" class="tech-link">IP</a>、<a href="/zh/jisuanji/technology-reference/#tech-tcp" class="tech-link">TCP</a>、<a href="/zh/jisuanji/technology-reference/#tech-udp" class="tech-link">UDP</a> 与 <a href="/zh/jisuanji/technology-reference/#tech-dns" class="tech-link">DNS</a> 等相继规范化</td><td>互联网络逐步形成分层与命名约定，早期思想与标准发布分别看。</td></tr>
+			<tr><td>2017年 IPv6 现行核心规范发布</td><td>IPv6与IPv4在迁移中并存，使用条件由两端及网络决定。</td></tr>
+			<tr><td>2021年 <a href="/zh/jisuanji/technology-reference/#tech-quic" class="tech-link">QUIC</a>、2022年 <a href="/zh/jisuanji/technology-reference/#tech-http" class="tech-link">HTTP</a>/3 规范发布</td><td>Web可采用新的传输组合，既有协议路线仍在服务。</td></tr></tbody></table></div>
+			<p>这些是被选来理解变化的节点。规范发布时间、工程试验、产品发布和逐渐普及分别记录。首页编年史仍适合从更广范围回看。</p></details></section>
+			<section id="foundations-map" class="search-unit" data-title="一次报名经过哪些地方？" data-context="卷七">
+			<h3 id="foundations-map-title">一次报名经过哪些地方？</h3>
+			<p>填报名表时，手机把姓名、读者编号和活动编号表示成数据。网页程序由手机运行，再按约定把请求通过网络送到图书馆后台。后台执行业务规则，把结果留在存储里，最后答复手机。</p>
+			<p>同样的分工也能用来看扫码。改变的是输入方式和要检查的规则：相机取得书号，后台核对借阅条件。两次操作都需要把最终结果用人能看懂的文字显示出来。</p>
+			<div class="table-wrap">
+			<table><caption>带着前面遇到的问题继续读</caption><thead>
+			<tr><th scope="col">碰到什么</th><th scope="col">先看哪一层</th><th scope="col">还能回哪里</th></tr></thead><tbody>
+			<tr><td>报名表打开是乱码</td><td>表示、编码与文件约定</td><td>卷二的导入与整理</td></tr>
+			<tr><td>报名查询变慢</td><td>等在哪里：处理器、存储、网络或后台规则</td><td>卷三的运行观察</td></tr>
+			<tr><td>书码扫到了，结果仍不确定</td><td>手机、网络和后台确认的分工</td><td>卷四的离线与重试</td></tr>
+			<tr><td>不知道是否真的借成</td><td>用文字和状态显示后台答复</td><td>卷七的界面与反馈</td></tr></tbody></table></div>
+			<figure class="diagram book-figure" id="book-fig-29"><svg viewbox="0 0 344 340" role="img" aria-labelledby="book-fig-29-title" aria-describedby="book-fig-29-desc" focusable="false"><title id="book-fig-29-title">查看同一次报名的五层</title><defs><marker id="book-fig-29-a" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"></path></marker></defs><rect x="26" y="4" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="31.5" text-anchor="middle" font-size="15" fill="#231815">人　填写并点击</text><line x1="172" y1="50" x2="172" y2="70" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-29-a)"></line><rect x="26" y="74" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="101.5" text-anchor="middle" font-size="15" fill="#231815">界面　收下操作</text><line x1="172" y1="120" x2="172" y2="140" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-29-a)"></line><rect x="26" y="144" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="171.5" text-anchor="middle" font-size="15" fill="#231815">本机　暂存输入</text><line x1="172" y1="190" x2="172" y2="210" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-29-a)"></line><rect x="26" y="214" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="241.5" text-anchor="middle" font-size="15" fill="#231815">网络　交换请求与答复</text><line x1="172" y1="260" x2="172" y2="280" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-29-a)"></line><rect x="26" y="284" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="311.5" text-anchor="middle" font-size="15" fill="#231815">后台　核对并保存</text></svg><figcaption id="book-fig-29-desc"><strong>查看同一次报名的五层</strong>　图中从人和界面出发，走过本机、网络与后台。输入也可以来自扫码，本机和后台都要运行程序，后台保存处理结果并传回答复。</figcaption></figure></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-foundations-intro">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。产品比较与笔记案例属于本书教学归纳。具体版本、型号、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://www.computerhistory.org/timeline/" target="_blank" rel="noopener noreferrer">计算机历史博物馆：计算机编年史</a>：处理器、存储和个人计算发展的历史节点。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc1034.html" target="_blank" rel="noopener noreferrer">IETF：DNS概念</a>：域名与分布式命名体系。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc8200.html" target="_blank" rel="noopener noreferrer">IETF：IPv6规范</a>：分组寻址、转发与IPv6规范节点。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc9293.html" target="_blank" rel="noopener noreferrer">IETF：TCP规范</a>：可靠、有序的字节流以及连接语义。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc768.html" target="_blank" rel="noopener noreferrer">IETF：UDP规范</a>：数据报及其传递边界。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc9000.html" target="_blank" rel="noopener noreferrer">IETF：QUIC规范</a>：基于UDP的安全传输、多流与连接特性。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc9114.html" target="_blank" rel="noopener noreferrer">IETF：HTTP/3</a>：HTTP在QUIC上的<a href="/zh/jisuanji/technology-reference/#tech-map" class="tech-link">映射</a>。</li></ul></details>
+			<nav class="chapter-nav"><a href="/zh/jisuanji/desktop-and-embedded/#device-synthesis">← 卷六综合串联</a><a href="#foundations-information">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="foundations-information" class="chapter" data-reader>
+			<p class="kicker">卷七　计算与通信基础、设计产品工程理念</p>
+			<h2 id="foundations-information-title">第一章 · 信息如何变成计算机能处理的内容</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">读者输入姓名，手机扫到书号。设备都要把这些信息表示成能处理的数值。另一端按双方约定把数值读回去，才能知道是什么字、是哪本书。这类关于怎样表示信息的约定，叫编码。</p>
+			<section id="foundation-bits" class="search-unit" data-title="同一串数字要配一份约定" data-context="卷七">
+			<h3 id="foundation-bits-title">同一串数字要配一份约定</h3>
+			<p>一串数字可以是读者编号，也可以是书号，还可能表示一个数量。系统需要知道它在哪个字段、按什么规则解释。一串书号如果开头带 0，有时就需要按编号完整保留；当作整数处理，开头的 0 可能被省掉。</p>
+			<p>设备底层用二进制表示信息，每个位置可取 0 或 1，叫一位。8 位常合成一个字节。比如 01000001 可以按整数读作 65，也可以按 ASCII 这套文字约定读作 A。提供数据和读取数据的双方要用相同的解释规则。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>常见写法</th><th>用在哪里</th><th>怎样核对</th></tr></thead><tbody>
+			<tr><td>b 与 B</td><td>分别常用于比特与字节。</td><td>网络速率和文件大小常用不同单位。</td></tr>
+			<tr><td>MB 与 MiB</td><td>前者按百万字节，后者按2的20次方个字节。</td><td>比较容量时明确口径。</td></tr>
+			<tr><td>分辨率与文件大小</td><td>前者描述图像尺寸，后者还受格式与压缩影响。</td><td>同样画面可以有不同文件大小。</td></tr></tbody></table></div></section>
+			<section id="foundation-encoding" class="search-unit" data-title="字符、编码、文件格式怎样接起来" data-context="卷七">
+			<h3 id="foundation-encoding-title">字符、编码、文件格式怎样接起来</h3>
+			<p>报名表中的「陈」可以用 Unicode 体系标识，再按 UTF-8 等编码写成一组可存储和发送的数值。接收一方用相应规则读，就能恢复出相同文字。</p>
+			<p>即使两边都用 UTF-8，也还要约定哪一列是姓名、日期写法是什么，或者一条借阅消息的哪个字段是书号。这些是表格或消息的结构约定，发给另一端时同样要说清。</p></section>
+			<section id="foundation-computing" class="search-unit" data-title="规则、算法和机器指令各负责一段" data-context="卷七">
+			<h3 id="foundation-computing-title">规则、算法和机器指令各负责一段</h3>
+			<p>馆员要把周六读书会的报名按时间排成一张表。先确定有哪些有效报名、按什么顺序排，这是对做法的规定。开发者可以把规定写成程序，交给运行环境执行。</p>
+			<p>处理器接到的通常是一连串底层指令，例如取数、比较和写结果。它能反复做得很快，但要处理什么、哪条报名应算有效，由上面的规则决定。</p></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-foundations-information">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。产品比较与笔记案例属于本书教学归纳。具体版本、型号、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://www.nist.gov/pml/owm/metric-si-prefixes" target="_blank" rel="noopener noreferrer">NIST：二进制前缀</a>：十进制前缀与二进制前缀的区别。</li>
+			<li><a href="https://unicode.org/versions/Unicode17.0.0/" target="_blank" rel="noopener noreferrer">Unicode Consortium：Unicode标准</a>：字符表示与编码体系。</li>
+			<li><a href="https://www.computerhistory.org/timeline/" target="_blank" rel="noopener noreferrer">计算机历史博物馆：计算机编年史</a>：处理器、存储和个人计算发展的历史节点。</li>
+			<li><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/" target="_blank" rel="noopener noreferrer">威斯康星大学：操作系统教材</a>：处理器调度、<a href="/zh/jisuanji/technology-reference/#tech-ram" class="tech-link">内存</a>、并发、文件与持久化。</li></ul></details>
+			<nav class="chapter-nav"><a href="#foundations-intro">← 上一篇</a><a href="#foundations-resources">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="foundations-resources" class="chapter" data-reader>
+			<p class="kicker">卷七　计算与通信基础、设计产品工程理念</p>
+			<h2 id="foundations-resources-title">第二章 · 处理器、内存与存储怎样配合</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">你打开报名结果时，手机要读取页面的数据、整理文字、把结果画出来。处理器执行指令，内存暂放当下要用的内容，存储留下以后还能读取的资料。图书馆后台也有自己的一份运算、内存和存储。</p>
+			<section id="resource-chain" class="search-unit" data-title="打开报名结果时，数据走过哪些地方？" data-context="卷七">
+			<h3 id="resource-chain-title">打开报名结果时，数据走过哪些地方？</h3>
+			<p>打开报名结果时，手机收到文字等数据，内存先留着正在用的内容，处理器执行程序指令，让页面显示出来。关掉网页以后，图书馆后台保留的报名记录还可以再次查回。</p>
+			<p>手机也可以把一份旧结果缓存在本机，让打开时显示得快一些。重新联网后才有条件查最新状态。查不到时，界面可以给旧结果标上记录时间。</p>
+			<p>图里还列了编辑文件时的写回步骤。保存时可以用关闭再重开的办法检验。</p>
+			<figure class="diagram">
+			<ol class="flow">
+			<li><strong><a href="/zh/jisuanji/technology-reference/#tech-persistent-storage" class="tech-link">持久存储</a></strong>原文件或数据库留在这里</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong><a href="/zh/jisuanji/technology-reference/#tech-ram" class="tech-link">内存</a></strong>把当前工作内容放在可快速访问的位置</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>处理器</strong>执行计算和控制步骤</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>保存</strong>应用把需要保留的内容写回</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>重开验证</strong>确认掉电或退出后能恢复</li></ol><figcaption>正在编辑与已经持久保存是不同状态，产品需要让两者明确可见。</figcaption></figure></section>
+			<section id="resource-storage" class="search-unit" data-title="空间、速度与副本分开看" data-context="卷七">
+			<h3 id="resource-storage-title">空间、速度与副本分开看</h3>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>对象</th><th>适合承担什么</th><th>检查什么</th></tr></thead><tbody>
+			<tr><td>RAM</td><td>运行中的数据与工作区。</td><td>压力大时是否换页、卡顿或被系统终止。</td></tr>
+			<tr><td>SSD</td><td>持久文件和应用。</td><td>可用容量、接口、读写行为及长期条件。</td></tr>
+			<tr><td>HDD</td><td>较大容量文件、部分存档。</td><td>机械寻道、震动和访问方式。</td></tr>
+			<tr><td>备份</td><td>独立副本，用于恢复。</td><td>能否恢复到所需时间点，权限与附件是否齐全。</td></tr></tbody></table></div>
+			<p>SSD通常擅长频繁的小块随机读写，HDD在某些容量与成本条件下仍有价值。方案按实际负载验证。无论哪种存储，都要考虑故障及可恢复副本。</p>
+			<p>把文件放在另一个同步设备上，也要问误删是否跟着同步。卷三介绍备份、还原和时间点恢复。</p></section><noscript>
+			<ul>
+			<li id="resource-bottleneck"><a href="/zh/jisuanji/reading-companion/#book-ref-resource-bottleneck">先观察，再决定买什么或改什么</a></li>
+			<li id="resource-bottleneck-title"><a href="/zh/jisuanji/reading-companion/#book-ref-resource-bottleneck-title">先观察，再决定买什么或改什么</a></li></ul></noscript>
+			<section class="quiz">
+			<h3>试着用自己的话解释</h3>
+			<details><summary>多加内存能直接让云端响应变快吗？</summary>
+			<p>先定位等待发生在哪里。本机、网络和服务要分别测。</p></details>
+			<details><summary>断电后，哪些数据仍可能在？</summary>
+			<p>已经可靠写入持久存储的内容，还要考虑应用和<a href="/zh/jisuanji/technology-reference/#tech-file-system" class="tech-link">文件系统</a>的写入流程。</p></details>
+			<details><summary>GPU为什么有时帮不上忙？</summary>
+			<p>任务必须适合并行且有配套，数据搬运与其他瓶颈也会影响收益。</p></details></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-foundations-resources">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。产品比较与笔记案例属于本书教学归纳。具体版本、型号、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/" target="_blank" rel="noopener noreferrer">威斯康星大学：操作系统教材</a>：处理器调度、内存、并发、文件与持久化。</li>
+			<li><a href="https://www.computerhistory.org/timeline/" target="_blank" rel="noopener noreferrer">计算机历史博物馆：计算机编年史</a>：处理器、存储和个人计算发展的历史节点。</li></ul></details>
+			<nav class="chapter-nav"><a href="#foundations-information">← 上一篇</a><a href="#foundations-os">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="foundations-os" class="chapter" data-reader>
+			<p class="kicker">卷七　计算与通信基础、设计产品工程理念</p>
+			<h2 id="foundations-os-title">第三章 · 操作系统替程序管理什么</h2>
+			<p class="book-length" data-noindex="true">正文约 2 分钟</p>
+			<p class="deck">扫码借书时，小程序或 App 需要调用相机；你也可能正用手机接电话，或者切回了微信。操作系统协调多个程序共用设备，并按权限决定哪些程序能使用相机和文件。</p>
+			<section id="os-work" class="search-unit" data-title="应用请求服务，内核安排资源" data-context="卷七">
+			<h3 id="os-work-title">应用请求服务，内核安排资源</h3>
+			<p>手机正在用微信打开图书馆小程序，后台也可能在送消息或播放音乐。这些程序共用处理器、内存和设备。操作系统负责分配这些资源，也规定程序怎样申请相机和文件。</p>
+			<p>操作系统中管理这些基础工作的部分常叫内核。微信又为小程序提供另一层运行环境。扫码时，图书馆的小程序通过微信提供的能力请求相机，具体设备资源仍由手机系统管理。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>对象</th><th>作用</th><th>遇到的场景</th></tr></thead><tbody>
+			<tr><td>进程</td><td>运行中的程序实例，有相应资源和边界。</td><td>某个程序崩溃后可单独重开。</td></tr>
+			<tr><td>线程</td><td>进程内可被调度的执行路线。</td><td>界面和后台工作分开，仍需协调共享数据。</td></tr>
+			<tr><td>调度</td><td>安排执行机会和资源优先。</td><td>任务可交错执行，也可在多核心上并行。</td></tr>
+			<tr><td>虚拟内存</td><td>为进程组织地址空间，以及与实际内存的对应。</td><td>隔离与扩展依赖系统，换页过多会变慢。</td></tr></tbody></table></div></section>
+			<section id="os-files-permissions" class="search-unit" data-title="文件系统、权限和隔离分别看" data-context="卷七">
+			<h3 id="os-files-permissions-title">文件系统、权限和隔离分别看</h3>
+			<p>手机操作系统管理程序可以访问的文件和功能。读者拒绝相机权限时，借阅入口应解释接下来能做什么，比如改用手输书号，或请馆员帮忙。</p>
+			<p>准许相机只说明这个入口可以在相应条件下读到画面。读者能不能借到书，仍要由后台按账号和馆规确认。设备权限与业务权限要分别核对。</p></section><noscript>
+			<ul>
+			<li id="os-platforms"><a href="/zh/jisuanji/reading-companion/#book-ref-os-platforms">换系统时，哪些东西要重新验证</a></li>
+			<li id="os-platforms-title"><a href="/zh/jisuanji/reading-companion/#book-ref-os-platforms-title">换系统时，哪些东西要重新验证</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-foundations-os">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。产品比较与笔记案例属于本书教学归纳。具体版本、型号、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/" target="_blank" rel="noopener noreferrer">威斯康星大学：操作系统教材</a>：处理器调度、内存、并发、文件与持久化。</li>
+			<li><a href="https://www.computerhistory.org/timeline/" target="_blank" rel="noopener noreferrer">计算机历史博物馆：计算机编年史</a>：处理器、存储和个人计算发展的历史节点。</li>
+			<li><a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">W3C：WCAG 2.2</a>：可感知、可操作、可理解、稳健与可检验的成功标准。</li></ul></details>
+			<nav class="chapter-nav"><a href="#foundations-resources">← 上一篇</a><a href="#foundations-network">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="foundations-network" class="chapter" data-reader>
+			<p class="kicker">卷七　计算与通信基础、设计产品工程理念</p>
+			<h2 id="foundations-network-title">第四章 · 互联网如何把请求送到服务</h2>
+			<p class="book-length" data-noindex="true">正文约 4 分钟</p>
+			<p class="deck">从打开报名网址到扫码后提交借阅，手机都需要把消息送给图书馆的服务。它先要知道往哪里发，才能按约定传送请求；后台处理完成以后，再把结果送回相应的入口。</p>
+			<p class="reading-prerequisites">相关基础：<a href="/zh/jisuanji/technology-reference/#tech-http">HTTP</a></p>
+			<section id="network-layers" class="search-unit" data-title="输入网址之后，消息怎样找到网站？" data-context="卷七">
+			<h3 id="network-layers-title">输入网址之后，消息怎样找到网站？</h3>
+			<p>读者点开报名网址，浏览器先要知道目标服务的地址。域名系统（DNS）帮助把人容易记住的名字查成可联系的地址。随后浏览器按网络约定同目标服务交换消息。</p>
+			<p>扫码以后，也可以沿类似的链路把书号送到后台。HTTPS 帮助保护传送中的内容，并让客户端验证它连接的服务。这条连接能不能建立、服务能不能完成借阅，是两次不同的判断。</p>
+			<figure class="diagram">
+			<ol class="flow">
+			<li><strong>接入网络</strong><a href="/zh/jisuanji/technology-reference/#tech-wifi" class="tech-link">Wi-Fi</a>、网线或蜂窝</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>查找名称</strong><a href="/zh/jisuanji/technology-reference/#tech-dns" class="tech-link">DNS</a>查询相关记录</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>寻址与转发</strong><a href="/zh/jisuanji/technology-reference/#tech-ip" class="tech-link">IP</a>交给网络转送分组</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>建立通信</strong>按协议传输并保护连接</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>处理业务</strong>后台检查与保存，再答复</li></ol><figcaption>域名、地址、连接和业务答复各描述不同阶段。应用也可能从<a href="/zh/jisuanji/technology-reference/#tech-cache" class="tech-link">缓存</a>取得记录或内容。</figcaption></figure></section>
+			<section id="network-transport" class="search-unit" data-title="TCP、UDP、QUIC与HTTP的层次" data-context="卷七">
+			<h3 id="network-transport-title">TCP、UDP、QUIC与HTTP的层次</h3>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>技术</th><th>负责的层次</th><th>使用中的判断</th></tr></thead><tbody>
+			<tr><td><a href="/zh/jisuanji/technology-reference/#tech-tcp" class="tech-link">TCP</a></td><td>可靠有序字节流。</td><td>应用还要定义消息、超时和业务成功。</td></tr>
+			<tr><td><a href="/zh/jisuanji/technology-reference/#tech-udp" class="tech-link">UDP</a></td><td>以数据报交接，基础协议保持简单。</td><td>另按上层需求组织顺序、可靠与拥塞控制。</td></tr>
+			<tr><td><a href="/zh/jisuanji/technology-reference/#tech-quic" class="tech-link">QUIC</a></td><td>基于UDP提供安全传输和多流等能力。</td><td>需两端与链路支持，部署时检查回退。</td></tr>
+			<tr><td>HTTP</td><td>应用请求、响应和语义。</td><td>HTTP/3使用QUIC，用户任务与权限仍由业务负责。</td></tr>
+			<tr><td><a href="/zh/jisuanji/technology-reference/#tech-websocket" class="tech-link">WebSocket</a></td><td>建立双向消息通道。</td><td>适合相应持续协作，重连和补读要设计。</td></tr></tbody></table></div>
+			<p>浏览器与服务器可以采用不同代的HTTP协议。普通接口先采用成熟支持，出现持续协作或时延诉求再比较轮询、消息通道和对应传输。</p>
+			<p>通信层确认送达后，仍要检查数据库是否完成写入。遇到结果未知时，返回卷三的重试、状态和操作标识。</p></section>
+			<section id="network-diagnose" class="search-unit" data-title="慢或失败时，先定位哪一段" data-context="卷七">
+			<h3 id="network-diagnose-title">慢或失败时，先定位哪一段</h3>
+			<p>如果手机能打开馆规、提交借阅却没有结果，可以顺着动作查：书号有没有读到，网络请求有没有送出，后台能否处理并留下记录，答复有没有回到手机。只看一项成功容易漏掉后面的故障。</p>
+			<p>后台已留下成功记录但答复没有回来时，可以靠操作编号查询原结果。要给读者保留明确的继续方式，例如重新联网后查我的借阅，请馆员协助确认。</p>
+			<p class="related-reading"><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-mini-save">回看扫码借阅的四步</a> · <a href="/zh/jisuanji/computing-and-product-engineering/#network-layers">回看网络怎样找到服务</a></p></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-foundations-network">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。产品比较与笔记案例属于本书教学归纳。具体版本、型号、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc8200.html" target="_blank" rel="noopener noreferrer">IETF：IPv6规范</a>：分组寻址、转发与IPv6规范节点。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc1034.html" target="_blank" rel="noopener noreferrer">IETF：DNS概念</a>：域名与分布式命名体系。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc9293.html" target="_blank" rel="noopener noreferrer">IETF：TCP规范</a>：可靠、有序的字节流以及连接语义。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc768.html" target="_blank" rel="noopener noreferrer">IETF：UDP规范</a>：数据报及其传递边界。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc9000.html" target="_blank" rel="noopener noreferrer">IETF：QUIC规范</a>：基于UDP的安全传输、多流与连接特性。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc9114.html" target="_blank" rel="noopener noreferrer">IETF：HTTP/3</a>：HTTP在QUIC上的<a href="/zh/jisuanji/technology-reference/#tech-map" class="tech-link">映射</a>。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc8446.html" target="_blank" rel="noopener noreferrer">IETF：TLS 1.3</a>：通信保护及其机制。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" target="_blank" rel="noopener noreferrer">IETF：HTTP语义</a>：请求、响应、方法、状态与语义。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc6455.html" target="_blank" rel="noopener noreferrer">IETF：WebSocket规范</a>：双向消息通道和连接分工。</li></ul></details>
+			<nav class="chapter-nav"><a href="#foundations-os">← 上一篇</a><a href="#foundations-interaction">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="foundations-interaction" class="chapter" data-reader>
+			<p class="kicker">卷七　计算与通信基础、设计产品工程理念</p>
+			<h2 id="foundations-interaction-title">第五章 · 界面怎样让人完成任务</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">扫码之后，读者先认书，最后要知道此刻能不能带书离馆。界面负责把这些状态说出来。刚扫到书时显示书名，提交时说明正在处理，收到后台确认后再显示借阅成功。</p>
+			<p class="reading-prerequisites">相关基础：<a href="/zh/jisuanji/technology-reference/#tech-accessibility">可访问性</a> · <a href="/zh/jisuanji/technology-reference/#tech-design-system">设计系统</a></p>
+			<section id="design-task" class="search-unit" data-title="先写行动和成功条件，再决定界面放什么" data-context="卷七">
+			<h3 id="design-task-title">先写行动和成功条件，再决定界面放什么</h3>
+			<p>想设计借阅入口，先请读者扫一本书、确认书名、办完借阅。把「办完」写得明确些：后台有成功记录，读者能在页面看到书名和到期时间，也能之后回来查。</p>
+			<p>按这个任务摆信息，扫完码先让读者看书名；需要确认时才出现提交按钮；确认没到就先说明下一步。界面的层级跟着读者要做的事走。</p></section>
+			<section id="design-states" class="search-unit" data-title="按状态做一遍任务" data-context="卷七">
+			<h3 id="design-states-title">按状态做一遍任务</h3>
+			<p>一次借阅可以经历：等待扫码、已识别、正在提交、结果待确认、已借成，以及此次不能借。每一步只在有相应依据时显示。返回失败时提供可执行的下一步，例如查原借阅、核对书号或找馆员。</p>
+			<p>有成功、等待等不同状态时，可以同时用清楚的文字与颜色。只靠颜色，部分读者或辅助阅读工具可能分不清。把真实状态留在按键和辅助阅读都能找到的地方。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>状态</th><th>用户要知道的事</th><th>适合的处理</th></tr></thead><tbody>
+			<tr><td>空状态</td><td>这里没有记录，接下来怎么做。</td><td>解释原因和可用行动。</td></tr>
+			<tr><td>加载与等待</td><td>程序正在处理什么。</td><td>保留页面位置，提供合适进度或取消。</td></tr>
+			<tr><td>失败</td><td>是否丢失，怎样继续。</td><td>保留输入，具体指出可重试或改哪里。</td></tr>
+			<tr><td>不可逆或高影响动作</td><td>对象、范围和后果。</td><td>先核对，合适时提供撤销或恢复。</td></tr></tbody></table></div></section>
+			<section id="design-access" class="search-unit" data-title="让更多人用自己的方式完成任务" data-context="卷七">
+			<h3 id="design-access-title">让更多人用自己的方式完成任务</h3>
+			<p>用键盘从入口走到保存，检查焦点看得见、顺序合理。用放大和窄屏检查是否仍能操作。状态同步写成可理解的文字，颜色作为辅助。</p>
+			<p>使用恰当的标题、标签和原生控件，让浏览器与辅助技术理解结构。自定义弹窗、菜单与<a href="/zh/jisuanji/technology-reference/#tech-list" class="tech-link">列表</a>时，参照对应语义和键盘模式，并用实际任务复核。</p>
+			<p>WCAG提供可检验的Web无障碍标准。自动检测可帮助发现部分问题，实际使用还包括人工走查与相应辅助技术验证。</p></section><noscript>
+			<ul>
+			<li id="design-system-use"><a href="/zh/jisuanji/reading-companion/#book-ref-design-system-use">设计系统怎样减少反复决定</a></li>
+			<li id="design-system-use-title"><a href="/zh/jisuanji/reading-companion/#book-ref-design-system-use-title">设计系统怎样减少反复决定</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-foundations-interaction">查本章的原例、技术对照和细节</a></p>
+			<details class="quiz"><summary>读完试着回答三道题</summary>
+			<p><strong>相机授权了，就可以借书吗？</strong> 授权让这个程序可以读相机。系统还要确认读者和图书符合借阅规则。</p>
+			<p><strong>点击提交后没有响应，可能卡在哪里？</strong> 沿手机操作、请求、后台记录和答复四段核对。</p>
+			<p><strong>哪里要显示到期时间？</strong> 收到后台确认后在成功状态下显示，并让读者可以回到借阅记录查询。</p></details>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。产品比较与笔记案例属于本书教学归纳。具体版本、型号、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">W3C：WCAG 2.2</a>：可感知、可操作、可理解、稳健与可检验的成功标准。</li>
+			<li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/" target="_blank" rel="noopener noreferrer">W3C：ARIA交互模式</a>：常见交互组件的语义和键盘操作。</li>
+			<li><a href="https://design-system.service.gov.uk/" target="_blank" rel="noopener noreferrer">GOV.UK Design System</a>：样式、组件与任务模式的分工。</li>
+			<li><a href="https://www.gov.uk/service-manual/service-standard" target="_blank" rel="noopener noreferrer">GOV.UK Service Standard</a>：理解用户、完整服务、包容性、迭代与成效。</li></ul></details>
+			<nav class="chapter-nav"><a href="#foundations-network">← 上一篇</a><a href="#foundations-principles">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="foundations-principles" class="chapter" data-reader data-title="第六章 · 一句「要简洁」，怎样变成能验证的做法？">
+			<p class="kicker">卷七　计算与通信基础、设计产品工程理念</p>
+			<h2 id="foundations-principles-title">第六章 · 一句「要简洁」，怎样变成能验证的做法？</h2>
+			<p class="book-length" data-noindex="true">正文约 4 分钟</p>
+			<p class="deck">如果团队说「借书页面要简单」，可以追问：读者在哪一步最容易弄不清？用一次正常借书和一次断网提交，让读者指着屏幕说还需要做什么。这样的检查能把原则变成可以验证的做法。</p>
+			<section id="principle-compare" class="search-unit" data-title="同一理念，换一个产品要重新判断" data-context="卷七">
+			<h3 id="principle-compare-title">同一理念，换一个产品要重新判断</h3>
+			<p>借书时，目标可以是让人扫码后立即知道下一步。换成笔记工具，也可以先观察用户为什么找不到旧笔记，再决定借鉴哪些做法。</p>
+			<p>假如你想让用户更快找回笔记，可以先写下怎样才算变好，再借鉴几种来源里适用的做法。Linear Method 可用来观察目标、日常任务和协作怎样接起来。</p>
+			<p>GOV.UK 的服务准则重视用户能否完成整个任务。它的设计系统还整理了可以复用的界面做法。敏捷原则提醒团队尽早拿出可用的一版，再用反馈决定怎么改。表里列出这些做法可以在哪些条件下借鉴。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>来源或原则</th><th>可以学习什么</th><th>使用条件</th></tr></thead><tbody>
+			<tr><td>Linear Method</td><td>看目标、项目与日常做事方式如何连接。</td><td>适合借鉴相应协作节奏，按团队任务与约束调整。</td></tr>
+			<tr><td>GOV.UK Service Standard</td><td>理解用户、解决完整问题、让服务可用与可衡量。</td><td>公共服务的广泛受众和交付责任会影响选择。</td></tr>
+			<tr><td>GOV.UK Design System</td><td>复用经过整理的样式、组件与任务模式。</td><td>把模式带到新产品时重新验证语言、流程与人群。</td></tr>
+			<tr><td>敏捷宣言的原则</td><td>经常交付可用部分，接收反馈并调整。</td><td>需要可以验证的结果、协作与可持续节奏。</td></tr></tbody></table></div>
+			<p>Linear官方方法是它对产品开发的表述。界面呈现、使用体验与本书借鉴例子，各有观察范围。完整案例继续交代外观、交互和产品思路。</p>
+			<p>以一个笔记工具为例，可以借鉴减少操作阻碍、清楚组织任务。面向新手时，重要操作仍应容易发现，快捷键适合提供可学习的补充路径。</p></section>
+			<section id="principle-engineering" class="search-unit" data-title="模块化、简单与迭代，具体怎样落地" data-context="卷七">
+			<h3 id="principle-engineering-title">模块化、简单与迭代，具体怎样落地</h3>
+			<p>报名和借阅都可以采用这样的分工：界面收下操作，后台管理规则，数据库保存结果。怎样确认名额或借出一本书，可以在后台各有一处清楚的职责，便于网页、小程序和 App 共用。</p>
+			<p>第一版先验证正常借阅、已被借走和断网三个情形。使用中逐步发现哪些状态需要说明、哪些职责需要拆开，再安排下一版。每次有条件地改动，才能知道是哪一项改进在起作用。</p></section>
+			<section id="principle-evidence" class="search-unit" data-title="把做法写成可回顾的决定" data-context="卷七">
+			<h3 id="principle-evidence-title">把做法写成可回顾的决定</h3>
+			<p>如果读者扫完码却不知道能不能带书走，可以记下他在哪个画面停住、看见了什么文字、接下来做了什么。再把要改变的东西写清，例如让待确认状态同时给出查询和找馆员的入口。</p>
+			<p>改过之后重新做正常借阅和断网提交，观察读者能不能说出下一步，同时查后台有没有多一份借阅记录。认识问题、调整界面、核对程序结果，可以用同一次操作串起来。</p>
+			<p>使用别人的做法时保留它的适用条件。把来源中的事实、作者的解释以及自己的假设记清，下一轮才知道要检查哪一项。</p></section>
+			<section class="quiz">
+			<h3>试着用自己的话解释</h3>
+			<details><summary>为什么复制配色无法复制整个产品思路？</summary>
+			<p>视觉、交互、组织与任务各有条件，要核实哪些做法适用。</p></details>
+			<details><summary>模块化是不是一定要用微服务？</summary>
+			<p>可在同一个部署单元中按职责组织模块。</p></details>
+			<details><summary>怎样知道一次迭代有成效？</summary>
+			<p>先明确成功条件，再用可用版本与实际任务比较。</p></details></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-foundations-principles">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。产品比较与笔记案例属于本书教学归纳。具体版本、型号、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://linear.app/method" target="_blank" rel="noopener noreferrer">Linear：The Linear Method</a>：Linear官方公开的产品开发主张，与本书界面观察分列。</li>
+			<li><a href="https://design-system.service.gov.uk/" target="_blank" rel="noopener noreferrer">GOV.UK Design System</a>：样式、组件与任务模式的分工。</li>
+			<li><a href="https://www.gov.uk/service-manual/service-standard" target="_blank" rel="noopener noreferrer">GOV.UK Service Standard</a>：理解用户、完整服务、包容性、迭代与成效。</li>
+			<li><a href="https://agilemanifesto.org/principles.html" target="_blank" rel="noopener noreferrer">敏捷宣言：原则</a>：持续交付可用软件、接受变化与回顾。</li>
+			<li><a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">W3C：WCAG 2.2</a>：可感知、可操作、可理解、稳健与可检验的成功标准。</li></ul></details>
+			<nav class="chapter-nav"><a href="#foundations-interaction">← 上一篇</a><a href="#linear-case">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="linear-case" class="chapter" data-reader>
+<p class="kicker">理念案例　设计、产品与工程理念篇</p>
+<h2 id="linear-title">理解 Linear：好体验背后的取舍</h2>
+			<p class="book-length" data-noindex="true">正文约 4 分钟</p>
+<p class="deck">同样一张任务列表，有的得找半天按钮，有的很快就能开始工作。本章用 Linear 的例子，分别看外观、操作和产品取舍，再回到自己的任务判断哪些做法有用。</p>
+			<p>文中“官方表达”依据 Linear 自己的文章；“本书解读”及笔记例子属于教学分析。读时分清原主张与应用到其他产品后的判断。</p>
+<section id="linear-background" class="search-unit" data-title="背景：工具应该减少哪一种负担" data-context="理念案例">
+<h3 id="linear-background-title">先看它面对什么问题</h3>
+			<p class="coach-start">Linear 是面向产品开发等工作的管理工具。它公开的 Linear Method 主张服务实际使用工具的人，减少维护字段、状态等额外工作，让工具从容易开始逐步成长。</p>
+
+
+<div class="aside"><strong>本篇怎样区分依据</strong></div>
+<details class="misconceptions"><summary>案例背景与官方依据</summary>
+			<p>工具里字段、状态和配置很多时，使用者会花时间维护工具。Linear 的团队在这个背景下作出取舍；其他组织的审计、协作与业务需求，要重新放进判断。</p></details></section>
+<section id="linear-layers" class="search-unit" data-title="三个观察层次：外观、交互与产品取舍" data-context="理念案例">
+<h3 id="linear-layers-title">把三个观察层次分开</h3>
+			<p class="coach-start">看产品分三步：重点是否看得清，操作是否顺畅，提供的功能是否符合用户任务。下面用这三个角度观察。</p>
+
+<figure class="diagram">
+			<ol class="flow">
+			<li><strong>视觉外观</strong>能不能看清重点<span>颜色、字重、间距、层级</span></li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>交互方式</strong>能不能顺畅完成动作<span>反馈、路径、快捷方式、一致性</span></li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>产品取舍</strong>哪些工作值得提供<span>目标用户、默认流程、配置边界</span></li></ol><figcaption>三个角度相互影响。模仿外观以后，仍要重新理解目标用户与任务。</figcaption></figure>
+<p>官方表达：2024年的重设计文章谈到减少视觉噪声、改善对齐和导航层级。团队把部分导航问题留到后续处理，以控制同次改动带来的工程工作与使用变化。</p>
+<p>本书解读：减少噪声是为了突出信息主次，控制改动范围是在平衡收益和变更成本。换一种配色，也可以继续用这两个问题检查设计。</p>
+<details class="misconceptions"><summary>怎样理解三个观察角度</summary>
+			<p>这三个观察角度由本书组织，用于分析案例；Linear 官方的具体表达以所列文章为准。</p></details></section>
+<section id="linear-principles" class="search-unit" data-title="从原则到一个笔记产品：怎样迁移" data-context="理念案例">
+<h3 id="linear-principles-title">把原则放回自己的产品</h3>
+			<p class="coach-start">想把自己产品的页面改得更易用，可以先找一个具体动作，例如迅速记下一条想法、过几天还能找回。按这条路线检查新增入口、保存反馈和常用动作，再决定哪些 Linear 的做法适合借鉴。</p>
+
+<div class="table-wrap">
+			<table><caption>下表练习如何迁移问题与判断方法，方案由本书拟定。</caption><thead>
+			<tr><th>观察到的负担</th><th>可以尝试的做法</th><th>同时必须考虑</th></tr></thead><tbody>
+<tr><td>写一条笔记前要填很多项目</td><td>先允许记录正文，再按需补标签等信息。</td><td>某些业务确实需要必填信息；私人草稿与正式提交可以有不同要求。</td></tr>
+<tr><td>每个按钮看起来同样重要</td><td>突出主要动作，降低次要动作的视觉权重。</td><td>次要动作也要能找到，删除等高影响操作应说清对象和后果。</td></tr>
+<tr><td>不知道内容是否保存成功</td><td>明确显示保存中、已保存与失败。</td><td>显示状态要与真实结果一致；失败要有恢复路径。</td></tr>
+<tr><td>熟练用户反复做同一个动作</td><td>保留清楚的按钮，同时考虑快捷操作。</td><td>给新人清楚入口，再用快捷操作帮助熟练用户。</td></tr>
+<tr><td>大量配置让人不知从何开始</td><td>提供可直接工作的默认设置，进阶选项按需出现。</td><td>默认值要适合目标用户；有些场景确实需要细致控制。</td></tr>
+</tbody></table></div>
+
+<details class="misconceptions"><summary>练习中的方案怎样验证</summary>
+			<p>官方提供减少额外维护、目的明确等方向；表中的具体方案是把方向应用到笔记产品后的假设。拿真实使用者的记录和找回任务验证，才能判断借鉴是否有效。</p></details></section>
+<section id="linear-boundaries" class="search-unit" data-title="取舍与边界：简洁不是删除一切" data-context="理念案例">
+<h3 id="linear-boundaries-title">“简单”也有代价</h3>
+			<p class="coach-start">紧凑布局方便熟练用户看更多信息，也可能增加视力较弱或不熟悉术语者的负担。减少配置帮助快速开始，明确流程帮助团队形成习惯，同时会限制不同业务的灵活性。按目标用户选择密度与流程。</p>
+
+
+
+<div class="callout"><strong>一种更准确的设计要求</strong>
+			<p>可以这样提出设计要求：“新人能找到记笔记入口，保存结果清楚，常用动作少绕路，复杂配置需要时再出现。”这样更容易检查实际结果。</p></div>
+<details class="misconceptions"><summary>简化时还要保留什么</summary>
+			<p>熟练开发者工具与公众第一次办事的页面，都需要清楚、一致，但信息密度、导航和快捷方式可以不同。这是本书结合使用条件作出的取舍分析。</p>
+			<p>简化界面时，继续提供必要权限、错误说明、记录和任务能力。把必需工作移走，可能只是让界面看着干净，却把困难留给用户。</p></details></section>
+<noscript>
+			<ul>
+			<li id="linear-misreading"><a href="/zh/jisuanji/reading-companion/#book-ref-linear-misreading">影响与常见误读：把案例读成可检验的选择</a></li>
+			<li id="linear-misreading-title"><a href="/zh/jisuanji/reading-companion/#book-ref-linear-misreading-title">影响与常见误读：把案例读成可检验的选择</a></li></ul></noscript>
+
+<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-linear-case">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>官方依据与本书解读的边界</summary>
+			<p>核验：2026-11-15。没有直接引用大段原文。三层观察框架、笔记产品练习、适用边界与误读分析均为本书的教学解读。</p>
+			<ol>
+<li>“背景与官方主张”：<a href="https://linear.app/method/introduction" target="_blank" rel="noopener noreferrer">Linear Method：Principles &amp; Practices</a>。支持服务实际使用者、目的明确、减少额外维护等官方表达。</li>
+<li>“2024 重设计”：<a href="https://linear.app/now/how-we-redesigned-the-linear-ui" target="_blank" rel="noopener noreferrer">Linear：How we redesigned the Linear UI，2024-03-28</a>。支持减少视觉噪声、调整层级、控制此次改动范围的事实。</li>
+<li>“设计体系的其他代表”：<a href="https://developers.googleblog.com/en/this-is-material-design/" target="_blank" rel="noopener noreferrer">Google：2014 年 Material Design 介绍</a>。正式设计章节会进一步比较不同体系与原则，这部读物不将它们合并成单一风格。</li>
+</ol></details>
+<nav class="chapter-nav" aria-label="相关专题与案例"><a href="/zh/jisuanji/desktop-and-embedded/#hardware-case">专题案例 · 古籍室温湿度监测</a><a href="/zh/jisuanji/reading-companion/#mature-methods">专题 · 成熟做法</a><a href="#top">本页入口</a></nav>
+<nav class="chapter-nav"><a href="#foundations-principles">← 上一篇</a><a href="#foundations-finish">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="foundations-finish" class="chapter" data-reader>
+			<p class="kicker">卷七　计算与通信基础、设计产品工程理念</p>
+			<h2 id="foundations-finish-title">从一个想法走到可以维护的产品</h2>
+			<p class="book-length" data-noindex="true">正文约 2 分钟</p>
+			<p class="deck">现在可以重新走一遍报名和借书。先写清读者要办成什么，再看各个入口怎样收下操作、后台怎样留下结果，故障时怎样说明状态。以后遇到新技术，就能用同样的办法看它放在产品的哪一段。</p>
+			<section id="finish-path" class="search-unit" data-title="先选产品形态，再逐层补齐方案" data-context="卷七">
+			<h3 id="finish-path-title">先选产品形态，再逐层补齐方案</h3>
+			<p>先说用户从哪里开始、想得到什么结果。再把设备、界面、数据、后台和长期维护放回一次具体操作。每项选择都要能说明它凭什么适用、失败后谁处理。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>我想弄清</th><th>从这里查</th></tr></thead><tbody>
+			<tr><td>现成还是自己做</td><td>卷一的路线比较和两套技术栈。</td></tr>
+			<tr><td>程序、数据库与结果</td><td>卷二及技术档案。</td></tr>
+			<tr><td>发布、权限与恢复</td><td>卷三、做法索引与阶段提醒。</td></tr>
+			<tr><td>入口需要设备能力</td><td>卷四的平台选择与卷六的桌面、设备。</td></tr>
+			<tr><td>AI的任务和运行位置</td><td>卷五的检索、工具、评估与端云分工。</td></tr>
+			<tr><td>底层条件和好体验</td><td>卷七的资源、网络、交互与理念。</td></tr></tbody></table></div>
+			<figure class="diagram book-figure" id="book-fig-30"><svg viewbox="0 0 344 284" role="img" aria-labelledby="book-fig-30-title" aria-describedby="book-fig-30-desc" focusable="false"><title id="book-fig-30-title">图书馆的一张全景图</title><rect x="26" y="4" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="31.5" text-anchor="middle" font-size="15" fill="#231815">网页　发通知，收报名</text><rect x="26" y="53" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="80.5" text-anchor="middle" font-size="15" fill="#231815">程序和数据库　留记录</text><rect x="26" y="102" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="129.5" text-anchor="middle" font-size="15" fill="#231815">运行　发布、监控、恢复</text><rect x="26" y="151" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="178.5" text-anchor="middle" font-size="15" fill="#231815">手机和设备　增加入口</text><rect x="26" y="200" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="227.5" text-anchor="middle" font-size="15" fill="#231815">AI　依据资料回答</text><rect x="26" y="249" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="276.5" text-anchor="middle" font-size="15" fill="#231815">基础与设计　查分工和结果</text></svg><figcaption id="book-fig-30-desc"><strong>图书馆的一张全景图</strong>　同一项服务可以增加入口与能力。比较新工具时，先回到它承担的那件事。</figcaption></figure></section><noscript>
+			<ul>
+			<li id="finish-reference"><a href="/zh/jisuanji/reading-companion/#book-ref-finish-reference">把读物用作查阅工具</a></li>
+			<li id="finish-reference-title"><a href="/zh/jisuanji/reading-companion/#book-ref-finish-reference-title">把读物用作查阅工具</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-foundations-finish">查本章的原例、技术对照和细节</a></p><aside class="book-judgment">
+			<h3>走到这里，可以先怎么做？</h3>
+			<p>再遇到一个新需求，先问用户要完成什么，再画一次操作经过的地方。把每个工具放回相应的位置，比较它省下什么、增加了什么维护。最后用一次正常操作和一次失败操作验证方案。</p>
+			<p>遇到新的技术名时，可从技术档案和术语表继续查。准备上线、恢复或迁移时，还能回到做法与阶段提醒。</p>
+			<p><a href="/zh/jisuanji/">回到全书首页</a></p></aside>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。产品比较与笔记案例属于本书教学归纳。具体版本、型号、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://www.gov.uk/service-manual/service-standard" target="_blank" rel="noopener noreferrer">GOV.UK Service Standard</a>：理解用户、完整服务、包容性、迭代与成效。</li>
+			<li><a href="https://agilemanifesto.org/principles.html" target="_blank" rel="noopener noreferrer">敏捷宣言：原则</a>：持续交付可用软件、接受变化与回顾。</li>
+			<li><a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">W3C：WCAG 2.2</a>：可感知、可操作、可理解、稳健与可检验的成功标准。</li></ul></details>
+			<nav class="chapter-nav"><a href="#linear-case">← 上一篇</a><a href="/zh/jisuanji/#catalog">全书目录</a><a href="#top">本卷入口</a></nav></article></div>
+
+<book-slot name="footer"></book-slot>

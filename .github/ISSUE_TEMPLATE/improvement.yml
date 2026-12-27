@@ -1,0 +1,16 @@
+name: 改进建议
+description: 提出内容、查阅或阅读体验上的改进
+title: "[建议] "
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 相关章节或页面与建议
+      description: 请说明适用的阅读情境、希望解决的问题与可以检验的结果。
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 参考资料
+      description: 可附公开来源。改编或直接收录他人材料时请标出来源和条款。

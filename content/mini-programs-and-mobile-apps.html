@@ -1,0 +1,608 @@
+<book-slot name="reading-controls"></book-slot>
+
+<book-slot name="search"></book-slot>
+
+<header id="top">
+			<p class="eyebrow">卷四 在线阅读</p>
+			<h1>小程序与手机 App</h1>
+			<p class="lead">沿一次手机扫码借书，看看网页、小程序和 App 各能做什么，读者怎样知道书是否真的借成。</p>
+			<nav class="chapter-route" aria-label="卷四阅读顺序"><a href="#mobile-intro">导读与时间线</a><a href="#mobile-mini-runtime">1 小程序运行</a><a href="#mobile-mini-routes">2 小程序路线</a><a href="#mobile-mini-release">3 发布维护</a><a href="#mobile-ios">4 iOS</a><a href="#mobile-android">5 安卓</a><a href="#mobile-cross">6 跨平台</a><a href="#mobile-common">离线与设备能力</a><a href="#mobile-synthesis">综合串联</a><a href="#platform-choice">跨平台选型案例</a></nav>
+			<p class="small muted">可以从导读连续阅读，或直接查问题。手机上较宽的表格可在对应区域左右滑动。</p></header>
+
+<div class="reading">
+			<article id="mobile-intro" class="chapter" data-reader data-title="手机网页、小程序和手机 App，分别是什么？">
+			<p class="kicker">卷四　小程序与手机 App</p>
+			<h2 id="mobile-intro-title">手机网页、小程序和手机 App，分别是什么？</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">假如你在图书馆选好一本书，想用自己的手机扫一下书上的码，办完借阅再离开。同一个借书入口，可以做成手机网页、微信小程序，也可以做成安装到手机里的 App。</p>
+			<p>读者要知道怎么进入、扫到的是哪本书、最后有没有借成。三种入口可以把借阅交给同一套后台，怎样启动、怎样使用相机、断网后能做哪些事，还要分别看。</p>
+			<section id="mobile-history" class="search-unit" data-title="移动技术怎样演进：入口、语言和界面是几条不同的线" data-context="卷四">
+			<h3 id="mobile-history-title">移动技术怎样演进：入口、语言和界面是几条不同的线</h3>
+			<p>手机系统先后提供了自己的应用开发和分发方式。微信小程序后来增加了从微信进入的选择。跨平台工具则从另一处解决问题，让同一个团队能在多个平台上共用一部分代码。</p>
+			<p class="related-reading"><a href="/zh/jisuanji/#event-34">首款 Android 手机</a>　<a href="/zh/jisuanji/#history-app-store-open">Apple App Store 开放</a>　<a href="/zh/jisuanji/#history-wechat-mini-launch">微信小程序上线</a>　<a href="/zh/jisuanji/#event-35">Flutter 首个稳定版</a></p>
+			<details class="extend"><summary>查看本领域的时间线</summary>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>节点</th><th>变化和留下的影响</th></tr></thead><tbody>
+			<tr><td>2008：Android 1.0 SDK发布</td><td>手机系统向开发者提供相应应用能力；系统、设备与分发继续演进。</td></tr>
+			<tr><td>2014：Swift公开介绍</td><td>Apple应用增加现代语言路线，既有<a href="/zh/jisuanji/technology-reference/#tech-objective-c" class="tech-link">Objective-C</a>资产逐步接续。</td></tr>
+			<tr><td>2015：<a href="/zh/jisuanji/technology-reference/#tech-react-native" class="tech-link">React Native</a>公开介绍</td><td>把<a href="/zh/jisuanji/technology-reference/#tech-react" class="tech-link">React</a>组件组织思想用于移动界面，平台配合仍参与交付。</td></tr>
+			<tr><td>2016：Kotlin 1.0发布</td><td>语言稳定版本与后续Android采用分开看。</td></tr>
+			<tr><td>2017年1月：微信小程序推出</td><td>在微信之内增加服务入口和运行方式。</td></tr>
+			<tr><td>2018：Flutter 1.0发布</td><td>共享界面与平台集成形成一条代表路线。</td></tr>
+			<tr><td>2019：SwiftUI介绍；Android明确Kotlin优先</td><td>界面组织和语言方向分别演进。</td></tr>
+			<tr><td>2021：Compose 1.0发布</td><td>Android声明式界面路线进入1.0，与Views可渐进配合。</td></tr>
+			<tr><td>2023：KMP核心进入稳定阶段</td><td>按模块共享逻辑，界面可以继续选择原生或共享路线。</td></tr></tbody></table></div>
+			<p>这些年份表示公开介绍、正式上线或某个版本的节点，表中已经分别注明。新语言、新界面与新分发方式解决不同问题；历史资产、设备条件和使用场景让多条路线长期并存。</p></details></section>
+			<p class="reading-prerequisites">相关基础：<a href="/zh/jisuanji/web-apps-and-tech-choices/#web-workings">页面和后台怎样配合</a> · <a href="/zh/jisuanji/programs-and-data/#program-storage">数据从哪里取</a> · <a href="/zh/jisuanji/backend-and-ops/#ops-backend">后台与通信约定</a></p>
+			<section id="mobile-task" class="search-unit" data-title="先看手机带来了什么任务" data-context="卷四">
+			<h3 id="mobile-task-title">先看手机带来了什么任务</h3>
+			<p>要是读者已经从浏览器报名，就可以先用一条链接说明怎么进入借阅。在馆里也可用引导牌上的入口码打开服务，再去扫书上的码。入口码指向页面，书码用来识别实体书。</p>
+			<p>三种入口可以使用同一套借阅记录，前提是通过后台核对身份和权限。能否方便地扫码、拒绝权限以后怎样继续，还要在目标手机上分别试。</p>
+			<figure class="diagram book-figure" id="book-fig-18"><svg viewbox="0 0 344 118" role="img" aria-labelledby="book-fig-18-title" aria-describedby="book-fig-18-desc" focusable="false"><title id="book-fig-18-title">三个入口共用后台</title><defs><marker id="book-fig-18-a" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"></path></marker></defs><rect x="6" y="4" width="97" height="38" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="54.5" y="28.0" text-anchor="middle" font-size="15" fill="#231815">手机网页</text><line x1="54" y1="44" x2="172" y2="71" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-18-a)"></line><rect x="124" y="4" width="97" height="38" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.5" y="28.0" text-anchor="middle" font-size="15" fill="#231815">微信小程序</text><line x1="172" y1="44" x2="172" y2="71" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-18-a)"></line><rect x="241" y="4" width="97" height="38" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="289.5" y="28.0" text-anchor="middle" font-size="15" fill="#231815">手机 App</text><line x1="289" y1="44" x2="172" y2="71" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-18-a)"></line><rect x="82" y="76" width="180" height="38" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="100.0" text-anchor="middle" font-size="15" fill="#231815">馆藏和报名后台</text></svg><figcaption id="book-fig-18-desc"><strong>三个入口共用后台</strong>　三个入口都可以读取通知、办理相同业务。扫码和确认过程要看各入口怎样接设备和后台。</figcaption></figure></section>
+			<section id="mobile-layers" class="search-unit" data-title="做手机应用时，平台、语言和工具各管什么？" data-context="卷四">
+			<h3 id="mobile-layers-title">做手机应用时，平台、语言和工具各管什么？</h3>
+			<p>假如图书馆要做手机报名，从哪里进入由产品形态决定。例如微信小程序在微信里启动，手机 App 由系统启动。</p>
+			<p>开发者还要用语言写报名规则，用界面工具把输入框和按钮做出来，再用开发及发布工具完成测试和分发。平台、语言、界面和发布解决的是不同的事。</p>
+			<p>说「原生微信小程序」，指直接用微信提供的框架和接口；说「原生手机 App」，通常指用 iOS 或安卓自己的开发路线。看到「原生」两个字，可以先问它指的是哪个平台。</p>
+			<p>跨平台表示某些代码能够共用。共同业务、共同界面、不同平台配置可以同时存在；是否划算，要看实际共用多少、差异部分由谁维护。</p></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-mobile-intro">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-17。以下官方资料支持对应机制、历史节点与平台条件；笔记例子、组合比较和采用建议为本书教学归纳。平台条款、版本、费用与地区要求在实际交付前再次核对。</p>
+			<ul>
+			<li><a href="https://android-developers.googleblog.com/2008/09/announcing-android-10-sdk-release-1.html" target="_blank" rel="noopener noreferrer">Android：1.0 SDK发布</a>：2008年9月23日SDK 1.0发布节点。</li>
+			<li><a href="https://www.apple.com/newsroom/2014/06/02Apple-Releases-iOS-8-SDK-With-Over-4-000-New-APIs/" target="_blank" rel="noopener noreferrer">Apple：2014年iOS SDK公告</a>：2014年6月公开介绍Swift，区别于后来的开源和版本节点。</li>
+			<li><a href="https://reactnative.dev/blog/2015/03/26/react-native-bringing-modern-web-techniques-to-mobile" target="_blank" rel="noopener noreferrer">React Native：2015年公开介绍</a>：2015年3月公开介绍节点，Web组件思想与移动界面分工。</li>
+			<li><a href="https://blog.jetbrains.com/kotlin/2016/02/kotlin-1-0-released-pragmatic-language-for-jvm-and-android/" target="_blank" rel="noopener noreferrer">JetBrains：Kotlin 1.0发布</a>：2016年2月1.0发布节点，区别于更早发展。</li>
+			<li><a href="https://www.tencent.com/zh-cn/who-we-are/our-story/" target="_blank" rel="noopener noreferrer">腾讯：发展历程</a>：2017年1月微信推出小程序，作为平台公开上线节点。</li>
+			<li><a href="https://developers.googleblog.com/flutter-10-googles-portable-ui-toolkit/" target="_blank" rel="noopener noreferrer">Google：Flutter 1.0</a>：2018年12月4日首个稳定版发布。</li>
+			<li><a href="https://developer.apple.com/videos/play/wwdc2019/204/" target="_blank" rel="noopener noreferrer">Apple：WWDC 2019 SwiftUI介绍</a>：2019年公开介绍节点。</li>
+			<li><a href="https://developer.android.com/kotlin/first" target="_blank" rel="noopener noreferrer">Android：Kotlin优先路线</a>：官方对新Android开发的语言方向与<a href="/zh/jisuanji/technology-reference/#tech-java" class="tech-link">Java</a>互操作；与现有项目取舍分开。</li>
+			<li><a href="https://android-developers.googleblog.com/2021/07/jetpack-compose-announcement.html" target="_blank" rel="noopener noreferrer">Android：Compose 1.0公告</a>：2021年7月28日1.0发布节点。</li>
+			<li><a href="https://blog.jetbrains.com/kotlin/2023/11/kotlin-multiplatform-stable/" target="_blank" rel="noopener noreferrer">JetBrains：KMP稳定版</a>：2023年11月核心稳定节点，具体子能力各有状态。</li></ul></details>
+			<nav class="chapter-nav"><a href="/zh/jisuanji/backend-and-ops/#ops-synthesis">← 卷三综合串联</a><a href="#mobile-mini-runtime">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="mobile-mini-runtime" class="chapter" data-reader data-title="第一章 · 微信小程序在哪里运行，扫码借书经过哪里？">
+			<p class="kicker">卷四　小程序与手机 App</p>
+			<h2 id="mobile-mini-runtime-title">第一章 · 微信小程序在哪里运行，扫码借书经过哪里？</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">读者在微信里打开图书馆小程序。微信负责启动小程序，并按权限提供扫码能力；小程序拿到书号、展示待确认的书，再向图书馆后台提交。后台核对馆规并留下记录，然后把结果交回来。</p>
+			<section id="mobile-mini-host" class="search-unit" data-title="微信是宿主，小程序有自己的页面与逻辑" data-context="卷四">
+			<h3 id="mobile-mini-host-title">微信是宿主，小程序有自己的页面与逻辑</h3>
+			<p>小程序是在另一个应用提供的环境里运行的。微信负责打开馆里的小程序，并提供登录、扫码等能力，因此这里把微信叫作宿主。馆里的小程序负责自己的页面与借阅步骤。</p>
+			<p>用户少安装一个独立的 App，使用时仍要取得或复用小程序的程序内容。即使小程序已经打开，办理借阅还需要向图书馆的后台核对结果。</p></section><noscript>
+			<ul>
+			<li id="mobile-mini-files"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-mini-files">四类文件怎样配合，类比到哪里为止</a></li>
+			<li id="mobile-mini-files-title"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-mini-files-title">四类文件怎样配合，类比到哪里为止</a></li></ul></noscript>
+			<section id="mobile-mini-save" class="search-unit" data-title="小程序怎样把借书请求交给后台？" data-context="卷四">
+			<h3 id="mobile-mini-save-title">小程序怎样把借书请求交给后台？</h3>
+			<p>读者在微信小程序里扫书码。图书馆可能有三本书名一样的书，每一本都可以贴上不同的编号，系统凭这个编号知道是哪一册。小程序显示查到的书名，供读者确认。到这一步，读者只是选中了要借的书。</p>
+			<p>点「确认借阅」后，小程序把书号和本次操作的标记交给后台，后台按登录状态识别读者，检查这一本书能否借出。登记成功后返回借阅结果和到期时间。</p>
+			<p>如果手机没收到答复，界面可以显示「借阅结果待确认」。重新联网时，用同一次操作的标记查询或重试，后台再返回已有结果或按规则处理。读者最终以查到的借阅记录为准。</p>
+			<p class="related-reading"><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-offline">看断网后的查询与重试</a> · <a href="/zh/jisuanji/backend-and-ops/#ops-backend-verify">回看后台怎样保护同一个名额</a></p>
+			<figure class="diagram book-figure" id="book-fig-20"><svg viewbox="0 0 344 270" role="img" aria-labelledby="book-fig-20-title" aria-describedby="book-fig-20-desc" focusable="false"><title id="book-fig-20-title">扫一扫以后怎样借书</title><defs><marker id="book-fig-20-a" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"></path></marker></defs><rect x="26" y="4" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="31.5" text-anchor="middle" font-size="15" fill="#231815">相机读到图书编号</text><line x1="172" y1="50" x2="172" y2="70" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-20-a)"></line><rect x="26" y="74" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="101.5" text-anchor="middle" font-size="15" fill="#231815">小程序发编号和身份</text><line x1="172" y1="120" x2="172" y2="140" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-20-a)"></line><rect x="26" y="144" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="171.5" text-anchor="middle" font-size="15" fill="#231815">后台按馆规查可借状态</text><line x1="172" y1="190" x2="172" y2="210" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-20-a)"></line><rect x="26" y="214" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="241.5" text-anchor="middle" font-size="15" fill="#231815">页面告诉读者结果</text></svg><figcaption id="book-fig-20-desc"><strong>扫一扫以后怎样借书</strong>　扫描取得书号；小程序确认读者操作后交给后台；后台处理并留下结果，再由小程序显示给读者。</figcaption></figure></section>
+			<section id="mobile-mini-boundaries" class="search-unit" data-title="把入口便利与平台约束放在一起判断" data-context="卷四">
+			<h3 id="mobile-mini-boundaries-title">把入口便利与平台约束放在一起判断</h3>
+			<p>轻量记录、微信内分享和扫码进入，是值得比较的使用条件。独立品牌入口、持续后台工作或特殊系统连接，则需要更仔细比较App与其他形态。</p>
+			<p>小程序也能使用本地能力，但完整离线体验要明确<a href="/zh/jisuanji/technology-reference/#tech-cache" class="tech-link">缓存</a>、数据保存和恢复规则。用户退出、系统回收或版本更新后，哪些内容仍能读，哪些需要网络，拿实际任务验证。</p>
+			<p>平台提供的消息、支付或分享有各自资格与调用条件。先确认产品类型、账号、地区和目标设备，再选择具体服务；把已验证能力与待确认条件分开记。</p></section>
+			<section class="quiz">
+			<h3>试着用自己的话解释</h3>
+			<details><summary>小程序没有独立安装步骤，是否就没有代码包？</summary>
+			<p>仍有程序内容与更新机制，由微信平台参与载入和运行。</p></details>
+			<details><summary>微信识别到一个用户，产品还要做什么？</summary>
+			<p>建立可靠的业务登录状态与账号关联，并在实际数据入口检查归属和权限。</p></details>
+			<details><summary>为什么模拟器保存成功，还要真机验证？</summary>
+			<p>系统、网络、证书、接口和权限条件可能不同，目标环境需要实际检查。</p></details></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-mobile-mini-runtime">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-17。以下官方资料支持对应机制、历史节点与平台条件；笔记例子、组合比较和采用建议为本书教学归纳。平台条款、版本、费用与地区要求在实际交付前再次核对。</p>
+			<ul>
+			<li><a href="https://developers.weixin.qq.com/miniprogram/dev/framework/MINA.html" target="_blank" rel="noopener noreferrer">微信：小程序框架</a>：逻辑层、视图层、数据绑定、页面与平台API；本次直接读取官方页面。</li>
+			<li><a href="https://developers.weixin.qq.com/miniprogram/dev/framework/quickstart/code.html" target="_blank" rel="noopener noreferrer">微信：小程序代码构成</a>：JSON配置、WXML模板、WXSS样式和脚本分工；直接读取。</li>
+			<li><a href="https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/login.html" target="_blank" rel="noopener noreferrer">微信：小程序登录</a>：临时code交给开发者服务器，交换身份并建立业务登录态；秘密由后台保护。</li>
+			<li><a href="https://developers.weixin.qq.com/miniprogram/dev/framework/ability/network.html" target="_blank" rel="noopener noreferrer">微信：网络使用说明</a>：网络请求、域名和证书条件，开发测试与实际运行需分别核对。</li>
+			<li><a href="https://developers.weixin.qq.com/miniprogram/dev/framework/user-privacy/" target="_blank" rel="noopener noreferrer">微信：隐私保护指引填写</a>：声明与实际信息处理、提审版本相对应；页面平台要求不等于通用法律。</li>
+			<li><a href="https://developers.weixin.qq.com/miniprogram/dev/framework/runtime/update-mechanism.html" target="_blank" rel="noopener noreferrer">微信：小程序更新机制</a>：本地旧包、同步与异步更新、更新管理；发布不会立即改变全部用户版本。</li></ul></details>
+			<nav class="chapter-nav"><a href="#mobile-intro">← 上一篇</a><a href="#mobile-mini-routes">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="mobile-mini-routes" class="chapter" data-reader>
+			<p class="kicker">卷四　小程序与手机 App</p>
+			<h2 id="mobile-mini-routes-title">第二章 · 原生小程序、Taro、uni-app，分别省了什么</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">如果第一版只要在微信里扫书码，可以按微信提供的方式直接做。等手机网页或 App 也要复用借阅流程，再核对哪些页面和规则能搬过去，哪些扫码、登录与发布工作仍要各自处理。</p>
+			<section id="mobile-mini-native" class="search-unit" data-title="先把平台原生路线补完整" data-context="卷四">
+			<h3 id="mobile-mini-native-title">先把平台原生路线补完整</h3>
+			<p>按微信提供的方式做小程序，会用 WXML 组织页面内容、WXSS 安排样式，用脚本处理扫码、点击等操作，另有配置文件说明如何打开页面。微信开发者工具可帮助预览和调试。谁能借、能借多久等规则仍放到后台处理。</p>
+			<p>只要验证微信里的借阅路线，直接用平台原生方式通常更容易对照平台资料排查。需要同时做其他端时，再比较复用界面和共通规则能省多少维护，尤其留意登录、相机和提交流程是否要分别适配。</p></section><noscript>
+			<ul>
+			<li id="mobile-mini-taro"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-mini-taro">Taro：把共同界面和平台差异放进一套工程</a></li>
+			<li id="mobile-mini-taro-title"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-mini-taro-title">Taro：把共同界面和平台差异放进一套工程</a></li></ul></noscript><noscript>
+			<ul>
+			<li id="mobile-mini-uni"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-mini-uni">uni-app：统一开发规范，分别生成和运行</a></li>
+			<li id="mobile-mini-uni-title"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-mini-uni-title">uni-app：统一开发规范，分别生成和运行</a></li></ul></noscript>
+			<section id="mobile-mini-compare" class="search-unit" data-title="同一需求下比较，而不是比较三个名字" data-context="卷四">
+			<h3 id="mobile-mini-compare-title">同一需求下比较，而不是比较三个名字</h3>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>条件</th><th>原生方式重点看</th><th>Taro重点看</th><th>uni-app重点看</th></tr></thead><tbody>
+			<tr><td>仅微信、功能较小</td><td>直接平台组织与维护是否清楚。</td><td>共同工程收益能否覆盖额外工具。</td><td>统一规范能否带来实际便利。</td></tr>
+			<tr><td>已有React或Vue经验</td><td>平台知识需要新学哪些。</td><td>熟悉框架的哪些部分能迁移。</td><td>Vue写法与目标规范怎样接续。</td></tr>
+			<tr><td>计划多个端</td><td>哪些规则与后台可以共用。</td><td>目标、组件和专有文件的维护。</td><td>路线、条件编译和插件支持。</td></tr>
+			<tr><td>关键设备或复杂编辑</td><td>官方接口和组件的实际能力。</td><td>适配层和原生扩展能否接好。</td><td>插件及特定渲染路线能否满足。</td></tr></tbody></table></div>
+			<p>三条路线的后台都可采用合适接口、数据库和文件服务。身份、权限与数据格式若设计得清楚，可以供多个客户端使用；平台登录接入和客户端行为仍分别适配。</p>
+			<p>个人项目可以先选最确定的一个目标，保留清楚的数据与接口边界。确有第二端需求时，再把已经稳定的共同部分提取出来。</p></section><noscript>
+			<ul>
+			<li id="mobile-mini-change"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-mini-change">以后想换工具，要带走哪些东西</a></li>
+			<li id="mobile-mini-change-title"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-mini-change-title">以后想换工具，要带走哪些东西</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-mobile-mini-routes">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-17。以下官方资料支持对应机制、历史节点与平台条件；笔记例子、组合比较和采用建议为本书教学归纳。平台条款、版本、费用与地区要求在实际交付前再次核对。</p>
+			<ul>
+			<li><a href="https://developers.weixin.qq.com/miniprogram/dev/framework/quickstart/code.html" target="_blank" rel="noopener noreferrer">微信：小程序代码构成</a>：<a href="/zh/jisuanji/technology-reference/#tech-json" class="tech-link">JSON</a>配置、WXML模板、WXSS样式和脚本分工；直接读取。</li>
+			<li><a href="https://developers.weixin.qq.com/miniprogram/dev/framework/MINA.html" target="_blank" rel="noopener noreferrer">微信：小程序框架</a>：逻辑层、视图层、数据绑定、页面与平台API；本次直接读取官方页面。</li>
+			<li><a href="https://nervjs.github.io/taro-docs/docs/" target="_blank" rel="noopener noreferrer">Taro：官方介绍</a>：官方文档镜像说明React/Vue等与多个目标端；原docs.taro.zone本次访问异常，采用同项目镜像。</li>
+			<li><a href="https://nervjs.github.io/taro-docs/docs/envs/" target="_blank" rel="noopener noreferrer">Taro：跨平台开发</a>：环境标识、平台文件与条件处理，说明共享与差异。</li>
+			<li><a href="https://github.com/NervJS/taro" target="_blank" rel="noopener noreferrer">Taro：项目仓库</a>：项目定位、源码和维护入口；不以星标数推断适合程度。</li>
+			<li><a href="https://uniapp.dcloud.net.cn/tutorial/" target="_blank" rel="noopener noreferrer">uni-app：组成与跨端原理</a>：Vue等开发规范，编译器和不同端运行时。</li>
+			<li><a href="https://uniapp.dcloud.net.cn/tutorial/platform.html" target="_blank" rel="noopener noreferrer">uni-app：条件编译</a>：按平台处理组件、接口、样式等差异。</li></ul></details>
+			<nav class="chapter-nav"><a href="#mobile-mini-runtime">← 上一篇</a><a href="#mobile-mini-release">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="mobile-mini-release" class="chapter" data-reader>
+			<p class="kicker">卷四　小程序与手机 App</p>
+			<h2 id="mobile-mini-release-title">第三章 · 小程序怎样从本机进入用户手机，并长期维护</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">开发者用自己的手机扫通一次之后，馆员还要用接近读者的账号和设备试一遍。测试要覆盖相机拒绝授权、书已被借走和断网。再按平台当时的流程，把这一版交到普通读者手里。</p>
+			<section id="mobile-mini-version" class="search-unit" data-title="把开发、体验和线上版本分开" data-context="卷四">
+			<h3 id="mobile-mini-version-title">把开发、体验和线上版本分开</h3>
+			<figure class="diagram">
+			<ol class="flow">
+			<li><strong>开发与自测</strong>检查代码和局部行为</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>预览与体验</strong>在合适手机走真实任务</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>上传与提审</strong>固定候选，准备对应资料</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>发布</strong>把通过流程的版本交给线上</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>观察与更新</strong>接续用户版本、异常和数据</li></ol><figcaption>平台流程与业务验收互相配合。上传完成、审核通过和用户更新分别记录。</figcaption></figure>
+			<p>开发者工具中的模拟器便于快速修改。真机预览检查设备表现，体验版本让合适成员验证一套稳定候选。候选内容确认后，再提交审核和发布。</p>
+			<p>账号拥有者、项目成员、体验成员的权限不同。把上传、发布、回退和敏感平台设置交给合适的人或受控流程，个人项目也要保留账号控制权。</p>
+			<p>自动上传可以减少重复操作，代码版本、测试结果和候选内容要能对应起来。发布器自动化与平台审核是不同职责。</p></section>
+			<section id="mobile-mini-submission" class="search-unit" data-title="提审资料要对应真实行为" data-context="卷四">
+			<h3 id="mobile-mini-submission-title">提审资料要对应真实行为</h3>
+			<p>发布前先让同事在体验版本走一趟完整借书，核对扫码、登录、隐私说明和失败提示。通过审核并发布后，再用真实读者入口复测。若需要修改，先把审核反馈对应到具体操作。</p>
+			<figure class="diagram book-figure" id="book-fig-21"><svg viewbox="0 0 344 128" role="img" aria-labelledby="book-fig-21-title" aria-describedby="book-fig-21-desc" focusable="false"><title id="book-fig-21-title">从体验版到正式发布</title><defs><marker id="book-fig-21-a" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"></path></marker></defs><rect x="88" y="4" width="168" height="38" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="28.0" text-anchor="middle" font-size="15" fill="#231815">提交审核和验证</text><line x1="146" y1="44" x2="86" y2="69" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-21-a)"></line><line x1="198" y1="44" x2="258" y2="69" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-21-a)"></line><rect x="8" y="73" width="155" height="51" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="85.5" y="94.0" text-anchor="middle" font-size="15" fill="#231815">通过</text><text x="85.5" y="113.0" text-anchor="middle" font-size="15" fill="#231815">发布后复测入口</text><rect x="181" y="73" width="155" height="51" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="258.5" y="94.0" text-anchor="middle" font-size="15" fill="#231815">需要修改</text><text x="258.5" y="113.0" text-anchor="middle" font-size="15" fill="#231815">核对原因再提交</text></svg><figcaption id="book-fig-21-desc"><strong>从体验版到正式发布</strong>　先用体验版走完整借书流程，再按实际平台安排审核与更新。</figcaption></figure></section>
+			<section id="mobile-mini-update" class="search-unit" data-title="发布新包之后，后台仍可能收到旧客户端请求" data-context="卷四">
+			<h3 id="mobile-mini-update-title">发布新包之后，后台仍可能收到旧客户端请求</h3>
+			<p>微信客户端会在相应时机检查和下载更新，本次打开可能继续使用已有旧包。官方提供更新机制和相关管理能力，产品需要照顾未更新的用户。</p>
+			<p>例如后台增加“摘要状态”字段，先让旧客户端仍能保存基本笔记，新客户端再使用新字段。改变接口含义或删除字段时，安排兼容期、提示与恢复。</p>
+			<p>准备应用新包时，先保护未提交文字，告诉用户何时重启更合适。客户端更新、后台发布和数据库迁移分别对应版本，避免一端先变就让另一端失效。</p>
+			<p>遇到异常可以停用功能、按平台能力回退相应版本，后台和数据按卷三的恢复流程接续。把问题范围、用户版本和服务状态联系起来追查。</p></section><noscript>
+			<ul>
+			<li id="mobile-mini-maintain"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-mini-maintain">给发布后的核心任务留一套检查</a></li>
+			<li id="mobile-mini-maintain-title"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-mini-maintain-title">给发布后的核心任务留一套检查</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-mobile-mini-release">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-17。以下官方资料支持对应机制、历史节点与平台条件；笔记例子、组合比较和采用建议为本书教学归纳。平台条款、版本、费用与地区要求在实际交付前再次核对。</p>
+			<ul>
+			<li><a href="https://developers.weixin.qq.com/miniprogram/dev/framework/quickstart/release.html" target="_blank" rel="noopener noreferrer">微信：协同工作和发布</a>：开发、体验、审核与线上版本，成员权限和发布流程；直接读取。</li>
+			<li><a href="https://developers.weixin.qq.com/miniprogram/dev/framework/user-privacy/" target="_blank" rel="noopener noreferrer">微信：隐私保护指引填写</a>：声明与实际信息处理、提审版本相对应；页面平台要求不等于通用法律。</li>
+			<li><a href="https://developers.weixin.qq.com/miniprogram/dev/framework/ability/network.html" target="_blank" rel="noopener noreferrer">微信：网络使用说明</a>：网络请求、域名和证书条件，开发测试与实际运行需分别核对。</li>
+			<li><a href="https://developers.weixin.qq.com/miniprogram/dev/framework/runtime/update-mechanism.html" target="_blank" rel="noopener noreferrer">微信：小程序更新机制</a>：本地旧包、同步与异步更新、更新管理；发布不会立即改变全部用户版本。</li></ul></details>
+			<nav class="chapter-nav"><a href="#mobile-mini-routes">← 上一篇</a><a href="#mobile-ios">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="mobile-ios" class="chapter" data-reader data-title="第四章 · 怎样把一个功能做成 iPhone App？">
+			<p class="kicker">卷四　小程序与手机 App</p>
+			<h2 id="mobile-ios-title">第四章 · 怎样把一个功能做成 iPhone App？</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">假如图书馆也要提供 iPhone App，读者从手机桌面打开它，应用要显示书名、取得扫码权限并呈现借阅结果。Swift、SwiftUI 和 Xcode 分别帮助写程序、做界面和调试打包。</p>
+			<p class="reading-prerequisites">相关基础：<a href="/zh/jisuanji/technology-reference/#tech-swift">Swift</a> · <a href="/zh/jisuanji/technology-reference/#tech-objective-c">Objective-C</a> · <a href="/zh/jisuanji/technology-reference/#tech-swiftui">SwiftUI</a> · <a href="/zh/jisuanji/technology-reference/#tech-uikit">UIKit</a> · <a href="/zh/jisuanji/technology-reference/#tech-xcode">Xcode</a></p>
+			<section id="mobile-ios-stack" class="search-unit" data-title="先搭一套能够讨论的完整组合" data-context="卷四">
+			<h3 id="mobile-ios-stack-title">先搭一套能够讨论的完整组合</h3>
+			<p>借阅 App 可以用 Swift 写功能，用 SwiftUI 写页面，用 Xcode 调试和打包。已有 UIKit 页面可以继续维护，也能与 SwiftUI 在同一个产品里配合。遇到维护多年的项目，还可能在部分代码里见到 Objective-C。</p>
+			<p>用哪套界面工具，可以先看已有代码、要用到的设备功能和团队能维护哪条路线。扫码权限、登录和实际借阅，还是要在目标 iPhone 上走一遍。</p>
+			<p>下面用笔记工具再对照一次这些组件的职责，便于你把这套理解带到自己的产品。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>组成</th><th>笔记客户端中的工作</th></tr></thead><tbody>
+			<tr><td>Swift与所需库</td><td>表达记录、编辑、同步等规则。</td></tr>
+			<tr><td>SwiftUI或UIKit及其配合</td><td>组织<a href="/zh/jisuanji/technology-reference/#tech-list" class="tech-link">列表</a>、编辑、导航和交互。</td></tr>
+			<tr><td>本地存储与系统接口</td><td>保存草稿、文件，调用录音等能力。</td></tr>
+			<tr><td>业务后台</td><td>共享账号、权限、数据与长期任务。</td></tr>
+			<tr><td>Xcode和分发配套</td><td>构建、设备测试、签名与发布。</td></tr></tbody></table></div></section><noscript>
+			<ul>
+			<li id="mobile-ios-languages"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-ios-languages">Swift和Objective-C怎样放在历史与资产里认识</a></li>
+			<li id="mobile-ios-languages-title"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-ios-languages-title">Swift和Objective-C怎样放在历史与资产里认识</a></li></ul></noscript><noscript>
+			<ul>
+			<li id="mobile-ios-ui"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-ios-ui">SwiftUI与UIKit：组织方式不同，可以一起使用</a></li>
+			<li id="mobile-ios-ui-title"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-ios-ui-title">SwiftUI与UIKit：组织方式不同，可以一起使用</a></li></ul></noscript>
+			<section id="mobile-ios-device" class="search-unit" data-title="设备功能、后台工作与隐私怎样进入设计" data-context="卷四">
+			<h3 id="mobile-ios-device-title">设备功能、后台工作与隐私怎样进入设计</h3>
+			<p>录音功能至少包含解释用途、请求麦克风、开始结束、文件保存、上传和失败接续。系统接口只是链条一部分，用户也可能拒绝或撤销许可。</p>
+			<p>相机、照片和蓝牙等能力同样按目标接口处理。先确定需要拍新照片还是选择已有文件，让用户只提供任务所需信息。</p>
+			<p>应用切到后台后，系统按机制安排工作，持续时间和调度由具体任务条件决定。需要可靠完成的长摘要或<a href="/zh/jisuanji/technology-reference/#tech-batch" class="tech-link">批量处理</a>，可以把任务交给后台，并在客户端显示可查询状态。</p>
+			<p>测试锁屏、切换应用、网络中断和重新打开后，草稿与进度能否接续。把设备上已保存、等待同步和云端完成分别说明。</p></section><noscript>
+			<ul>
+			<li id="mobile-ios-delivery"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-ios-delivery">从Windows参与开发，到Apple环境完成交付</a></li>
+			<li id="mobile-ios-delivery-title"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-ios-delivery-title">从Windows参与开发，到Apple环境完成交付</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-mobile-ios">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-17。以下官方资料支持对应机制、历史节点与平台条件；笔记例子、组合比较和采用建议为本书教学归纳。平台条款、版本、费用与地区要求在实际交付前再次核对。</p>
+			<ul>
+			<li><a href="https://www.swift.org/about/" target="_blank" rel="noopener noreferrer">Swift：语言介绍</a>：通用语言、工具与Objective-C影响；具体编译平台按工具支持核对。</li>
+			<li><a href="https://www.apple.com/newsroom/2014/06/02Apple-Releases-iOS-8-SDK-With-Over-4-000-New-APIs/" target="_blank" rel="noopener noreferrer">Apple：2014年iOS SDK公告</a>：2014年6月公开介绍Swift，区别于后来的开源和版本节点。</li>
+			<li><a href="https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html" target="_blank" rel="noopener noreferrer">Apple：Objective-C归档指南</a>：语言与既有Apple软件生态的关系；明确为归档资料，不证明当前首选。</li>
+			<li><a href="https://developer.apple.com/swiftui/" target="_blank" rel="noopener noreferrer">Apple：SwiftUI</a>：声明界面、状态与开发工具，可逐步与UIKit配合。</li>
+			<li><a href="https://developer.apple.com/documentation/uikit" target="_blank" rel="noopener noreferrer">Apple：UIKit</a>：窗口、视图、事件与界面基础；本次另读取官方文档<a href="/zh/jisuanji/technology-reference/#tech-json" class="tech-link">JSON</a>内容。</li>
+			<li><a href="https://developer.apple.com/xcode/" target="_blank" rel="noopener noreferrer">Apple：Xcode</a>：代码、构建、模拟器、调试与开发工作流的工具位置。</li>
+			<li><a href="https://developer.apple.com/xcode/system-requirements" target="_blank" rel="noopener noreferrer">Apple：Xcode系统要求</a>：各版本支持的macOS、SDK及设备范围，选版本时分别检查。</li>
+			<li><a href="https://developer.apple.com/help/account/basics/about-your-developer-account" target="_blank" rel="noopener noreferrer">Apple：开发者账号</a>：账号与开发者计划的分工，资格和费用在实际发布时核对。</li>
+			<li><a href="https://developer.apple.com/testflight/" target="_blank" rel="noopener noreferrer">Apple：TestFlight</a>：分发测试构建、收集反馈及外部测试相关要求。</li>
+			<li><a href="https://docs.flutter.dev/deployment/ios" target="_blank" rel="noopener noreferrer">Flutter：构建与发布iOS应用</a>：即使使用跨平台框架，也需Xcode与macOS构建环境，以及签名、测试和分发步骤。</li>
+			<li><a href="https://developer.apple.com/documentation/backgroundtasks" target="_blank" rel="noopener noreferrer">Apple：Background Tasks</a>：系统安排后台工作；本次读取其官方Markdown版本。</li>
+			<li><a href="https://developer.apple.com/app-store/review/guidelines/" target="_blank" rel="noopener noreferrer">Apple：App审核指南</a>：提交质量、隐私与数据处理、业务功能相关规则，按目标地区与用途核对。</li></ul>
+			<p>本次正文复核（2026-11-19） · <a href="https://developer.apple.com/documentation/swiftui/uikit-integration">Apple：SwiftUI 与 UIKit 的配合</a></p></details>
+			<nav class="chapter-nav"><a href="#mobile-mini-release">← 上一篇</a><a href="#mobile-android">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="mobile-android" class="chapter" data-reader data-title="第五章 · 怎样让一个安卓 App 在不同手机上都能用？">
+			<p class="kicker">卷四　小程序与手机 App</p>
+			<h2 id="mobile-android-title">第五章 · 怎样让一个安卓 App 在不同手机上都能用？</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">假如借阅 App 也要给安卓读者用，界面和业务规则可以先在一部手机上做出来，再拿常见的不同设备验证相机、权限和返回应用后的状态。发行渠道也要按读者实际怎样安装来选。</p>
+			<p class="reading-prerequisites">相关基础：<a href="/zh/jisuanji/technology-reference/#tech-kotlin">Kotlin</a> · <a href="/zh/jisuanji/technology-reference/#tech-java">Java</a> · <a href="/zh/jisuanji/technology-reference/#tech-android-studio">Android Studio</a></p>
+			<section id="mobile-android-stack" class="search-unit" data-title="安卓借阅 App 需要哪些工具，各负责什么？" data-context="卷四">
+			<h3 id="mobile-android-stack-title">安卓借阅 App 需要哪些工具，各负责什么？</h3>
+			<p>安卓端可以用 Kotlin 写功能，用 Jetpack Compose 写界面，用 Android Studio 调试和打包。维护旧项目时，经常需要理解 Java 代码和基于传统 View 的页面，也可以按页面逐步更新。</p>
+			<p>先用真实设备确认系统相机权限、扫码结果和重新打开 App 后显示的借阅状态。用到厂商服务或特定分发渠道时，再按目标读者的设备和安装方式核对。</p>
+			<p>下面的表以笔记工具为例，同样可以用来理解各层职责。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>组成</th><th>任务</th></tr></thead><tbody>
+			<tr><td>Kotlin或既有Java代码</td><td>表达编辑、校验与同步等规则。</td></tr>
+			<tr><td>Compose或Views及其配合</td><td>安排<a href="/zh/jisuanji/technology-reference/#tech-list" class="tech-link">列表</a>、输入、导航和反馈。</td></tr>
+			<tr><td>本地数据与设备接口</td><td>保存草稿、处理文件及许可。</td></tr>
+			<tr><td>后台和共享约定</td><td>接续账号、数据及长期工作。</td></tr>
+			<tr><td><a href="/zh/jisuanji/technology-reference/#tech-android" class="tech-link">Android</a>工具与分发</td><td>构建、签名、设备检查和更新。</td></tr></tbody></table></div></section><noscript>
+			<ul>
+			<li id="mobile-android-languages"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-android-languages">Kotlin优先与Java资产怎样并存</a></li>
+			<li id="mobile-android-languages-title"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-android-languages-title">Kotlin优先与Java资产怎样并存</a></li></ul></noscript><noscript>
+			<ul>
+			<li id="mobile-android-ui"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-android-ui">Compose和Views怎样选择与混用</a></li>
+			<li id="mobile-android-ui-title"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-android-ui-title">Compose和Views怎样选择与混用</a></li></ul></noscript>
+			<section id="mobile-android-variation" class="search-unit" data-title="安卓系统、设备服务和渠道，是不同条件" data-context="卷四">
+			<h3 id="mobile-android-variation-title">安卓系统、设备服务和渠道，是不同条件</h3>
+			<p>两部安卓手机可能来自不同厂商，系统版本和节电设置也可能不同。图书馆可以先找几种读者常用的设备，比较打开相机、从权限提示返回、切出 App 再打开这三个动作。</p>
+			<p>安卓系统提供运行能力，商店和厂商渠道承担分发等工作。读者来自哪里、通常怎样安装，关系到选哪种渠道。要是以后再连接温湿度设备，也要把蓝牙许可、配对和断线恢复放在目标设备上测试。</p></section>
+			<section id="mobile-android-background" class="search-unit" data-title="前台、后台和再次打开，要能连成一件事" data-context="卷四">
+			<h3 id="mobile-android-background-title">前台、后台和再次打开，要能连成一件事</h3>
+			<p>读者看着借阅画面时，通常把 App 叫作在前台。切去接电话后，它能不能继续工作，要看安卓系统对不同任务的安排。等用户返回时，可以带着原来的操作标记重新查这次借阅。</p>
+			<p>如果产品还要上传录音等较大文件，则另行保存本机文件、进度和任务标记，安排失败后继续。读者离开当前画面，已做的操作也应该有地方可查。</p></section><noscript>
+			<ul>
+			<li id="mobile-android-release"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-android-release">安装包、签名与持续更新怎样接续</a></li>
+			<li id="mobile-android-release-title"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-android-release-title">安装包、签名与持续更新怎样接续</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-mobile-android">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-17。以下官方资料支持对应机制、历史节点与平台条件；笔记例子、组合比较和采用建议为本书教学归纳。平台条款、版本、费用与地区要求在实际交付前再次核对。</p>
+			<ul>
+			<li><a href="https://developer.android.com/kotlin/first" target="_blank" rel="noopener noreferrer">Android：Kotlin优先路线</a>：官方对新Android开发的语言方向与Java互操作；与现有项目取舍分开。</li>
+			<li><a href="https://developer.android.com/compose" target="_blank" rel="noopener noreferrer">Android：Jetpack Compose</a>：官方推荐的现代原生界面工具，使用Kotlin，具体采用按项目条件。</li>
+			<li><a href="https://developer.android.com/develop/ui/compose/migrate/interoperability-apis" target="_blank" rel="noopener noreferrer">Android：Compose与Views互操作</a>：可在既有Views中采用Compose，也可在Compose内使用Views。</li>
+			<li><a href="https://developer.android.com/studio/intro" target="_blank" rel="noopener noreferrer">Android：认识Android Studio</a>：构建、模拟器、调试与测试配套的开发环境。</li>
+			<li><a href="https://developer.android.com/studio/publish/app-signing" target="_blank" rel="noopener noreferrer">Android：应用签名</a>：安装包签名、上传密钥与应用签名密钥等分工；更新接续条件。</li>
+			<li><a href="https://developer.android.com/distribute/marketing-tools/alternative-distribution" target="_blank" rel="noopener noreferrer">Android：其他分发方式</a>：商店之外也有分发路线，实际安装、安全和渠道规则仍要核对。</li>
+			<li><a href="https://developer.android.com/training/permissions/requesting" target="_blank" rel="noopener noreferrer">Android：运行时权限</a>：按功能请求、处理拒绝并保留其他可用功能；原生与跨平台均要处理。</li>
+			<li><a href="https://developer.android.com/develop/ui/compose/notifications/notification-permission" target="_blank" rel="noopener noreferrer">Android：通知权限</a>：通知受系统版本、权限与用户选择等条件影响。</li>
+			<li><a href="https://developer.android.com/develop/background-work/background-tasks" target="_blank" rel="noopener noreferrer">Android：后台任务</a>：不同任务类型和系统限制，资源与电量取舍。</li>
+			<li><a href="https://kotlinlang.org/docs/multiplatform/kmp-overview.html" target="_blank" rel="noopener noreferrer">JetBrains：Kotlin Multiplatform</a>：逐步共享模块或业务逻辑，也可结合<a href="/zh/jisuanji/technology-reference/#tech-compose-multiplatform" class="tech-link">Compose Multiplatform</a>共享界面。</li></ul>
+			<p>本次正文复核（2026-11-19） · <a href="https://developer.android.com/develop/ui/compose/migrate/interoperability-apis/compose-in-views">Android：在传统界面中使用 Compose</a></p></details>
+			<nav class="chapter-nav"><a href="#mobile-ios">← 上一篇</a><a href="#mobile-cross">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="mobile-cross" class="chapter" data-reader>
+			<p class="kicker">卷四　小程序与手机 App</p>
+			<h2 id="mobile-cross-title">第六章 · 跨平台究竟共享什么，Flutter、React Native和KMP怎样比较</h2>
+			<p class="book-length" data-noindex="true">正文约 4 分钟</p>
+			<p class="deck">如果 iPhone 和安卓都有借阅入口，两边都要确认书号、处理请求并展示结果。比较跨平台工具时，可以从这几个动作入手，分别看界面、共通规则和系统能力能共享多少。</p>
+			<section id="mobile-sharing-levels" class="search-unit" data-title="把共享拆成三层，才能算清收益" data-context="卷四">
+			<h3 id="mobile-sharing-levels-title">把共享拆成三层，才能算清收益</h3>
+			<p>可以共用三样不同的东西：同一个后台、相同的业务规则、同一块界面代码。即使用了跨平台工具，扫码、权限提示和各个平台怎样发布，都还要在真实设备上验证。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>层次</th><th>可能共用</th><th>还需分别处理</th></tr></thead><tbody>
+			<tr><td>业务和数据</td><td>校验、同步协议、转换与部分请求规则。</td><td>身份接入、平台存储和具体库支持。</td></tr>
+			<tr><td>界面</td><td>组件组织、布局、主题和部分交互。</td><td>系统风格、输入、特殊控件与可访问性。</td></tr>
+			<tr><td>工程和交付</td><td>部分工具、依赖和自动步骤。</td><td>目标配置、签名、真机、审核与渠道。</td></tr></tbody></table></div>
+			<figure class="diagram book-figure" id="book-fig-19"><svg viewbox="0 0 344 132" role="img" aria-labelledby="book-fig-19-title" aria-describedby="book-fig-19-desc" focusable="false"><title id="book-fig-19-title">可共用和要分别验证的事</title><rect x="8" y="6" width="155" height="39" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="85.5" y="30.5" text-anchor="middle" font-size="15" fill="#231815">可评估共用</text><rect x="181" y="6" width="155" height="39" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="258.5" y="30.5" text-anchor="middle" font-size="15" fill="#231815">分别验证</text><text x="85" y="76" text-anchor="middle" font-size="15" fill="#231815">后台数据和业务规则</text><text x="85" y="95" text-anchor="middle" font-size="15" fill="#231815">部分界面代码</text><text x="259" y="76" text-anchor="middle" font-size="15" fill="#231815">扫码、权限提示</text><text x="259" y="95" text-anchor="middle" font-size="15" fill="#231815">安装与发布</text></svg><figcaption id="book-fig-19-desc"><strong>可共用和要分别验证的事</strong>　跨平台的收益取决于具体共享哪一部分，设备操作可以在手机上实测。</figcaption></figure></section><noscript>
+			<ul>
+			<li id="mobile-flutter"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-flutter">Flutter：以自己的控件与渲染配套共享界面</a></li>
+			<li id="mobile-flutter-title"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-flutter-title">Flutter：以自己的控件与渲染配套共享界面</a></li></ul></noscript><noscript>
+			<ul>
+			<li id="mobile-react-native"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-react-native">React Native：继承组件思路，接上原生组件与模块</a></li>
+			<li id="mobile-react-native-title"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-react-native-title">React Native：继承组件思路，接上原生组件与模块</a></li></ul></noscript><noscript>
+			<ul>
+			<li id="mobile-kmp"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-kmp">KMP：可以先只共享业务，界面继续由各端组织</a></li>
+			<li id="mobile-kmp-title"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-kmp-title">KMP：可以先只共享业务，界面继续由各端组织</a></li></ul></noscript>
+			<section id="mobile-cross-compare" class="search-unit" data-title="同一项借阅任务下，怎样比较三条跨平台路线？" data-context="卷四">
+			<h3 id="mobile-cross-compare-title">同一项借阅任务下，怎样比较三条跨平台路线？</h3>
+			<p>用同一次借书比较。Flutter 可以共享较多界面和逻辑；扫码通常通过平台插件接入。React Native 也能共用不少界面代码，必要时调用平台能力，运行与适配仍需两端测试。Kotlin Multiplatform 可以先共用请求处理和借阅规则，两端界面按项目选择分别写或采用共享界面方案。</p>
+			<p>如果馆里已有两端界面、只是两套借阅规则越来越难保持一致，可以先看共享逻辑是否省事。如果团队主要想同时做出两端界面，再比较界面共享能省多少工作、扫码能力能否可靠接入，以及各自如何发布和维护。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>路线</th><th>共同部分的代表方式</th><th>值得比较的条件</th><th>重点验证</th></tr></thead><tbody>
+			<tr><td>Flutter</td><td>Dart业务与较多控件界面。</td><td>希望两端体验相近，愿意采用相应界面与工具。</td><td>插件、编辑输入、平台集成、产物和资源。</td></tr>
+			<tr><td>React Native</td><td>组件组织、JS/TS业务及部分界面。</td><td>已有React知识或资产，可承担移动适配。</td><td>原生模块、架构兼容、设备任务和调试。</td></tr>
+			<tr><td>KMP＋各端界面</td><td>共同Kotlin业务，界面分别维护。</td><td>重视平台界面或已有原生资产，业务重复明显。</td><td>共享库、平台实现、两端工程与业务一致。</td></tr>
+			<tr><td>KMP＋多平台界面</td><td>进一步采用Compose Multiplatform。</td><td>共同界面收益明确且目标支持合适。</td><td>各目标控件、体验、版本与适配。</td></tr></tbody></table></div></section><noscript>
+			<ul>
+			<li id="mobile-cross-exit"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-cross-exit">让AI给出能验证、能退出的方案</a></li>
+			<li id="mobile-cross-exit-title"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-cross-exit-title">让AI给出能验证、能退出的方案</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-mobile-cross">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-17。以下官方资料支持对应机制、历史节点与平台条件；笔记例子、组合比较和采用建议为本书教学归纳。平台条款、版本、费用与地区要求在实际交付前再次核对。</p>
+			<ul>
+			<li><a href="https://docs.flutter.dev/resources/architectural-overview" target="_blank" rel="noopener noreferrer">Flutter：架构概览</a>：Dart、控件、渲染与平台集成层的分工。</li>
+			<li><a href="https://dart.dev/overview" target="_blank" rel="noopener noreferrer">Dart：概览</a>：语言、运行与<a href="/zh/jisuanji/technology-reference/#tech-compilation" class="tech-link">编译</a>目标，Flutter使用Dart，语言与框架各有位置。</li>
+			<li><a href="https://docs.flutter.dev/deployment/ios" target="_blank" rel="noopener noreferrer">Flutter：构建与发布iOS应用</a>：即使使用跨平台框架，也需<a href="/zh/jisuanji/technology-reference/#tech-xcode" class="tech-link">Xcode</a>与macOS构建环境，以及签名、测试和分发步骤。</li>
+			<li><a href="https://reactnative.dev/docs/platform-specific-code" target="_blank" rel="noopener noreferrer">React Native：平台专门代码</a>：共享代码与按平台调整的组织方式。</li>
+			<li><a href="https://reactnative.dev/docs/native-platform" target="_blank" rel="noopener noreferrer">React Native：原生平台</a>：原生模块和原生组件；采用库时核对当前架构兼容。</li>
+			<li><a href="https://kotlinlang.org/docs/multiplatform/kmp-overview.html" target="_blank" rel="noopener noreferrer">JetBrains：Kotlin Multiplatform</a>：逐步共享模块或业务逻辑，也可结合Compose Multiplatform共享界面。</li>
+			<li><a href="https://blog.jetbrains.com/kotlin/2023/11/kotlin-multiplatform-stable/" target="_blank" rel="noopener noreferrer">JetBrains：KMP稳定版</a>：2023年11月核心稳定节点，具体子能力各有状态。</li>
+			<li><a href="https://kotlinlang.org/docs/multiplatform/compose-multiplatform-and-jetpack-compose.html" target="_blank" rel="noopener noreferrer">JetBrains：两种Compose的关系</a>：Compose Multiplatform扩展Jetpack Compose到更多目标，不能混为同一个范围。</li></ul>
+			<p>本次正文复核（2026-11-19） · <a href="https://kotlinlang.org/docs/multiplatform/kmp-overview.html">JetBrains：Kotlin Multiplatform 的共享方式</a> · <a href="https://reactnative.dev/docs/platform-specific-code">React Native：处理平台差异</a> · <a href="https://docs.flutter.dev/platform-integration/platform-channels">Flutter：连接各平台的功能</a></p></details>
+			<nav class="chapter-nav"><a href="#mobile-android">← 上一篇</a><a href="#mobile-common">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="mobile-common" class="chapter" data-reader>
+			<p class="kicker">卷四　小程序与手机 App</p>
+			<h2 id="mobile-common-title">把离线、通知和设备连接接成完整体验</h2>
+			<p class="book-length" data-noindex="true">正文约 6 分钟</p>
+			<p class="deck">读者在书架旁扫完书码，手机突然没信号。已经下载到本机的馆规可能还能打开；扫码得到的书号也能先留在本机。借阅能否登记成功，要等后台答复。本章沿这个过程看离线、重试和通知各要告诉读者什么。</p>
+			<section id="mobile-offline" class="search-unit" data-title="断网时怎样继续，借阅结果什么时候能确认？" data-context="卷四">
+			<h3 id="mobile-offline-title">断网时怎样继续，借阅结果什么时候能确认？</h3>
+			<p>没网时，手机还能展示已提前存好的馆规或借阅记录，但这些信息可能不是最新的。它也可以先留住刚扫到的书号，让读者恢复网络后继续。</p>
+			<p>如果按下提交时没收到答复，处理可能已经在后台完成，也可能还没送到。界面可以说「借阅结果待确认」，联网后带着同一个操作标记查询或重试。确认以前，提醒读者先留在馆内核对结果。</p>
+			<p>有些工作可以约定完全离线完成，例如保存一条笔记草稿。本例的借阅要核对馆内共享的库存和读者权限，采用后台确认。</p>
+			<p class="related-reading"><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-mini-save">先看一次扫码借阅怎样办理</a></p>
+			<p>如果产品是笔记工具，也可以沿图里的草稿、同步和确认三段来检查。</p>
+			<figure class="diagram">
+			<ol class="flow">
+			<li><strong>输入</strong>及时保存本地草稿</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>本地记录</strong>保留账号、编号与变化</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>等待同步</strong>联网后发送相应操作</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>后台接续</strong>检查权限、重复和冲突</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>客户端确认</strong>更新状态，必要时让用户处理</li></ol><figcaption>离线体验由本地可靠保存、身份、同步和反馈共同组成，<a href="/zh/jisuanji/technology-reference/#tech-sqlite" class="tech-link">SQLite</a>等只是可用组成之一。</figcaption></figure></section>
+			<section id="mobile-conflicts" class="search-unit" data-title="两位读者都扫了同一本书，借阅结果以哪里为准？" data-context="卷四">
+			<h3 id="mobile-conflicts-title">两位读者都扫了同一本书，借阅结果以哪里为准？</h3>
+			<p>同一本实体书被不同读者几乎同时扫描时，两部手机都能识别它。后台决定哪条借阅有效，并让另一位读者看见对应的状态。手机从本机旧记录恢复时，也要重新查当前结果。</p>
+			<p>同一个账号换了设备后，可以从后台查到已经成功的借阅。若仍显示「待确认」，先核对它对应哪次操作，避免把暂时读到的状态当作刚刚完成的结果。</p>
+			<p>换成笔记工具时，两台手机可以各自修改同一篇文字。下表是这个情形的几种做法。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>做法</th><th>得到什么</th><th>付出什么</th></tr></thead><tbody>
+			<tr><td>保留最后被接受的版本</td><td>实现相对直接，适合某些可覆盖状态。</td><td>较早修改可能被覆盖，需明确时序与影响。</td></tr>
+			<tr><td>保留两份或展示差异</td><td>用户能看见并选择，适合重要内容。</td><td>增加界面与处理步骤。</td></tr>
+			<tr><td>按字段或专门规则合并</td><td>可以减少某些人工处理。</td><td>需定义冲突、顺序、删除与失败边界。</td></tr></tbody></table></div></section>
+			<section id="mobile-capability-flow" class="search-unit" data-title="手机录音之后，文件怎样安全保存？" data-context="卷四">
+			<h3 id="mobile-capability-flow-title">手机录音之后，文件怎样安全保存？</h3>
+			<p>相机只是手机的一种能力。换一个设备功能，以笔记工具的录音为例，也可以沿权限、操作、本机保存和后续处理这几步来检查。</p>
+			<figure class="diagram">
+			<ol class="flow">
+			<li><strong>说明用途</strong>用户知道为什么需要</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>检查许可</strong>允许、拒绝或已撤销</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>执行与保存</strong>记录进行中和本地结果</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>上传或同步</strong>网络条件与失败接续</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>继续使用</strong>回放、导出、删除与取消</li></ol><figcaption>权限只是链条一环，用户还需要知道内容保存在哪里、怎样继续或退出。</figcaption></figure>
+			<p>点击录音后，手机要先确认这款应用能不能用麦克风。用户拒绝时，仍可用文字记录；录音上传失败时，先留住本地文件，稍后再试。用户删除内容时，还要按产品规则处理本机、云端和备份中的记录。</p>
+			<p>照片和设备连接也可沿这条链思考。蓝牙连接硬件时再加入发现、配对、断线重连、设备身份和数据格式；平台允许某项接口之后，还需端到端验证实际设备。</p></section>
+			<section id="mobile-notify" class="search-unit" data-title="通知与后台任务：帮助继续，而不是制造不确定" data-context="卷四">
+			<h3 id="mobile-notify-title">通知与后台任务：帮助继续，而不是制造不确定</h3>
+			<p>图书馆可以用通知提醒读者还书。手机按已知日期安排的提醒，可以叫本地通知；到期日由馆里变化后再发出的消息，通常由服务端触发。微信小程序、iOS 与安卓采用的能力和许可分别核对。</p>
+			<p>读者可能关闭通知，消息也可能晚到。借阅记录和到期时间需要随时在产品里查得到。点开一条通知时，再确认登录与借阅记录，不把通知里较早的日期当作当前结果。</p>
+			<p>还有一些产品需要把同步或摘要安排在用户离开页面后完成。可以留下任务编号，等人回来时查进度。能否在后台持续执行，需要按相应系统机制验证。</p></section>
+			<section id="mobile-verify" class="search-unit" data-title="用一份共同任务清单，分别验证各端" data-context="卷四">
+			<h3 id="mobile-verify-title">用一份共同任务清单，分别验证各端</h3>
+			<p>做一张各入口共用的检查单。正常扫码并借成一次；拒绝相机授权后试手输书号或求助馆员；扫码后断网一次；另试后台已经回应、但手机没收到的情况。</p>
+			<p>每一步都写清读者应当看见什么。同一账号在网页查询时，应能看见同一套后台已经确认的借阅结果。各入口还要在实际支持的设备、系统和版本上核对。</p>
+			<div class="table-wrap">
+			<table><caption>在支持的设备上按同一张清单核对</caption><thead>
+			<tr><th scope="col">测试动作</th><th scope="col">读者应当知道什么</th></tr></thead><tbody>
+			<tr><td>允许相机，扫码并提交</td><td>看到准确的书名、后台确认的结果和到期时间。</td></tr>
+			<tr><td>拒绝相机</td><td>知道怎样手输书号，或请馆员处理。</td></tr>
+			<tr><td>提交后断开网络</td><td>看到结果待确认，找到继续查询的入口。</td></tr>
+			<tr><td>重新联网，查询或重试</td><td>能得到同一次借阅的结果，不会多出第二条。</td></tr>
+			<tr><td>从另一个入口登录查询</td><td>能看到后台现有结果。</td></tr></tbody></table></div></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-mobile-common">查本章的原例、技术对照和细节</a></p>
+			<details class="quiz"><summary>读完试着回答三道题</summary>
+			<p><strong>扫码出现书名，说明办成了吗？</strong> 这时已经识别要借的书，还要确认提交并等后台答复。</p>
+			<p><strong>手机断网时能做什么？</strong> 若应用已下载馆规，可以继续查看；若已扫到书号，可以保留。借阅结果还要查询确认。</p>
+			<p><strong>为什么要带上同一次操作的标记？</strong> 后台可能已经处理，带原标记有机会找回答复，避免又生成一次借阅。</p></details>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-17。以下官方资料支持对应机制、历史节点与平台条件；笔记例子、组合比较和采用建议为本书教学归纳。平台条款、版本、费用与地区要求在实际交付前再次核对。</p>
+			<ul>
+			<li><a href="https://developer.android.com/topic/architecture/data-layer/offline-first" target="_blank" rel="noopener noreferrer">Android：离线优先应用</a>：本地数据源、网络接续、冲突与同步；示例技术按<a href="/zh/jisuanji/technology-reference/#tech-android" class="tech-link">Android</a>，通用任务由本书归纳。</li>
+			<li><a href="https://developer.android.com/training/permissions/requesting" target="_blank" rel="noopener noreferrer">Android：运行时权限</a>：按功能请求、处理拒绝并保留其他可用功能；原生与跨平台均要处理。</li>
+			<li><a href="https://developer.android.com/develop/ui/compose/notifications/notification-permission" target="_blank" rel="noopener noreferrer">Android：通知权限</a>：通知受系统版本、权限与用户选择等条件影响。</li>
+			<li><a href="https://developer.android.com/develop/background-work/background-tasks" target="_blank" rel="noopener noreferrer">Android：后台任务</a>：不同任务类型和系统限制，资源与电量取舍。</li>
+			<li><a href="https://developer.apple.com/documentation/backgroundtasks" target="_blank" rel="noopener noreferrer">Apple：Background Tasks</a>：系统安排后台工作；本次读取其官方Markdown版本。</li>
+			<li><a href="https://developers.weixin.qq.com/miniprogram/dev/framework/runtime/update-mechanism.html" target="_blank" rel="noopener noreferrer">微信：小程序更新机制</a>：本地旧包、同步与异步更新、更新管理；发布不会立即改变全部用户版本。</li>
+			<li><a href="https://developers.weixin.qq.com/miniprogram/dev/framework/ability/network.html" target="_blank" rel="noopener noreferrer">微信：网络使用说明</a>：网络请求、域名和证书条件，开发测试与实际运行需分别核对。</li></ul></details>
+			<nav class="chapter-nav"><a href="#mobile-cross">← 上一篇</a><a href="#mobile-synthesis">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="mobile-synthesis" class="chapter" data-reader>
+			<p class="kicker">卷四　小程序与手机 App</p>
+			<h2 id="mobile-synthesis-title">为同一个产品选择客户端，写成一套完整方案</h2>
+			<p class="book-length" data-noindex="true">正文约 2 分钟</p>
+			<p class="deck">假如图书馆已经有网站，你要判断下一步该完善手机网页，试微信小程序，还是做手机 App。可以从一次借书倒推：读者从哪里进入、怎样扫码、什么时候需要网络，后台又怎样让不同入口看见同一份结果。</p>
+			<section id="mobile-note-paths" class="search-unit" data-title="三条借阅入口，怎样比较各自的职责？" data-context="卷四">
+			<h3 id="mobile-note-paths-title">三条借阅入口，怎样比较各自的职责？</h3>
+			<p>已有手机网页、用户会打开链接时，可以先做馆情查询和报名；扫码能力要到目标浏览器和设备实测，也可以留手输或找馆员的入口。</p>
+			<p>如果读者日常从微信进入，并且需要现场扫码，可以试微信小程序。若读者频繁使用借阅服务，而且需要更完整的本机能力，再计算做和维护 App 的代价。它们可以调用共同的后台，但登录凭据、相机权限、失败界面和发行仍要分别检查。</p>
+			<div class="table-wrap">
+			<table><caption>三个借阅入口的取舍</caption><thead>
+			<tr><th scope="col">入口</th><th scope="col">什么时候纳入考虑</th><th scope="col">分别核对</th></tr></thead><tbody>
+			<tr><td>手机网页</td><td>读者经常从通知链接进入，馆里已有可用的网站。</td><td>浏览器能否读取书码，权限拒绝后的替代入口。</td></tr>
+			<tr><td>微信小程序</td><td>读者常从微信进入，需要现场扫码。</td><td>平台登录、扫码、测试与发布流程。</td></tr>
+			<tr><td>手机 App</td><td>使用频繁，确有更深入的本机能力需求。</td><td>iOS 和安卓的验证、发行、维护和用户安装成本。</td></tr></tbody></table></div></section><noscript>
+			<ul>
+			<li id="mobile-ai-review"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-ai-review">让AI补齐方案中的六个空白</a></li>
+			<li id="mobile-ai-review-title"><a href="/zh/jisuanji/reading-companion/#book-ref-mobile-ai-review-title">让AI补齐方案中的六个空白</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-mobile-synthesis">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-17。以下官方资料支持对应机制、历史节点与平台条件；笔记例子、组合比较和采用建议为本书教学归纳。平台条款、版本、费用与地区要求在实际交付前再次核对。</p>
+			<ul>
+			<li><a href="https://developers.weixin.qq.com/miniprogram/dev/framework/MINA.html" target="_blank" rel="noopener noreferrer">微信：小程序框架</a>：逻辑层、视图层、数据绑定、页面与平台API；本次直接读取官方页面。</li>
+			<li><a href="https://developer.apple.com/swiftui/" target="_blank" rel="noopener noreferrer">Apple：SwiftUI</a>：声明界面、状态与开发工具，可逐步与UIKit配合。</li>
+			<li><a href="https://developer.android.com/compose" target="_blank" rel="noopener noreferrer">Android：Jetpack Compose</a>：官方推荐的现代原生界面工具，使用Kotlin，具体采用按项目条件。</li>
+			<li><a href="https://docs.flutter.dev/resources/architectural-overview" target="_blank" rel="noopener noreferrer">Flutter：架构概览</a>：<a href="/zh/jisuanji/technology-reference/#tech-dart" class="tech-link">Dart</a>、控件、渲染与平台集成层的分工。</li>
+			<li><a href="https://reactnative.dev/docs/platform-specific-code" target="_blank" rel="noopener noreferrer">React Native：平台专门代码</a>：共享代码与按平台调整的组织方式。</li>
+			<li><a href="https://kotlinlang.org/docs/multiplatform/kmp-overview.html" target="_blank" rel="noopener noreferrer">JetBrains：Kotlin Multiplatform</a>：逐步共享模块或业务逻辑，也可结合<a href="/zh/jisuanji/technology-reference/#tech-compose-multiplatform" class="tech-link">Compose Multiplatform</a>共享界面。</li>
+			<li><a href="https://developer.android.com/topic/architecture/data-layer/offline-first" target="_blank" rel="noopener noreferrer">Android：离线优先应用</a>：本地数据源、网络接续、冲突与同步；示例技术按<a href="/zh/jisuanji/technology-reference/#tech-android" class="tech-link">Android</a>，通用任务由本书归纳。</li>
+			<li><a href="https://developer.android.com/studio/publish/app-signing" target="_blank" rel="noopener noreferrer">Android：应用签名</a>：安装包签名、上传密钥与应用签名密钥等分工；更新接续条件。</li></ul></details>
+			<nav class="chapter-nav"><a href="#mobile-common">← 上一篇</a><a href="#platform-choice">下一篇</a><a href="#top">本卷入口</a></nav>
+			<nav class="chapter-nav"><a href="/zh/jisuanji/ai-applications/">继续卷五：AI 与数据应用</a></nav></article>
+			<article id="platform-choice" class="chapter" data-reader>
+<p class="kicker">实践二　从网站扩展到小程序、手机与电脑</p>
+<h2 id="platforms-title">同一个笔记产品，应该做在哪些平台</h2>
+			<p class="book-length" data-noindex="true">正文约 11 分钟</p>
+<p class="deck">换一个产品练习。假如你要做一款个人笔记工具，重点可能是离线记录、录音和导出。上一章比较借阅入口用到的问法还适用，具体答案随任务而变。下面按网站、小程序、手机 App 和桌面软件逐一比较。</p>
+<section id="platform-needs" class="search-unit" data-title="先决定能力与入口，再决定做哪一种应用" data-context="平台选择">
+<h3 id="platform-needs-title">同样叫“记笔记”，重点可能完全不同</h3>
+			<p>共同任务仍是记录、搜索、导出、跨设备访问与账号隔离。先把“跨设备”说具体：手机浏览器访问也是一种方式，安装多个 App 则会增加另一组工作。</p>
+			<p class="coach-start">用户是打开链接就记，还是从微信群进入？需要长时间离线、录音、通知或持续读取设备吗？大量处理电脑文件吗？先回答这些问题，再决定入口。</p>
+
+
+<p>按这个顺序讨论：用户任务，需要的能力，合适的入口，平台里的技术组合，最后安排后台和长期维护。这样每项技术都有采用理由。</p>
+</section>
+<section id="platform-overview" class="search-unit" data-title="网站、小程序、iOS、安卓与桌面的一页对照" data-context="平台选择">
+<h3 id="platform-overview-title">先看各个入口提供什么条件</h3>
+			<p class="coach-start">下表按任务路径比较：用户从哪里进入，能用什么能力，发布与维护要做什么。</p>
+<div class="table-wrap">
+			<table><caption>这些是比较维度。具体接口、权限和分发条件按目标平台、版本及地区核对。</caption><thead>
+			<tr><th>形态</th><th>入口与可能价值</th><th>主要需要核对</th></tr></thead><tbody>
+<tr><td>网站</td><td>通过网址访问，便于链接分享和统一更新。</td><td>浏览器、离线需求、系统能力、实际网络与内容可见性。</td></tr>
+<tr><td>微信小程序</td><td>在微信中进入，可结合对应平台提供的能力。</td><td>平台 API、账号映射、审核、隐私与后台运行条件。</td></tr>
+<tr><td>iOS App</td><td>安装到苹果设备，可结合系统提供的交互与功能。</td><td>开发与签名工具、设备权限、生命周期、测试与发布。</td></tr>
+<tr><td>安卓 App</td><td>安装到安卓设备，可结合系统能力及不同分发渠道。</td><td>设备与系统差异、权限、后台策略、渠道规则。</td></tr>
+<tr><td>桌面软件</td><td>可围绕本机文件、多个窗口和电脑工作流设计。</td><td>不同系统集成、安装签名、更新、权限与资源占用。</td></tr>
+</tbody></table></div>
+
+<details class="misconceptions"><summary>手机体验要实际检查什么？</summary>
+			<p>无论网站还是 App，都要实际检查手机上的文字、触摸、输入及断网反馈。先看人能否顺利完成任务，再评价移动体验。</p></details></section>
+<section id="platform-web" class="search-unit" data-title="网站路线：先验证需要什么，何时保留浏览器入口" data-context="平台选择">
+<h3 id="platform-web-title">网站：先让用户能通过链接完成任务</h3>
+			<p class="coach-start">网站可以通过链接进入，一个后台服务不同屏幕。界面随尺寸重新排列，叫响应式布局；在手机上也要能顺利输入、保存和查询。</p>
+
+
+<p>浏览器能完成主要任务时，保留它可以少维护额外客户端。需要的能力确实受限后，再比较其他入口。卷一的技术栈案例讲网站内部怎样搭配工具。</p>
+<details class="misconceptions"><summary>浏览器能力怎样核对？</summary>
+			<p>增加离线编辑、系统通知或设备连接时，逐项查目标浏览器和系统。网页也有离线与安装相关路线，但实际支持要结合具体能力核对。</p></details>
+			<p class="small muted related-reading">相关说明：<a href="/zh/jisuanji/web-apps-and-tech-choices/#web-stacks">网站技术栈案例</a></p></section>
+<section id="platform-mini" class="search-unit" data-title="小程序：原生、Taro、uni-app 怎样比较" data-context="小程序路线">
+<h3 id="platform-mini-title">小程序：平台既提供便利，也定义边界</h3>
+			<p class="coach-start">用户经常从微信群进入时，可以比较微信小程序。平台提供运行条件，也规定可用能力与发布方式。</p>
+			<p>小程序运行在微信等宿主里，宿主就是提供运行空间和能力的平台。微信有自己的页面、组件和接口，网页中使用的浏览器接口要分别适配。</p>
+
+<p>只面向微信、需要的能力明确时，可先比较平台原生方式：直接按平台约定开发和调试。以后转到其他平台，界面与接口可能需要重新适配。</p>
+			<p>Taro 提供基于 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-react">React</a>、<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-vue">Vue</a> 等生态的跨端路线，组件、接口和页面导航有自己的约定；uni-app 提供基于 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-vue">Vue</a> 的多端路线。先用所需功能验证目标端、插件与关键能力，再判断能复用多少。</p>
+
+<div class="table-wrap">
+			<table><thead>
+			<tr><th>路线</th><th>为什么考虑</th><th>何时不必急着采用</th></tr></thead><tbody>
+<tr><td>平台原生方式</td><td>以单一平台为重点，希望直接理解平台组件和能力。</td><td>已经明确需要多个端共用较多内容时，要比较重复开发与适配成本。</td></tr>
+<tr><td>Taro</td><td>已有相应 Web 生态经验，希望评估跨端复用。</td><td>只做一个很小的端时，额外构建层和差异调试未必值得。</td></tr>
+<tr><td>uni-app</td><td>以 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-vue">Vue</a> 等相关能力为基础，评估多个目标端。</td><td>先在目标端试关键能力与插件，再决定采用。</td></tr>
+</tbody></table></div>
+
+<p>微信身份和网站账号需要对应到同一位用户。把绑定、登录、退出、隐私与数据权限一起设计，才能让不同入口正确访问同一份笔记。</p>
+			<p>准备发布时核对平台账号、接口能力、隐私要求和版本流程。这里的微信例子依据官方示例仓库与工具资料；实际政策、能力和审核安排使用时查当前官方说明。</p>
+<p class="small muted related-reading">相关说明：<a href="/zh/jisuanji/reading-companion/#term-host">宿主环境</a></p></section>
+<section id="platform-ios" class="search-unit" data-title="iOS：Swift、Objective-C、SwiftUI 与 UIKit" data-context="iOS 路线">
+<h3 id="platform-ios-title">iOS：语言和界面框架分别选择</h3>
+			<p class="coach-start">面向苹果设备时，Swift、Objective-C 是语言，SwiftUI、UIKit 是组织界面的框架。系统交互或设备能力重要，可以比较直接围绕系统开发的原生路线，同时安排开发工具、测试与发布；若还做安卓，再决定共享哪些逻辑。</p>
+			<p>SwiftUI 用界面与数据状态的关系描述许多界面工作，并配合苹果工具；UIKit 积累了大量项目和系统组件经验。Apple 支持两者配合，维护旧项目时可按需要混用与逐步调整。</p>
+
+
+
+
+<details class="misconceptions"><summary>苹果界面与发布工具</summary>
+			<p>界面之外，数据怎样存、系统能力怎样调用，也要分别安排。</p>
+			<p>标准 iOS 构建发布涉及 macOS（苹果电脑系统）、Xcode（开发工具）、签名与账号配置，签名用于核对发布者和软件内容等，这些也要算进工具和维护成本。可用合适的构建环境或服务承担部分工作；跨平台方案仍需完成相应平台流程。</p></details></section>
+<section id="platform-android" class="search-unit" data-title="安卓：Kotlin、Java、Compose、Views 与设备差异" data-context="安卓路线">
+<h3 id="platform-android-title">安卓：除了界面，还要理解系统如何安排应用</h3>
+			<p class="coach-start">安卓笔记除编辑与列表，还可能用通知、文件和设备连接。先列清目标系统与设备，再验证界面和后台任务。</p>
+			<p>Kotlin、Java 是语言；Jetpack Compose、Views 是界面组织方式。Compose 是官方现代界面工具，Views 仍在许多既有项目和组件中使用。是否迁移，要结合原代码和任务判断。</p>
+
+<p>原生安卓可以围绕系统能力组织功能。测试时要覆盖选定的系统版本、权限、屏幕尺寸、硬件差异和分发渠道。</p>
+			<p>手机后台运行要按任务设计。Android 对不同任务有不同机制和条件，以协调电量与资源；可靠上传或提醒，要选对应方式并在目标设备验证。</p>
+
+<p>已有成熟安卓代码时，先评估继续维护和局部改进；同时要做 iOS，再比较共享逻辑或共享界面的收益与代价。</p>
+</section>
+<section id="platform-cross" class="search-unit" data-title="Flutter、React Native、Kotlin Multiplatform 共享什么" data-context="跨平台路线">
+<h3 id="platform-cross-title">跨平台：先问共享的是哪一部分</h3>
+			<p class="coach-start">同时做 iOS 与安卓，分别看能共享数据规则、界面还是开发流程。列表、搜索和数据格式有共性；录音、通知、文件、蓝牙和后台任务要逐项核对插件与平台。构建、签名、真机测试和发布仍分别安排。</p>
+
+<div class="table-wrap">
+			<table><thead>
+			<tr><th>代表路线</th><th>主要思路</th><th>可能的价值与代价</th></tr></thead><tbody>
+<tr><td>Flutter</td><td>使用 Dart 这种编程语言及相应界面工具组织跨平台应用，并连接平台服务。</td><td>可复用较多界面与逻辑；需学习相关生态，验证插件、系统集成和具体平台体验。</td></tr>
+<tr><td>React Native</td><td>使用 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-react">React</a> 等相关方式组织移动界面，并与原生能力配合。</td><td>可利用 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-react">React</a> 经验；移动组件、平台代码和原生依赖仍需适配。</td></tr>
+<tr><td>Kotlin Multiplatform</td><td>按需要共享部分逻辑；也可结合 Compose Multiplatform 共享界面。</td><td>可渐进复用并保留原生界面；共享边界和双平台工程仍需要设计。</td></tr>
+<tr><td>分别原生开发</td><td>各端直接围绕自身系统组织。</td><td>便于分别处理系统体验和能力；维护多端时要协调逻辑、一致性和交付节奏。</td></tr>
+</tbody></table></div>
+
+<p>算总成本时，一起看原有能力、系统连接、可用组件和维护年限。先验证最关键、最不确定的功能，再决定共享多少；共享后台与共享客户端代码也分别判断。</p>
+</section>
+<noscript>
+			<ul>
+			<li id="platform-desktop"><a href="/zh/jisuanji/reading-companion/#book-ref-platform-desktop">桌面：系统原生、Electron、Tauri、Qt 的取舍</a></li>
+			<li id="platform-desktop-title"><a href="/zh/jisuanji/reading-companion/#book-ref-platform-desktop-title">桌面：系统原生、Electron、Tauri、Qt 的取舍</a></li></ul></noscript>
+<section id="platform-shared" class="search-unit" data-title="多个客户端怎样共享后台、数据与账号" data-context="平台选择">
+<h3 id="platform-shared-title">哪些可以共享，哪些要分别处理？</h3>
+			<p class="coach-start">后台可以统一笔记归属、导出和删除规则，各端处理显示、输入与系统能力。共用规则能减少不同客户端行为不一致。</p>
+<figure class="diagram">
+			<ol class="flow">
+			<li><strong>不同入口</strong>网页、小程序、App、桌面<span>界面与设备能力分别适配</span></li>
+			<li class="arrow" aria-hidden="true">↔</li>
+			<li><strong>共同约定</strong>接口、身份和同步规则<span>业务逻辑可按条件复用</span></li>
+			<li class="arrow" aria-hidden="true">↔</li>
+			<li><strong>共同数据</strong>笔记、归属、历史与附件<span>权限在正确位置执行</span></li></ol><figcaption>这是可供比较的一种组织方式，实际后台是否集中由产品条件决定。</figcaption></figure>
+
+
+
+<details class="misconceptions"><summary>桌面与轻量工具怎样比较？</summary>
+			<p>两台设备离线改同一条笔记，联网后要处理两份修改。<a href="/zh/jisuanji/reading-companion/#term-sync">同步</a>需要版本、冲突和恢复规则。暂时不需要离线时，可先减少这项复杂度，同时记录未来增加它的条件。</p>
+			<p>网站更新后，旧 App 和设备程序可能仍在使用。后台要考虑这些旧版本，安排接口兼容和升级节奏。</p></details></section>
+<section id="platform-path" class="search-unit" data-title="需求变化怎样改变平台选择" data-context="平台选择">
+<h3 id="platform-path-title">让需求变化推动选择，而不是一次把所有端做齐</h3>
+			<p class="coach-start">先做最能完成核心任务的入口；实际遇到限制后，再判断增加哪端、能共用什么、要多维护什么。</p>
+<ol class="quick-route">
+<li><strong>先验证记录和找回：</strong>若浏览器入口能够满足任务，可先评估网站与已有后台。验证的是产品流程，不只是页面样子。</li>
+<li><strong>主要依靠微信入口：</strong>评估小程序，并核对关键 API、账号关系与平台规则；再决定是否值得引入多端工具。</li>
+<li><strong>设备能力成为核心：</strong>在目标 iOS、安卓设备上验证录音、通知、离线或蓝牙，再比较原生与跨平台方案。</li>
+<li><strong>本机工作流成为核心：</strong>比较桌面路线、扩展或脚本，不把“做一个桌面窗口”当成完整系统集成。</li>
+<li><strong>增加一个硬件设备：</strong>先确认设备数据通过什么链路进入产品，以及手机或小程序能否承担所需角色，再进入硬件选型。</li>
+</ol>
+
+<details class="misconceptions"><summary>离线与旧版本多了哪些工作？</summary>
+			<p>入口或设备能力已明确时，也可以直接从对应平台开始。起点来自任务，而不是要求所有产品都先做网站。</p></details></section>
+<noscript>
+			<ul>
+			<li id="platform-failure-paths"><a href="/zh/jisuanji/reading-companion/#book-ref-platform-failure-paths">App 与多端异常：保留输入、离线冲突、权限和签名</a></li>
+			<li id="platform-failure-paths-title"><a href="/zh/jisuanji/reading-companion/#book-ref-platform-failure-paths-title">App 与多端异常：保留输入、离线冲突、权限和签名</a></li></ul></noscript>
+
+<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-platform-choice">查本章的原例、技术对照和细节</a></p><aside class="book-judgment">
+			<h3>走到这里，可以先怎么做？</h3>
+			<p>先保留能完成查看和报名的网页。若在微信里进入并核对扫码借书能明显省步骤，再试小程序。需要可靠离线、持续使用设备能力或已有手机端工作流时，把 App 纳入比较。先在真实设备跑通借书和失败提示。</p>
+			<p>借书入口做顺了，还有读者想直接问「有没有讲唐朝的书」。下一卷要分清先把搜索做好，还是需要一段根据馆藏资料写出的答复。 <a href="/zh/jisuanji/ai-applications/#ai-intro">继续读卷五</a></p></aside>
+			<details class="sources"><summary>本章来源与适用范围</summary>
+			<p>新增资料核验：2026-11-16。跨端产品案例、表格中的条件判断和路线顺序为本书教学归纳。没有实测各技术的速度、包体或国内网络，不作固定排名。平台政策和具体版本支持需在实际项目中再次核对。</p>
+			<ol>
+<li>小程序：<a href="https://github.com/wechat-miniprogram/miniprogram-demo" target="_blank" rel="noopener noreferrer">微信官方示例</a>；<a href="https://docs.taro.zone/docs/" target="_blank" rel="noopener noreferrer">Taro 官方介绍</a>及<a href="https://docs.taro.zone/docs/react-overall" target="_blank" rel="noopener noreferrer">与 Web 的差异</a>；<a href="https://uniapp.dcloud.net.cn/" target="_blank" rel="noopener noreferrer">uni-app 官方介绍</a>。微信政策页面未作为本次可完整提取的证据，故不列固定额度、审核时限或逐项 API 承诺。</li>
+<li>iOS：<a href="https://developer.apple.com/swiftui/" target="_blank" rel="noopener noreferrer">SwiftUI 与 UIKit 配合</a>；<a href="https://developer.apple.com/app-store/review/guidelines/" target="_blank" rel="noopener noreferrer">App Review 官方要求</a>；<a href="https://docs.flutter.dev/deployment/ios" target="_blank" rel="noopener noreferrer">iOS 构建与发布流程示例</a>。</li>
+<li>安卓：<a href="https://developer.android.com/develop/ui/compose/documentation" target="_blank" rel="noopener noreferrer">Compose 官方说明</a>；<a href="https://developer.android.com/develop/background-work/background-tasks" target="_blank" rel="noopener noreferrer">后台任务与运行条件</a>。</li>
+<li>跨平台：<a href="https://docs.flutter.dev/resources/architectural-overview" target="_blank" rel="noopener noreferrer">Flutter 架构</a>；<a href="https://reactnative.dev/docs/platform-specific-code" target="_blank" rel="noopener noreferrer">React Native 平台专门代码</a>；<a href="https://kotlinlang.org/docs/multiplatform/kmp-overview.html" target="_blank" rel="noopener noreferrer">Kotlin Multiplatform 的不同共享范围</a>。</li>
+<li>桌面：<a href="https://www.electronjs.org/docs/latest/tutorial/process-model" target="_blank" rel="noopener noreferrer">Electron 进程模型</a>；<a href="https://v2.tauri.app/concept/architecture/" target="_blank" rel="noopener noreferrer">Tauri 架构</a>；<a href="https://doc.qt.io/qt-6/qt-intro.html" target="_blank" rel="noopener noreferrer">Qt 介绍</a>。网页增强能力：<a href="https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps" target="_blank" rel="noopener noreferrer">MDN：渐进式 Web 应用</a>。</li>
+</ol></details>
+<nav class="chapter-nav" aria-label="相关专题与案例"><a href="/zh/jisuanji/">全书首页</a><a href="/zh/jisuanji/desktop-and-embedded/#hardware-case">专题案例 · 古籍室温湿度监测</a><a href="#top">本页入口</a></nav>
+<nav class="chapter-nav"><a href="#mobile-synthesis">← 上一篇</a><a href="/zh/jisuanji/#catalog">全书目录</a><a href="#top">本卷入口</a><a href="/zh/jisuanji/ai-applications/">继续读卷五 · AI 与数据应用</a></nav></article></div>
+
+<book-slot name="footer"></book-slot>

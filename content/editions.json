@@ -1,0 +1,108 @@
+{
+  "version": "v9.9.2",
+  "pages": {
+    "catalog": {
+      "route": "/zh/jisuanji/",
+      "offline": "计算机技术通识.html",
+      "title": "总目录",
+      "description": "按图书馆的七个项目读懂网站、程序、移动应用、AI、硬件和计算基础，也可以按问题查阅全书。",
+      "bar_label": "计算机技术通识",
+      "search_prompt": "可查名称、别名和正文，也可以试试「换服务商时怎么带走附件」。",
+      "volume": false,
+      "demo": false
+    },
+    "technology-reference": {
+      "route": "/zh/jisuanji/technology-reference/",
+      "offline": "00-技术档案.html",
+      "title": "技术档案",
+      "description": "按技术名称查角色、采用条件、成本和替代方案，并沿来源核查适用范围。",
+      "bar_label": "查技术",
+      "search_prompt": "可以搜中文、英文名、别名和正文；输入常见问题也能找相关内容。",
+      "volume": false,
+      "demo": false
+    },
+    "web-apps-and-tech-choices": {
+      "route": "/zh/jisuanji/web-apps-and-tech-choices/",
+      "offline": "01-Web应用与选型.html",
+      "title": "卷一 · Web 应用与选型",
+      "description": "从图书馆网站和报名表出发，理解浏览器、前后台分工和网站技术栈的选择。",
+      "bar_label": "卷一 · Web 应用与选型",
+      "search_prompt": "可以搜中文、英文名、别名和正文；输入常见问题也能找相关内容。",
+      "volume": true,
+      "demo": false
+    },
+    "programs-and-data": {
+      "route": "/zh/jisuanji/programs-and-data/",
+      "offline": "02-程序与数据.html",
+      "title": "卷二 · 程序与数据",
+      "description": "沿图书馆的报名名单，学习程序如何执行规则，数据怎样组织、保存和查回。",
+      "bar_label": "卷二 · 程序与数据",
+      "search_prompt": "可以搜中文、英文名、别名和正文；输入常见问题也能找相关内容。",
+      "volume": true,
+      "demo": false
+    },
+    "backend-and-ops": {
+      "route": "/zh/jisuanji/backend-and-ops/",
+      "offline": "03-后台上线与长期运行.html",
+      "title": "卷三 · 后台、上线与长期运行",
+      "description": "从两名读者争报最后一个名额出发，理解接口、托管、上线和服务恢复。",
+      "bar_label": "卷三 · 后台、上线与长期运行",
+      "search_prompt": "可以搜中文、英文名、别名和正文；输入常见问题也能找相关内容。",
+      "volume": true,
+      "demo": true
+    },
+    "mini-programs-and-mobile-apps": {
+      "route": "/zh/jisuanji/mini-programs-and-mobile-apps/",
+      "offline": "04-小程序与手机App.html",
+      "title": "卷四 · 小程序与手机 App",
+      "description": "沿一次手机扫码借书，比较网页、小程序和原生或跨平台 App，理解离线与同步。",
+      "bar_label": "卷四 · 小程序与手机 App",
+      "search_prompt": "可以搜中文、英文名、别名和正文；输入常见问题也能找相关内容。",
+      "volume": true,
+      "demo": false
+    },
+    "ai-applications": {
+      "route": "/zh/jisuanji/ai-applications/",
+      "offline": "05-AI与数据应用.html",
+      "title": "卷五 · AI 与数据应用",
+      "description": "用馆藏问答理解搜索、模型与实时查询的分工，以及怎样评价结果和选运行位置。",
+      "bar_label": "卷五 · AI 与数据应用",
+      "search_prompt": "可以搜中文、英文名、别名和正文；输入常见问题也能找相关内容。",
+      "volume": true,
+      "demo": false
+    },
+    "desktop-and-embedded": {
+      "route": "/zh/jisuanji/desktop-and-embedded/",
+      "offline": "06-桌面软件与智能硬件.html",
+      "title": "卷六 · 桌面软件与智能硬件",
+      "description": "从自助借还机和古籍室监测看桌面软件、设备、数据记录和通信怎样协同。",
+      "bar_label": "卷六 · 桌面软件与智能硬件",
+      "search_prompt": "可以搜中文、英文名、别名和正文；输入常见问题也能找相关内容。",
+      "volume": true,
+      "demo": false
+    },
+    "computing-and-product-engineering": {
+      "route": "/zh/jisuanji/computing-and-product-engineering/",
+      "offline": "07-计算基础与产品工程理念.html",
+      "title": "卷七 · 计算基础与产品工程",
+      "description": "从报名与借阅回看处理器、存储、通信和界面，理解设计与工程的取舍。",
+      "bar_label": "卷七 · 计算基础与产品工程",
+      "search_prompt": "可以搜中文、英文名、别名和正文；输入常见问题也能找相关内容。",
+      "volume": true,
+      "demo": false
+    },
+    "reading-companion": {
+      "route": "/zh/jisuanji/reading-companion/",
+      "offline": "补充阅读.html",
+      "title": "补充阅读",
+      "description": "按实际问题查术语、常见做法、项目阶段清单、长例和七卷的延伸阅读。",
+      "bar_label": "跨平台、硬件与实用清单",
+      "search_prompt": "可以搜中文、英文名、别名和正文；输入常见问题也能找相关内容。",
+      "volume": false,
+      "demo": true,
+      "region_tails": {
+        "1": "\n"
+      }
+    }
+  }
+}

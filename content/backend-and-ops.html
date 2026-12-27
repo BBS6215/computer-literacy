@@ -1,0 +1,665 @@
+<book-slot name="reading-controls"></book-slot>
+
+<book-slot name="search"></book-slot>
+
+<header id="top">
+			<p class="eyebrow">卷三 在线阅读</p>
+			<h1>后台、上线与长期运行</h1>
+			<p class="lead">从两名读者争报最后一个名额开始，看看后台怎样守住规则，网站怎样上线、排查故障和恢复服务。</p>
+			<nav class="chapter-route" aria-label="卷三阅读顺序"><a href="#ops-intro">导读与时间线</a><a href="#ops-backend">1 后台接口</a><a href="#ops-hosting">2 托管与自管</a><a href="#ops-deploy">3 部署入口</a><a href="#ops-architecture">4 架构演进</a><a href="#ops-delivery">5 协作交付</a><a href="#ops-security">6 安全恢复</a><a href="#ops-synthesis">综合串联</a><a href="#ops-patterns">五组做法</a><a href="#payment-case">收费与对账</a><a href="#retirement-case">迁移与停服</a></nav>
+			<p class="small muted">手机上可左右滑动较宽的表格。</p></header>
+
+<div class="reading">
+			<article id="ops-intro" class="chapter" data-reader data-title="后台是什么？为什么产品上线以后还要维护？">
+			<p class="kicker">卷三　后台、上线与长期运行</p>
+			<h2 id="ops-intro-title">后台是什么？为什么产品上线以后还要维护？</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">假如周六读书会只剩一个名额，两位读者几乎同时点了提交。两部手机刚才都显示还有位置，最终谁报上，要由图书馆的系统按当时的实际情况办理。</p>
+			<p>接收报名、检查规则并保存结果的程序，通常叫后台。这卷还要看，后台放在哪里运行，改了程序怎样让读者用上，以及报名突然办不了时怎样查和恢复。</p>
+			<section id="ops-history" class="search-unit" data-title="这条路线怎样发展：能力增加，责任也在重新分配" data-context="卷三">
+			<h3 id="ops-history-title">这条路线怎样发展：能力增加，责任也在重新分配</h3>
+			<p>早期的网络规范让程序能够交换请求和答复。后来，团队用版本管理记录改动，云服务让团队可以按需使用计算资源。容器又使运行环境更容易随程序一起交付。这些办法改变了各方承担的工作，故障处理和数据保存仍要有人负责。</p>
+			<p class="related-reading"><a href="/zh/jisuanji/#history-http10-rfc">HTTP 请求与答复</a>　<a href="/zh/jisuanji/#event-18">Git 诞生</a>　<a href="/zh/jisuanji/#history-nist-cloud">云计算定义</a>　<a href="/zh/jisuanji/#event-20">Docker 的公开演示</a></p>
+			<details class="extend"><summary>查看本领域的时间线</summary>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>节点</th><th>读这个节点时看什么</th></tr></thead><tbody>
+			<tr><td>互联网协议演进</td><td><a href="/zh/jisuanji/technology-reference/#tech-http" class="tech-link">HTTP</a>交换请求与答复，<a href="/zh/jisuanji/technology-reference/#tech-dns" class="tech-link">DNS</a>管理名称记录，TLS发展传输保护。规范版本日期与最初想法分别看。</td></tr>
+			<tr><td>2005：<a href="/zh/jisuanji/technology-reference/#tech-git" class="tech-link">Git</a>起源</td><td>大型协作推动分布式版本控制，便于记录与合并代码变化。</td></tr>
+			<tr><td>2011：NIST云定义文档</td><td>把按需资源与服务模型说明清楚，这是定义文档节点。</td></tr>
+			<tr><td>容器与托管应用发展</td><td>交付与运行逐渐可复用，<a href="/zh/jisuanji/technology-reference/#tech-docker" class="tech-link">Docker</a>等已有档案继续可查。</td></tr>
+			<tr><td>2015年7月：<a href="/zh/jisuanji/technology-reference/#tech-kubernetes" class="tech-link">Kubernetes</a> 1.0</td><td>把容器工作负载的部署、更新等纳入平台管理。</td></tr>
+			<tr><td>持续交付与可靠性实践</td><td>自动检查、小范围发布、观察用户结果和恢复逐渐配合，具体方法仍按项目条件采用。</td></tr></tbody></table></div>
+			<p>这不是“自管淘汰了、单体过时了”的时间表。更直接的关系是：某些底层工作可交给平台，某些部署方式减少环境差异，分工更多时又增加协调。选择看任务和承担能力。</p></details></section>
+			<p class="reading-prerequisites">相关基础：<a href="/zh/jisuanji/web-apps-and-tech-choices/#web-workings">网页和后台的请求</a> · <a href="/zh/jisuanji/programs-and-data/#program-storage">数据怎样保存</a></p>
+			<section id="ops-real-task" class="search-unit" data-title="报名网站交给读者使用，多了哪些工作？" data-context="卷三">
+			<h3 id="ops-real-task-title">报名网站交给读者使用，多了哪些工作？</h3>
+			<p>报名入口要能被读者找到，运行的程序要能保持可访问，后台要认识账号、按规则分配名额并留下结果。馆员还得能说明故障期间有哪些报名办成了，哪些读者需要继续确认。</p>
+			<p>你可以先把工作分给几个部分：页面收下选择，后台执行规则，数据库保管记录，运行环境让程序保持可用。一个人可以同时负责几项工作，但出了问题仍要能按这几个部分排查。</p>
+			<figure class="diagram">
+			<ol class="flow">
+			<li><strong>入口</strong>域名、连接与请求</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>处理</strong>规则、权限和接口</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>数据</strong>记录、附件及任务</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>运行</strong>配置、发布和资源</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>接续</strong>观察、恢复与退出</li></ol><figcaption>图中是职责。一个平台可承担多项，一项职责也可能由多个服务配合完成。</figcaption></figure></section>
+			<section id="ops-six-questions" class="search-unit" data-title="先用六个问题检查完整性" data-context="卷三">
+			<h3 id="ops-six-questions-title">先用六个问题检查完整性</h3>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>主题</th><th>要问清什么</th></tr></thead><tbody>
+			<tr><td>后台与接口</td><td>请求交给谁，规则与错误怎样表达？</td></tr>
+			<tr><td>托管与自管</td><td>服务商接手什么，自己还负责什么？</td></tr>
+			<tr><td>上线</td><td>代码、配置、入口和数据怎样组成可用版本？</td></tr>
+			<tr><td>架构</td><td>怎样分工，需求增长后为什么调整？</td></tr>
+			<tr><td>协作与交付</td><td>修改怎样被检查、发布和回退？</td></tr>
+			<tr><td>安全与运行</td><td>谁能访问，异常怎样发现，数据怎样恢复？</td></tr></tbody></table></div>
+			<p>把这些问题与一条真实任务对应起来，才能发现表格里没画出的责任。代码、数据库、域名和账户可以分属不同工具，连接与控制权也要说清。</p></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-ops-intro">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>直接依据核验：2026-11-17。来源支持对应概念与产品事实；笔记流程、比较、验证顺序和采用建议由本书教学归纳。具体版本、地区和服务条件在使用时再核对。</p>
+			<ul>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" target="_blank" rel="noopener noreferrer">RFC 9110：HTTP语义</a>：2022年文档整合跨版本语义；请求、答复与HTTP/HTTPS。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc1034.html" target="_blank" rel="noopener noreferrer">RFC 1034：DNS概念</a>：1987年概念规范，扩展早期DNS工作；名称、记录与分布式解析。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc8446.html" target="_blank" rel="noopener noreferrer">RFC 8446：TLS 1.3</a>：2018年规范节点；传输保护与验证相关条件。</li>
+			<li><a href="https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git" target="_blank" rel="noopener noreferrer">Pro Git：Git历史</a>：Git起于2005年的Linux协作背景。</li>
+			<li><a href="https://csrc.nist.gov/pubs/sp/800/145/final" target="_blank" rel="noopener noreferrer">NIST SP 800-145：云计算定义</a>：2011年定义文档节点，按需资源与不同服务模型。</li>
+			<li><a href="https://kubernetes.io/blog/2024/06/06/10-years-of-kubernetes/" target="_blank" rel="noopener noreferrer">Kubernetes：十年回顾</a>：2015年7月21日1.0发布，区别于早期项目发展。</li>
+			<li><a href="https://12factor.net/" target="_blank" rel="noopener noreferrer">Twelve-Factor App：原则</a>：面向服务型应用的依赖、配置、构建运行、日志等组织原则。</li>
+			<li><a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener noreferrer">Google SRE：监控</a>：围绕用户与运行信号设计观察和告警。</li></ul></details>
+			<nav class="chapter-nav"><a href="/zh/jisuanji/programs-and-data/#program-synthesis">← 卷二综合串联</a><a href="#ops-backend">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="ops-backend" class="chapter" data-reader>
+			<p class="kicker">卷三　后台、上线与长期运行</p>
+			<h2 id="ops-backend-title">第一章 · 后台与接口怎样组成可靠的处理流程</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">网页把读者选中的活动交给后台。后台先确认来的是哪个账号，再按当时的实际名额处理，并把结果告诉网页。两边事先约定交什么资料、收到什么答复，这份约定就是接口。</p>
+			<section id="ops-backend-role" class="search-unit" data-title="后台先是处理规则的一组工作" data-context="卷三">
+			<h3 id="ops-backend-role-title">后台先是处理规则的一组工作</h3>
+			<p>后台收到请求，先确认来自哪位读者，再按活动状态与馆规处理。页面上的「还有一个名额」可能来自前几秒的查询，后台要根据办理时的情况给出结果。</p>
+			<p>读者后来从手机查自己的报名，后台还要核对他是否有权查看这条记录。给个人看的结果和给馆员看的名单，可以由同一套规则按权限提供。</p></section>
+			<section id="ops-contract" class="search-unit" data-title="接口约定要覆盖成功、失败和版本变化" data-context="卷三">
+			<h3 id="ops-contract-title">接口约定要覆盖成功、失败和版本变化</h3>
+			<p>报名接口可以约定读者提交活动编号，后台根据登录状态识别读者。答复则分清成功并附报名编号、名额已满、尚未登录等情况。连接中断时，客户端也要能引导读者稍后查询。</p>
+			<p>换版本时要想想手里还有旧页面的读者。例如后台新加了提示字段，旧页面仍要能识别它原来会处理的结果。改变原来的含义前，要检查正在使用的各类入口。</p>
+			<div class="table-wrap">
+			<table><caption>报名接口要说明什么</caption><thead>
+			<tr><th scope="col">接口约定</th><th scope="col">报名网站里的例子</th></tr></thead><tbody>
+			<tr><td>输入</td><td>活动编号怎么提供？哪些内容缺了需要提示？</td></tr>
+			<tr><td>身份与权限</td><td>登录账号怎样识别？能否看别人的报名？</td></tr>
+			<tr><td>结果</td><td>确定成功、名额已满、等待确认，分别怎样告诉读者？</td></tr>
+			<tr><td>重复操作</td><td>答复走丢以后，用什么编号找回这次结果？</td></tr>
+			<tr><td>变更</td><td>新版本上线以后，旧页面仍能理解原有答复吗？</td></tr></tbody></table></div></section><noscript>
+			<ul>
+			<li id="ops-frameworks"><a href="/zh/jisuanji/reading-companion/#book-ref-ops-frameworks">环境、框架和后台服务，补齐以后再比较</a></li>
+			<li id="ops-frameworks-title"><a href="/zh/jisuanji/reading-companion/#book-ref-ops-frameworks-title">环境、框架和后台服务，补齐以后再比较</a></li></ul></noscript>
+			<section id="ops-backend-verify" class="search-unit" data-title="两个人争报最后一个名额，怎样走完一次检查？" data-context="卷三">
+			<h3 id="ops-backend-verify-title">两个人争报最后一个名额，怎样走完一次检查？</h3>
+			<p>陈敏和王磊是两位不同读者。两人先后打开页面时都能看见最后一个名额。如果每次处理只看一眼余量，稍后各自保存，就可能两条都写成成功。</p>
+			<p>可以让数据库在同一次操作里判定「还有位置才能占用」，并把占位与成功记录放在同一个事务里。验收时让两个测试账号一起提交，核对最后只有一条成功记录，另一个账号收到名额已满。</p>
+			<p>再试一种情况：陈敏的请求处理好了，返回时网络中断。她重试同一次操作时，后台可以用请求编号找到原结果并再次答复。「两个人争同一名额」和「一个人重试同一个请求」需要分别检查。</p>
+			<p class="related-reading"><a href="/zh/jisuanji/programs-and-data/#pd-transactions">先了解什么是事务</a> · <a href="/zh/jisuanji/backend-and-ops/#pattern-retry">看请求超时后怎样继续</a></p>
+			<figure class="diagram book-figure" id="book-fig-13"><svg viewbox="0 0 344 154" role="img" aria-labelledby="book-fig-13-title" aria-describedby="book-fig-13-desc" focusable="false"><title id="book-fig-13-title">最后一个名额怎样被多报</title><defs><marker id="book-fig-13-a" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"></path></marker></defs><text x="56" y="22" text-anchor="middle" font-size="15" fill="#231815">请求甲</text><text x="56" y="72" text-anchor="middle" font-size="15" fill="#231815">请求乙</text><line x1="106" y1="30" x2="322" y2="30" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-13-a)"></line><line x1="106" y1="80" x2="322" y2="80" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-13-a)"></line><text x="155" y="22" text-anchor="middle" font-size="14" fill="#231815">读剩 1 位</text><text x="178" y="72" text-anchor="middle" font-size="14" fill="#231815">也读到 1 位</text><text x="278" y="54" text-anchor="middle" font-size="14" fill="#231815">写入报名</text><text x="278" y="104" text-anchor="middle" font-size="14" fill="#231815">也写入报名</text><text x="172" y="139" text-anchor="middle" font-size="15" fill="#c2410c">两个请求读得太早</text></svg><figcaption id="book-fig-13-desc"><strong>最后一个名额怎样被多报</strong>　这张图先展示故障怎样发生：两次都看见最后一个名额，各自写入可能造成超额。下一步要用同一个名额条件来约束写入，并检查最后的结果。</figcaption></figure></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-ops-backend">查本章的原例、技术对照和细节</a></p>
+			<details class="quiz"><summary>读完试着回答三道题</summary>
+			<p><strong>两部手机都看到还有一个名额，谁能报上？</strong> 由后台按办理时的规则和数据库中的名额决定。页面看到的是当时查询的结果。</p>
+			<p><strong>要怎样验收这个问题？</strong> 两个不同账号一起提交，核对只有一个成功，另一个得到合理的结果。</p>
+			<p><strong>同一位读者看不到答复，怎样继续？</strong> 用原操作编号查询或重试，后台按原记录答复，避免重复办理。</p></details>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>直接依据核验：2026-11-17。来源支持对应概念与产品事实；笔记流程、比较、验证顺序和采用建议由本书教学归纳。具体版本、地区和服务条件在使用时再核对。</p>
+			<ul>
+			<li><a href="https://cloud.google.com/apis/design" target="_blank" rel="noopener noreferrer">Google：API设计指南</a>：网络接口的资源、方法、错误及兼容设计；作为具体实践来源。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" target="_blank" rel="noopener noreferrer">RFC 9110：HTTP语义</a>：2022年文档整合跨版本语义；请求、答复与HTTP/HTTPS。</li>
+			<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP：授权</a>：最少权限、默认拒绝与每次相关请求的访问检查。</li>
+			<li><a href="https://www.rabbitmq.com/docs/reliability" target="_blank" rel="noopener noreferrer">RabbitMQ：可靠性说明</a>：消息生产、服务与消费共同负责，确认、重复和失败各有条件。</li>
+			<li><a href="https://docs.stripe.com/api/idempotent_requests" target="_blank" rel="noopener noreferrer">Stripe：幂等请求</a>：按所用接口条件复用操作标识，安全重试的具体案例。</li>
+			<li><a href="https://supabase.com/docs/guides/database/overview" target="_blank" rel="noopener noreferrer">Supabase：数据库基础</a>：官方说明平台基于Postgres；与具体项目线上启用事实分开。</li></ul>
+			<p>本次正文复核（2026-11-19） · <a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL：并行更新与事务隔离</a></p></details>
+			<nav class="chapter-nav"><a href="#ops-intro">← 上一篇</a><a href="#ops-hosting">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="ops-hosting" class="chapter" data-reader>
+			<p class="kicker">卷三　后台、上线与长期运行</p>
+			<h2 id="ops-hosting-title">第二章 · 托管与自管，谁替你承担什么</h2>
+			<p class="book-length" data-noindex="true">正文约 2 分钟</p>
+			<p class="deck">报名开放后，读者晚上也可能来查结果。你可以自己照看运行网站的机器，也可以把一部分工作交给服务商，这叫托管。比较时先把责任写清，比如程序谁更新，备份谁保管，出故障时谁能真的恢复报名。</p>
+			<section id="ops-responsibility" class="search-unit" data-title="托管：把哪部分工作交给谁" data-context="卷三">
+			<h3 id="ops-responsibility-title">托管：把哪部分工作交给谁</h3>
+			<p>选托管时问清谁照看运行程序的机器、谁更新系统、数据库备份包含什么，以及谁能操作恢复。通用托管方案可以减少自己维护机器的工作；报名规则、账号权限和恢复以后核对名额，仍需要产品负责人安排。</p>
+			<p>自管可控制环境和数据放在哪里，也要承担升级、值守和故障恢复的工作。小馆可以先比较符合要求的托管方案；若数据必须放在自有环境，或者团队已有稳定的值守和恢复能力，再把自管的人员时间和费用一起比较。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>责任</th><th>较多自管时</th><th>较多托管时</th></tr></thead><tbody>
+			<tr><td>系统与运行</td><td>安排系统、进程、补丁和容量。</td><td>平台承担部分底层工作，仍核对支持和限制。</td></tr>
+			<tr><td>应用与依赖</td><td>项目维护代码、库及配置。</td><td>项目继续维护自己的代码、依赖和应用配置。</td></tr>
+			<tr><td>数据与访问</td><td>设计规则、权限、保存与恢复。</td><td>用平台能力设置并验证同样目标。</td></tr>
+			<tr><td>故障与费用</td><td>确定观察、处理和资源账单。</td><td>平台处理其服务范围，项目负责接续、用量和自身业务。</td></tr></tbody></table></div>
+			<figure class="diagram book-figure" id="book-fig-17"><svg viewbox="0 0 344 132" role="img" aria-labelledby="book-fig-17-title" aria-describedby="book-fig-17-desc" focusable="false"><title id="book-fig-17-title">托管和自管怎样分责任</title><rect x="8" y="6" width="155" height="39" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="85.5" y="30.5" text-anchor="middle" font-size="15" fill="#231815">托管</text><rect x="181" y="6" width="155" height="39" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="258.5" y="30.5" text-anchor="middle" font-size="15" fill="#231815">自管</text><text x="85" y="76" text-anchor="middle" font-size="15" fill="#231815">核实服务商接手范围</text><text x="85" y="95" text-anchor="middle" font-size="15" fill="#231815">项目管业务和恢复</text><text x="259" y="76" text-anchor="middle" font-size="15" fill="#231815">团队管运行环境</text><text x="259" y="95" text-anchor="middle" font-size="15" fill="#231815">并安排更新和恢复</text></svg><figcaption id="book-fig-17-desc"><strong>托管和自管怎样分责任</strong>　无论选择哪条路线，都要知道谁接告警、谁能恢复报名。</figcaption></figure></section><noscript>
+			<ul>
+			<li id="ops-two-stacks"><a href="/zh/jisuanji/reading-companion/#book-ref-ops-two-stacks">把首卷两套方案的运行账补完整</a></li>
+			<li id="ops-two-stacks-title"><a href="/zh/jisuanji/reading-companion/#book-ref-ops-two-stacks-title">把首卷两套方案的运行账补完整</a></li></ul></noscript><noscript>
+			<ul>
+			<li id="ops-config"><a href="/zh/jisuanji/reading-companion/#book-ref-ops-config">同一份代码，环境为什么会让结果不同</a></li>
+			<li id="ops-config-title"><a href="/zh/jisuanji/reading-companion/#book-ref-ops-config-title">同一份代码，环境为什么会让结果不同</a></li></ul></noscript><noscript>
+			<ul>
+			<li id="ops-cost-assets"><a href="/zh/jisuanji/reading-companion/#book-ref-ops-cost-assets">费用、账户和退出，也是运行方案的一部分</a></li>
+			<li id="ops-cost-assets-title"><a href="/zh/jisuanji/reading-companion/#book-ref-ops-cost-assets-title">费用、账户和退出，也是运行方案的一部分</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-ops-hosting">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>直接依据核验：2026-11-17。来源支持对应概念与产品事实；笔记流程、比较、验证顺序和采用建议由本书教学归纳。具体版本、地区和服务条件在使用时再核对。</p>
+			<ul>
+			<li><a href="https://csrc.nist.gov/pubs/sp/800/145/final" target="_blank" rel="noopener noreferrer">NIST SP 800-145：云计算定义</a>：2011年定义文档节点，按需资源与不同服务模型。</li>
+			<li><a href="https://aws.amazon.com/compliance/shared-responsibility-model/" target="_blank" rel="noopener noreferrer">AWS：责任共担</a>：所选服务不同，平台与客户的运行、安全、配置责任不同。</li>
+			<li><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html" target="_blank" rel="noopener noreferrer">AWS：EC2概念</a>：虚拟服务器、资源与系统配置，作为云服务器实现示例。</li>
+			<li><a href="https://cloud.google.com/appengine/docs/an-overview-of-app-engine" target="_blank" rel="noopener noreferrer">Google：托管应用平台示例</a>：平台管理部分应用运行与伸缩；具体产品按当前支持核对。</li>
+			<li><a href="https://supabase.com/docs/guides/database/overview" target="_blank" rel="noopener noreferrer">Supabase：数据库基础</a>：官方说明平台基于Postgres；与具体项目线上启用事实分开。</li>
+			<li><a href="https://12factor.net/" target="_blank" rel="noopener noreferrer">Twelve-Factor App：原则</a>：面向服务型应用的依赖、配置、构建运行、日志等组织原则。</li>
+			<li><a href="https://12factor.net/config" target="_blank" rel="noopener noreferrer">Twelve-Factor App：配置</a>：环境相关配置与代码分开；敏感配置仍需保护。</li>
+			<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP：密钥与秘密管理</a>：权限、存储、轮换和泄露后的接续。</li></ul></details>
+			<nav class="chapter-nav"><a href="#ops-backend">← 上一篇</a><a href="#ops-deploy">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="ops-deploy" class="chapter" data-reader>
+			<p class="kicker">卷三　后台、上线与长期运行</p>
+			<h2 id="ops-deploy-title">第三章 · 从本机到云端，一条发布链怎样接好</h2>
+			<p class="book-length" data-noindex="true">正文约 2 分钟</p>
+			<p class="deck">假如馆员修改了报名页和后台规则。开发者电脑已经可以运行，读者用的仍是线上那一版。把新版本放到读者实际访问的地方，同时配好所需环境和入口，就叫部署。</p>
+			<section id="ops-release-chain" class="search-unit" data-title="从代码到可访问版本，逐段确认" data-context="卷三">
+			<h3 id="ops-release-chain-title">从代码到可访问版本，逐段确认</h3>
+			<p>一版新报名页已经送到线上。读者打开网页却交不上时，先确认公网入口是否能打开，再用测试账号提交，核对后台是不是正在跑预期版本、能否连到正确的数据库。能看到网页，只说明走通了第一段。</p>
+			<p>把这几段放进发布流程：确认代码版本、打包、配置运行环境、切换入口、用测试活动走完一次。故障时先控制影响。有已知可用的程序版本，可以考虑回退；如果数据结构已变，也要先核对旧程序是否还能安全读取。</p>
+			<figure class="diagram book-figure" id="book-fig-16"><svg viewbox="0 0 344 270" role="img" aria-labelledby="book-fig-16-title" aria-describedby="book-fig-16-desc" focusable="false"><title id="book-fig-16-title">一次网站更新</title><defs><marker id="book-fig-16-a" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"></path></marker></defs><rect x="26" y="4" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="31.5" text-anchor="middle" font-size="15" fill="#231815">本机准备新版</text><line x1="172" y1="50" x2="172" y2="70" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-16-a)"></line><rect x="26" y="74" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="101.5" text-anchor="middle" font-size="15" fill="#231815">测试通知与报名</text><line x1="172" y1="120" x2="172" y2="140" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-16-a)"></line><rect x="26" y="144" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="171.5" text-anchor="middle" font-size="15" fill="#231815">小范围发布并观察</text><line x1="172" y1="190" x2="172" y2="210" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-16-a)"></line><rect x="26" y="214" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="241.5" text-anchor="middle" font-size="15" fill="#231815">发现异常时回退</text></svg><figcaption id="book-fig-16-desc"><strong>一次网站更新</strong>　每一步都要知道正在用哪个版本，回退程序之后还要核对数据。</figcaption></figure></section><noscript>
+			<ul>
+			<li id="ops-runtime-options"><a href="/zh/jisuanji/reading-companion/#book-ref-ops-runtime-options">静态托管、平台、服务器与容器分别安排哪层</a></li>
+			<li id="ops-runtime-options-title"><a href="/zh/jisuanji/reading-companion/#book-ref-ops-runtime-options-title">静态托管、平台、服务器与容器分别安排哪层</a></li></ul></noscript><noscript>
+			<ul>
+			<li id="ops-entry"><a href="/zh/jisuanji/reading-companion/#book-ref-ops-entry">域名、DNS、TLS、代理和CDN怎样连起来</a></li>
+			<li id="ops-entry-title"><a href="/zh/jisuanji/reading-companion/#book-ref-ops-entry-title">域名、DNS、TLS、代理和CDN怎样连起来</a></li></ul></noscript>
+			<section id="ops-storage-files" class="search-unit" data-title="报名网站上线后，程序、报名记录和活动资料分别放在哪里？" data-context="卷三">
+			<h3 id="ops-storage-files-title">报名网站上线后，程序、报名记录和活动资料分别放在哪里？</h3>
+			<p>报名网站运行时，程序装在运行环境里，例如托管服务或云服务器。读者和报名记录通常写入数据库。馆员上传的活动资料可以放在独立的文件服务里。程序坏了，可以用保留的代码重新构建。已经办成的报名和上传过的资料，需要从原存储或备份里找回来。</p>
+			<p>一种部署方式可以让运行程序的环境随时重建。使用这类方式时，要事先查报名和活动文件写到了哪里。演练恢复时，得从新的运行环境打开记录与附件，才能知道它们是否都找得回来。</p></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-ops-deploy">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>直接依据核验：2026-11-17。来源支持对应概念与产品事实；笔记流程、比较、验证顺序和采用建议由本书教学归纳。具体版本、地区和服务条件在使用时再核对。</p>
+			<ul>
+			<li><a href="https://aws.amazon.com/compliance/shared-responsibility-model/" target="_blank" rel="noopener noreferrer">AWS：责任共担</a>：所选服务不同，平台与客户的运行、安全、配置责任不同。</li>
+			<li><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html" target="_blank" rel="noopener noreferrer">AWS：EC2概念</a>：虚拟服务器、资源与系统配置，作为云服务器实现示例。</li>
+			<li><a href="https://cloud.google.com/appengine/docs/an-overview-of-app-engine" target="_blank" rel="noopener noreferrer">Google：托管应用平台示例</a>：平台管理部分应用运行与伸缩；具体产品按当前支持核对。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" target="_blank" rel="noopener noreferrer">RFC 9110：HTTP语义</a>：2022年文档整合跨版本语义；请求、答复与<a href="/zh/jisuanji/technology-reference/#tech-http" class="tech-link">HTTP</a>/HTTPS。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc8446.html" target="_blank" rel="noopener noreferrer">RFC 8446：TLS 1.3</a>：2018年规范节点；传输保护与验证相关条件。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc1034.html" target="_blank" rel="noopener noreferrer">RFC 1034：DNS概念</a>：1987年概念规范，扩展早期DNS工作；名称、记录与分布式解析。</li>
+			<li><a href="https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/" target="_blank" rel="noopener noreferrer">NGINX：反向代理</a>：入口接收、转发请求并返回答复。</li>
+			<li><a href="https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/" target="_blank" rel="noopener noreferrer">NGINX：HTTP负载均衡</a>：多个服务实例、路由、健康与会话条件。</li>
+			<li><a href="https://developers.cloudflare.com/cache/concepts/" target="_blank" rel="noopener noreferrer">Cloudflare：缓存与CDN</a>：缓存、更新与相关请求条件；作为产品机制示例。</li>
+			<li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html" target="_blank" rel="noopener noreferrer">AWS：S3对象存储</a>：对象及存储管理、访问控制；不是所有产品统一配置保证。</li>
+			<li><a href="https://supabase.com/docs/guides/platform/backups" target="_blank" rel="noopener noreferrer">Supabase：数据库备份范围</a>：数据库备份不包含Storage API中的文件对象本身。</li></ul></details>
+			<nav class="chapter-nav"><a href="#ops-hosting">← 上一篇</a><a href="#ops-architecture">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="ops-architecture" class="chapter" data-reader data-title="第四章 · 什么时候需要把一个程序拆开？">
+			<p class="kicker">卷三　后台、上线与长期运行</p>
+			<h2 id="ops-architecture-title">第四章 · 什么时候需要把一个程序拆开？</h2>
+			<p class="book-length" data-noindex="true">正文约 4 分钟</p>
+			<p class="deck">读者提交以后，要尽快知道名额是否拿到。提醒邮件可以稍后寄。先写清这些工作由谁负责、怎样交接，再决定是否分开运行，这就是在安排软件架构。</p>
+			<p class="reading-prerequisites">相关基础：<a href="/zh/jisuanji/technology-reference/#tech-microservices">微服务</a></p>
+			<section id="ops-modules" class="search-unit" data-title="模块化单体：先把职责分清，再决定运行要不要拆" data-context="卷三">
+			<h3 id="ops-modules-title">模块化单体：先把职责分清，再决定运行要不要拆</h3>
+			<p>同一个后台程序也可以把报名、通知和账号规则分开保存。这样改报名时，团队知道应先检查哪一块。需要让通知独立运行时，再计划它怎样接任务、怎样报告失败。</p></section>
+			<section id="ops-microservices" class="search-unit" data-title="拆服务得到什么，又新增什么" data-context="卷三">
+			<h3 id="ops-microservices-title">拆服务得到什么，又新增什么</h3>
+			<p>先把职责分清，再试在同一个后台运行。如果通知工作确实要独立扩容或发布，再试单独部署，并测一次它暂时不可用时报名还能不能完成。</p>
+			<p>微服务把相应业务能力作为可独立演进、部署的服务。不同部分需要独立发布和扩展时，它可能带来价值。与此同时，原来的函数调用可能变成网络请求，多了超时、重试、版本与故障。</p>
+			<p>假如发送通知经常很慢，可以先把它和保存分开：保存成功就答复用户，再交给后台任务处理通知。这样的分工可以先做在一个项目里。</p>
+			<p>确实需要让不同部分独立运行时，才比较拆成多个服务。拆开后，每一部分都能按各自需求更新和增加资源，也要重新安排互相联系、版本兼容、出错重试和排查责任。</p>
+			<p>代码变多可以先整理模块；只有某部分确有独立运行的理由，再比较拆出。个人或小团队尤其要算日常维护负担，规模、任务和组织一起判断。</p>
+			<figure class="diagram book-figure" id="book-fig-14"><svg viewbox="0 0 344 132" role="img" aria-labelledby="book-fig-14-title" aria-describedby="book-fig-14-desc" focusable="false"><title id="book-fig-14-title">同一程序与独立服务</title><rect x="8" y="6" width="155" height="39" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="85.5" y="30.5" text-anchor="middle" font-size="15" fill="#231815">同一后台</text><rect x="181" y="6" width="155" height="39" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="258.5" y="30.5" text-anchor="middle" font-size="15" fill="#231815">独立服务</text><text x="85" y="76" text-anchor="middle" font-size="15" fill="#231815">报名与通知分工</text><text x="85" y="95" text-anchor="middle" font-size="15" fill="#231815">在一个程序运行</text><text x="259" y="76" text-anchor="middle" font-size="15" fill="#231815">报名和通知</text><text x="259" y="95" text-anchor="middle" font-size="15" fill="#231815">分别运行、通过网络交接</text></svg><figcaption id="book-fig-14-desc"><strong>同一程序与独立服务</strong>　分开代码职责可以在一个程序内完成；分开运行还要处理通信和故障。</figcaption></figure></section>
+			<section id="ops-jobs" class="search-unit" data-title="长任务与队列：把接收和处理分开" data-context="卷三">
+			<h3 id="ops-jobs-title">长任务与队列：把接收和处理分开</h3>
+			<p>读者点击报名，是否接收应当尽快答复。确认邮件可以先放进待处理列表，等后台有空再发。网页要告诉读者报名本身的结果，发送失败则留给通知任务重试。</p>
+			<figure class="diagram book-figure" id="book-fig-15"><svg viewbox="0 0 344 128" role="img" aria-labelledby="book-fig-15-title" aria-describedby="book-fig-15-desc" focusable="false"><title id="book-fig-15-title">报名答复和邮件可以分开</title><defs><marker id="book-fig-15-a" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"></path></marker></defs><rect x="88" y="4" width="168" height="38" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="28.0" text-anchor="middle" font-size="15" fill="#231815">后台确认报名</text><line x1="146" y1="44" x2="86" y2="69" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-15-a)"></line><line x1="198" y1="44" x2="258" y2="69" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-15-a)"></line><rect x="8" y="73" width="155" height="51" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="85.5" y="94.0" text-anchor="middle" font-size="15" fill="#231815">马上回结果</text><text x="85.5" y="113.0" text-anchor="middle" font-size="15" fill="#231815">告诉网页是否成功</text><rect x="181" y="73" width="155" height="51" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="258.5" y="94.0" text-anchor="middle" font-size="15" fill="#231815">通知排队</text><text x="258.5" y="113.0" text-anchor="middle" font-size="15" fill="#231815">有空再处理</text></svg><figcaption id="book-fig-15-desc"><strong>报名答复和邮件可以分开</strong>　确认报名和发邮件是两件事。通知失败可以重试，报名成立与否由后台记录。</figcaption></figure></section>
+			<section id="ops-scale" class="search-unit" data-title="增加资源与副本之前，先知道瓶颈在哪" data-context="卷三">
+			<h3 id="ops-scale-title">增加资源与副本之前，先知道瓶颈在哪</h3>
+			<p>纵向扩容是提高一份运行资源的配置，横向扩展是增加多个实例。先测应用、数据库、网络或外部服务哪里限制，再比较相应办法。</p>
+			<p>多实例时，请求可能落到不同程序。会话、<a href="/zh/jisuanji/technology-reference/#tech-cache" class="tech-link">缓存</a>、临时文件和任务状态怎样共享或协调，数据库能否承受更多请求，都要验证；<a href="/zh/jisuanji/technology-reference/#tech-load-balancing" class="tech-link">负载均衡</a>只接手分发这一层。</p>
+			<p><a href="/zh/jisuanji/technology-reference/#tech-kubernetes" class="tech-link">Kubernetes</a>按配置管理容器工作负载，可安排副本、更新和故障后的重新调度。它也需要集群、网络、权限、存储与升级维护。已有简单运行方案够用时，先比较新增平台的总负担。</p>
+			<p>它与<a href="/zh/jisuanji/technology-reference/#tech-docker" class="tech-link">Docker</a>处在相关但不同层次：构建和运行容器是一类工作，管理多项工作负载是另一类，具体运行接口按环境核对。</p></section><noscript>
+			<ul>
+			<li id="ops-architecture-ai"><a href="/zh/jisuanji/reading-companion/#book-ref-ops-architecture-ai">审视“未来肯定扩展”的方案</a></li>
+			<li id="ops-architecture-ai-title"><a href="/zh/jisuanji/reading-companion/#book-ref-ops-architecture-ai-title">审视“未来肯定扩展”的方案</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-ops-architecture">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>直接依据核验：2026-11-17。来源支持对应概念与产品事实；笔记流程、比较、验证顺序和采用建议由本书教学归纳。具体版本、地区和服务条件在使用时再核对。</p>
+			<ul>
+			<li><a href="https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures" target="_blank" rel="noopener noreferrer">Microsoft：常见Web架构</a>：单部署单元仍可逻辑分层、模块化并调用外部服务。</li>
+			<li><a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices" target="_blank" rel="noopener noreferrer">Microsoft：微服务架构</a>：独立服务、部署与网络、数据、运维复杂度。</li>
+			<li><a href="https://www.rabbitmq.com/docs/reliability" target="_blank" rel="noopener noreferrer">RabbitMQ：可靠性说明</a>：消息生产、服务与消费共同负责，确认、重复和失败各有条件。</li>
+			<li><a href="https://docs.stripe.com/api/idempotent_requests" target="_blank" rel="noopener noreferrer">Stripe：幂等请求</a>：按所用接口条件复用操作标识，安全重试的具体案例。</li>
+			<li><a href="https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/" target="_blank" rel="noopener noreferrer">NGINX：HTTP负载均衡</a>：多个服务实例、路由、健康与会话条件。</li>
+			<li><a href="https://kubernetes.io/docs/concepts/overview/" target="_blank" rel="noopener noreferrer">Kubernetes：概览</a>：容器工作负载与服务的声明式配置和管理。</li>
+			<li><a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" target="_blank" rel="noopener noreferrer">Kubernetes：应用更新</a>：按配置更新与回退工作负载；数据和外部状态另作安排。</li></ul></details>
+			<nav class="chapter-nav"><a href="#ops-deploy">← 上一篇</a><a href="#ops-delivery">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="ops-delivery" class="chapter" data-reader>
+			<p class="kicker">卷三　后台、上线与长期运行</p>
+			<h2 id="ops-delivery-title">第五章 · 团队怎样持续改软件，怎样放心交付</h2>
+			<p class="book-length" data-noindex="true">正文约 4 分钟</p>
+			<p class="deck">一个人改报名页，另一个人改名额规则，图书馆需要知道哪两份改动会一起上线。先把版本和检查过程留好，下次还可以照这套流程做；一旦新版有问题，也容易确定影响从哪版开始。</p>
+			<section id="ops-git" class="search-unit" data-title="先能找到正在用的版本，再谈协作" data-context="卷三">
+			<h3 id="ops-git-title">先能找到正在用的版本，再谈协作</h3>
+			<p><a href="/zh/jisuanji/technology-reference/#tech-git" class="tech-link">Git</a>记录被跟踪文件的变化，便于比较、恢复和协作。提交是一份可追查的记录，分支让工作有相应发展线，合并把变化接续到一起。代码托管与运行平台再按设置配合。</p>
+			<p>代码版本、构建结果和正在运行的版本要分别记录。Git管理的文件之外，数据库、附件和敏感配置仍有自己的保存与恢复安排。</p>
+			<p>协作时说清谁改哪部分，合并前看冲突和受影响行为；让AI根据当前版本工作，避免把旧文件重新覆盖到新成果上。</p></section>
+			<section id="ops-test" class="search-unit" data-title="不同测试回答不同问题" data-context="卷三">
+			<h3 id="ops-test-title">不同测试回答不同问题</h3>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>测试类型</th><th>笔记例子</th><th>要理解的范围</th></tr></thead><tbody>
+			<tr><td>单元</td><td>检查标题校验或一个转换函数。</td><td>较小规则的结果与边界。</td></tr>
+			<tr><td>集成</td><td>后台、身份和数据库一起保存。</td><td>组件连接与实际条件。</td></tr>
+			<tr><td>端到端</td><td>从登录、输入、保存到刷新读取。</td><td>用户走完整条路径。</td></tr>
+			<tr><td>负载与性能</td><td>按代表性访问与数据观察等待和资源。</td><td>当前条件下的瓶颈与容量。</td></tr></tbody></table></div>
+			<p>检查正常、失败、重复和旧版本兼容，选择与变更影响相称的验证。把测试环境、输入、预期结果和覆盖范围写清；一次成功演示和长期线上可靠性分别看。</p>
+			<p>报告也分证据：本轮亲自执行、已有执行记录、模拟环境、真实设备或用户验证。数量帮助定位覆盖，结果仍需看具体测了什么。</p></section>
+			<section id="ops-ci-cd" class="search-unit" data-title="让检查和交付可重复，再选择怎样触发发布" data-context="卷三">
+			<h3 id="ops-ci-cd-title">让检查和交付可重复，再选择怎样触发发布</h3>
+			<figure class="diagram">
+			<ol class="flow">
+			<li><strong>变更</strong>形成可追查版本</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>检查</strong>构建、测试与必要核对</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>候选</strong>得到可发布内容</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>交付</strong>按权限进入目标环境</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>观察</strong>实际任务与异常</li></ol><figcaption>流水线可以手工或自动触发，发布控制按项目权限和影响安排。</figcaption></figure>
+			<p>持续集成（CI）强调频繁接续变化并得到自动检查反馈；持续交付强调保持可发布状态；持续部署进一步把符合条件的版本自动进入生产。CD这个缩写在不同资料中可能指后两者，读时看具体流程。</p>
+			<p>自动化要接好工具权限、密钥、运行资源和失败处理。某个平台提供工作流，项目再安排哪些检查必须通过、构建物怎样追查、谁能影响生产。</p>
+			<p>正式环境里的数据结构变化也进计划：先验证新旧程序兼容，按步骤迁移，并说明失败后能否恢复。</p></section>
+			<section id="ops-rollouts" class="search-unit" data-title="小范围发布、程序回退和数据恢复分别安排" data-context="卷三">
+			<h3 id="ops-rollouts-title">小范围发布、程序回退和数据恢复分别安排</h3>
+			<p>先给有限用户或流量使用新版本，观察关键任务后再扩大，常叫灰度或金丝雀发布。它控制初始暴露范围，也需要能比较的信号和停止条件。</p>
+			<p>回滚通常是退回较早的程序或配置。已经发生的数据改动和外部动作另行处理，有些变化需要向前修复或从合适备份恢复。回退能力要提前演练。</p>
+			<p>发布前保留版本与操作记录，发布后检查保存、身份、附件与费用变化。发生异常时，先控制影响和恢复服务，再记录原因、改进与后续验证。</p></section><noscript>
+			<ul>
+			<li id="ops-principles"><a href="/zh/jisuanji/reading-companion/#book-ref-ops-principles">工程做法怎样帮助个人和小团队</a></li>
+			<li id="ops-principles-title"><a href="/zh/jisuanji/reading-companion/#book-ref-ops-principles-title">工程做法怎样帮助个人和小团队</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-ops-delivery">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>直接依据核验：2026-11-17。来源支持对应概念与产品事实；笔记流程、比较、验证顺序和采用建议由本书教学归纳。具体版本、地区和服务条件在使用时再核对。</p>
+			<ul>
+			<li><a href="https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control" target="_blank" rel="noopener noreferrer">Pro Git：版本控制</a>：记录与比较文件版本，恢复与协作的工具。</li>
+			<li><a href="https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git" target="_blank" rel="noopener noreferrer">Pro Git：Git历史</a>：Git起于2005年的Linux协作背景。</li>
+			<li><a href="https://learn.microsoft.com/en-us/dotnet/core/testing/" target="_blank" rel="noopener noreferrer">Microsoft：测试类型</a>：单元、集成和负载等测试回答不同问题。</li>
+			<li><a href="https://docs.github.com/en/actions/about-github-actions/understanding-github-actions" target="_blank" rel="noopener noreferrer">GitHub：自动工作流</a>：构建、测试、工作流与运行资源，作为<a href="/zh/jisuanji/technology-reference/#tech-cicd" class="tech-link">CI/CD</a>实现示例。</li>
+			<li><a href="https://martinfowler.com/bliki/ContinuousDelivery.html" target="_blank" rel="noopener noreferrer">Martin Fowler：持续交付</a>：保持可发布能力；持续交付与自动持续部署区分。</li>
+			<li><a href="https://docs.github.com/en/actions/deployment/about-deployments/about-continuous-deployment" target="_blank" rel="noopener noreferrer">GitHub：持续部署</a>：自动部署、环境与发布控制。</li>
+			<li><a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener noreferrer">Google SRE：小范围发布</a>：限定新版本暴露范围，比较结果再决定扩大。</li>
+			<li><a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" target="_blank" rel="noopener noreferrer">Kubernetes：应用更新</a>：按配置更新与回退工作负载；数据和外部状态另作安排。</li>
+			<li><a href="https://docs.djangoproject.com/en/5.2/topics/migrations/" target="_blank" rel="noopener noreferrer">Django：数据迁移</a>：结构变化记录、数据转换与可逆条件。</li>
+			<li><a href="https://12factor.net/" target="_blank" rel="noopener noreferrer">Twelve-Factor App：原则</a>：面向服务型应用的依赖、配置、构建运行、日志等组织原则。</li>
+			<li><a href="https://12factor.net/config" target="_blank" rel="noopener noreferrer">Twelve-Factor App：配置</a>：环境相关配置与代码分开；敏感配置仍需保护。</li></ul></details>
+			<nav class="chapter-nav"><a href="#ops-architecture">← 上一篇</a><a href="#ops-security">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="ops-security" class="chapter" data-reader>
+			<p class="kicker">卷三　后台、上线与长期运行</p>
+			<h2 id="ops-security-title">第六章 · 安全、隐私与恢复，怎样变成日常工作</h2>
+			<p class="book-length" data-noindex="true">正文约 5 分钟</p>
+			<p class="deck">报名网站一直开着，可能有人无权查看名单，也可能有读者突然交不上报名。先说清谁可以读写哪些记录，再安排怎样看到故障、保留线索和恢复数据。</p>
+			<section id="ops-identity" class="search-unit" data-title="是谁、能做什么、状态怎样保持" data-context="卷三">
+			<h3 id="ops-identity-title">是谁、能做什么、状态怎样保持</h3>
+			<p><a href="/zh/jisuanji/technology-reference/#tech-authentication" class="tech-link">身份认证</a>确认请求者，授权决定能访问哪条记录或做哪项动作。登录后按实际资源检查权限，包括查询、导出、附件与管理员操作。</p>
+			<p>会话记录一段有效登录状态；Cookie可在浏览器与服务端之间承载相应标识；令牌是一类传递证明或访问信息的凭据。它们可以配合，按具体流程安排过期、刷新、退出、撤销与恢复。</p>
+			<p><a href="/zh/jisuanji/technology-reference/#tech-jwt" class="tech-link">JWT</a>是一种传递声明的格式，声明就是账号、时间等说明。按受信任约定校验来源、签名、有效期和接收对象，再由应用处理权限；签名和保密是不同目标，敏感内容按适合方式保护。</p>
+			<p>注册、找回、注销和高权限账户也在完整体验中。采用成熟身份能力后，继续检查业务归属和恢复，具体起步见本卷的<a href="#pattern-identity">身份与权限做法</a>。</p></section>
+			<section id="ops-security-secrets" class="search-unit" data-title="秘密、输入和依赖要在合适位置处理" data-context="卷三">
+			<h3 id="ops-security-secrets-title">秘密、输入和依赖要在合适位置处理</h3>
+			<p>密钥和高权限凭据授予能力，要限制持有、使用、记录和导出。核对浏览器公开产物与日志，敏感值只交给被允许的执行端，准备失效、轮换与泄露后的接续。</p>
+			<p>外部输入按格式、大小、含义与权限检查；文件上传也看内容与存储访问。框架和数据库工具帮助实现，具体配置与连接仍要验证。</p>
+			<p>掌握实际组件与版本，关注支持状态和已知问题，按影响、暴露与修复条件安排更新，再做回归。依赖声明、锁定安装、构建和线上版本是不同证据。测试、扫描和权限核对共同参与安全工作。</p></section>
+			<section id="ops-observability" class="search-unit" data-title="观察用户能否完成任务，再追查在哪里受阻" data-context="卷三">
+			<h3 id="ops-observability-title">观察用户能否完成任务，再追查在哪里受阻</h3>
+			<p>馆员接到读者反馈「交不上报名」，可以先看最近一段时间里有多少人成功提交、多少人超时，再用一次受控测试判断网站究竟在哪一步卡住。跟踪同一个请求编号，容易把入口、后台与数据库的线索接上。</p>
+			<p>日志留线索，统计数字看影响范围，完整走一遍测试报名则确认读者能否办成事情。记录的信息还应有边界，避免把完整名单、密码或其他敏感内容写进日志。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>信息</th><th>用来回答什么</th><th>笔记例子</th></tr></thead><tbody>
+			<tr><td>指标</td><td>多少、多久、是否接近资源边界？</td><td>保存成功率、等待时间、错误和资源占用。</td></tr>
+			<tr><td>日志</td><td>某次过程发生什么？</td><td>请求编号、处理阶段与错误，控制敏感内容。</td></tr>
+			<tr><td>链路追踪</td><td>跨组件的请求经过哪里？</td><td>从入口到后台、数据库或其他服务的等待。</td></tr></tbody></table></div></section>
+			<section id="ops-recovery" class="search-unit" data-title="先说能接受丢多少、等多久，再选备份" data-context="卷三">
+			<h3 id="ops-recovery-title">先说能接受丢多少、等多久，再选备份</h3>
+			<p>先约定报名服务能停多久、最多能承受哪段记录需要补核。把这些要求翻成安排，例如在独立环境恢复一份备份，并试查读者、活动、报名结果和必要附件。</p>
+			<p>恢复前后核对已有报名和占位数。如果备份只到中午，下午又收了报名，要想清楚利用什么记录补查、怎样通知读者确认结果。演练时实际记录用时和缺少的内容，下一次才知道该改哪里。</p>
+			<figure class="diagram">
+			<ol class="flow">
+			<li><strong>列范围</strong>记录、文件、配置与权限</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>保留副本</strong>按方法与保留条件</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>隔离恢复</strong>试还原到合适环境</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>走任务</strong>登录、读附件、继续保存</li></ol><figcaption>演练确认实际覆盖的故障和数据范围，再按条件持续维护。</figcaption></figure></section>
+			<section id="ops-privacy-exit" class="search-unit" data-title="隐私和退出：把真实行为说明白" data-context="卷三">
+			<h3 id="ops-privacy-exit-title">隐私和退出：把真实行为说明白</h3>
+			<p>收集什么、为什么需要、送到哪里、谁能看、保留多久、怎样导出和删除，逐项对应实际行为。减少不必要数据，并把备份、第三方服务和管理员访问纳入同一张图。</p>
+			<p>适用规则按地区、数据和用途核对；本章讲产品与工程问题，不给跨地区通用的法律期限或认证结论。界面文字和条款要准确说明实际处理。</p>
+			<p>停止服务时，安排通知、导出、身份或文件接续、保留删除与费用终止；设备和旧客户端仍在用户手中时，也说明继续可用的能力。原<a href="/zh/jisuanji/reading-companion/#stage-exit">退出提醒</a>继续作为统一入口。</p></section>
+			<section class="quiz">
+			<h3>试着用自己的话解释</h3>
+			<details><summary>HTTPS、登录和权限分别保护什么？</summary>
+			<p>TLS保护相应通信并帮助核对连接对象，认证确认请求者，授权检查具体资源与操作。</p></details>
+			<details><summary>有数据库备份，还应验证哪些东西？</summary>
+			<p>附件、配置、身份与权限，以及恢复后能否登录、读取和继续保存。</p></details>
+			<details><summary>监控与隐私为什么要一起设计？</summary>
+			<p>记录帮助追查，也可能包含个人或敏感信息；目的、范围、访问与保留要明确。</p></details></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-ops-security">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>直接依据核验：2026-11-17。来源支持对应概念与产品事实；笔记流程、比较、验证顺序和采用建议由本书教学归纳。具体版本、地区和服务条件在使用时再核对。</p>
+			<ul>
+			<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP：身份认证</a>：身份与凭据、恢复及敏感操作保护。</li>
+			<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP：授权</a>：最少权限、默认拒绝与每次相关请求的访问检查。</li>
+			<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP：会话管理</a>：登录状态、标识、过期与撤销。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc6265.html" target="_blank" rel="noopener noreferrer">RFC 6265：Cookie机制</a>：浏览器与服务端维持状态的一类机制；2011年文档节点。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc6750.html" target="_blank" rel="noopener noreferrer">RFC 6750：Bearer令牌</a>：2012年规范节点；持有式凭据需保护储存与传输。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc7519.html" target="_blank" rel="noopener noreferrer">RFC 7519：JWT</a>：2015年规范；用于传递声明，可按相应机制签名或加密。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc8725.html" target="_blank" rel="noopener noreferrer">RFC 8725：JWT安全实践</a>：校验<a href="/zh/jisuanji/technology-reference/#tech-algorithm" class="tech-link">算法</a>、签发方、接收方及应用条件。</li>
+			<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP：密钥与秘密管理</a>：权限、存储、轮换和泄露后的接续。</li>
+			<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP：易受攻击的依赖</a>：识别组件与版本、评估影响、修补及验证。</li>
+			<li><a href="https://csrc.nist.gov/pubs/sp/800/218/final" target="_blank" rel="noopener noreferrer">NIST SP 800-218：安全开发框架</a>：2022年指南节点，安全工作贯穿开发和运行。</li>
+			<li><a href="https://opentelemetry.io/docs/concepts/signals/" target="_blank" rel="noopener noreferrer">OpenTelemetry：观测信号</a>：指标、日志、链路等不同信息用途。</li>
+			<li><a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener noreferrer">Google SRE：监控</a>：围绕用户与运行信号设计观察和告警。</li>
+			<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP：日志</a>：追查过程与限制敏感内容、访问。</li>
+			<li><a href="https://www.postgresql.org/docs/current/backup.html" target="_blank" rel="noopener noreferrer">PostgreSQL：备份恢复</a>：<a href="/zh/jisuanji/technology-reference/#tech-sql" class="tech-link">SQL</a>导出、文件系统级备份与持续归档各有条件。</li>
+			<li><a href="https://www.postgresql.org/docs/current/continuous-archiving.html" target="_blank" rel="noopener noreferrer">PostgreSQL：连续归档与时间点恢复</a>：基础备份和相关日志配合，恢复范围取决于保留条件。</li>
+			<li><a href="https://supabase.com/docs/guides/platform/backups" target="_blank" rel="noopener noreferrer">Supabase：数据库备份范围</a>：数据库备份不包含Storage API中的文件对象本身。</li>
+			<li><a href="https://www.nist.gov/privacy-framework/privacy-framework" target="_blank" rel="noopener noreferrer">NIST：隐私框架</a>：识别与管理个人信息相关风险，不替代具体地区法律核对。</li></ul></details>
+			<nav class="chapter-nav"><a href="#ops-delivery">← 上一篇</a><a href="#ops-synthesis">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="ops-synthesis" class="chapter" data-reader>
+			<p class="kicker">卷三　后台、上线与长期运行</p>
+			<h2 id="ops-synthesis-title">把“上线方案”说成一套可以检查的安排</h2>
+			<p class="book-length" data-noindex="true">正文约 2 分钟</p>
+			<p class="deck">把上线方案放回报名网站，检查三个动作：读者怎样拿到报名结果，馆员怎样把新规则发布出去，故障之后怎样恢复。一项工作找不到负责人，或者恢复从没实际演练过，就还需补上。</p>
+			<section id="ops-whole-plan" class="search-unit" data-title="同一个产品，三条必须走通的路" data-context="卷三">
+			<h3 id="ops-whole-plan-title">同一个产品，三条必须走通的路</h3>
+			<p>第一遍，拿两个账号争报最后一个位置，再让成功的那个账号模拟答复中断后重试。第二遍，发一版改动，在真实入口确认网页和后台都走完。第三遍，在另一个环境恢复数据，查出成功的报名并核对名额。</p>
+			<p>这些检查可以由不同的人负责。写清谁做、从哪里查看结果，以及发现问题时谁能调整或回退。一套托管平台能承接部分任务，馆员需要验收的业务结果仍要逐项走通。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>路径</th><th>要接好的工作</th></tr></thead><tbody>
+			<tr><td>平时使用</td><td>入口 → 身份权限 → 后台与数据 → 真实反馈。</td></tr>
+			<tr><td>软件更新</td><td>版本 → 检查 → 构建与配置 → 目标运行 → 观察与接续。</td></tr>
+			<tr><td>故障恢复</td><td>识别影响 → 控制变化 → 按副本恢复 → 验证任务 → 记录与改进。</td></tr></tbody></table></div></section><noscript>
+			<ul>
+			<li id="ops-ai-questions"><a href="/zh/jisuanji/reading-companion/#book-ref-ops-ai-questions">和AI讨论时，要求它给出这些具体答案</a></li>
+			<li id="ops-ai-questions-title"><a href="/zh/jisuanji/reading-companion/#book-ref-ops-ai-questions-title">和AI讨论时，要求它给出这些具体答案</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-ops-synthesis">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>直接依据核验：2026-11-17。来源支持对应概念与产品事实；笔记流程、比较、验证顺序和采用建议由本书教学归纳。具体版本、地区和服务条件在使用时再核对。</p>
+			<ul>
+			<li><a href="https://aws.amazon.com/compliance/shared-responsibility-model/" target="_blank" rel="noopener noreferrer">AWS：责任共担</a>：所选服务不同，平台与客户的运行、安全、配置责任不同。</li>
+			<li><a href="https://cloud.google.com/apis/design" target="_blank" rel="noopener noreferrer">Google：API设计指南</a>：网络接口的资源、方法、错误及兼容设计；作为具体实践来源。</li>
+			<li><a href="https://martinfowler.com/bliki/ContinuousDelivery.html" target="_blank" rel="noopener noreferrer">Martin Fowler：持续交付</a>：保持可发布能力；持续交付与自动持续部署区分。</li>
+			<li><a href="https://www.postgresql.org/docs/current/backup.html" target="_blank" rel="noopener noreferrer">PostgreSQL：备份恢复</a>：<a href="/zh/jisuanji/technology-reference/#tech-sql" class="tech-link">SQL</a>导出、文件系统级备份与持续归档各有条件。</li>
+			<li><a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener noreferrer">Google SRE：监控</a>：围绕用户与运行信号设计观察和告警。</li></ul></details>
+			<nav class="chapter-nav"><a href="#ops-security">← 上一篇</a><a href="#ops-patterns">下一篇</a><a href="#top">本卷入口</a></nav>
+			<nav class="chapter-nav"><a href="/zh/jisuanji/mini-programs-and-mobile-apps/">继续卷四：小程序与手机 App</a></nav></article>
+			<article class="chapter search-unit" data-reader id="ops-patterns" data-title="五组后台运行做法" data-context="卷三 · 做法回看">
+			<h2 id="ops-patterns-title">五组后台运行做法：从问题回到完整安排</h2>
+			<p class="book-length" data-noindex="true">正文约 6 分钟</p>
+			<p class="deck">前面从报名网站认识了后台。这里可以按问题回看五种做法，例如请求超时后怎样继续，或升级以前怎样保护已有数据。</p>
+			<p>用户看到失败后又点了一次，后台会不会重复保存，甚至重复扣费？这五组做法从这类常见问题出发，提供可回查的解释和依据。统一索引还有十四组做法和九类阶段提醒；演示在本机模拟。</p>
+			<p class="reading-prerequisites">相关基础：<a href="/zh/jisuanji/reading-companion/#pattern-index">十四组做法的统一索引</a> · <a href="/zh/jisuanji/reading-companion/#stage-guide">九类阶段提醒</a></p>
+			<section id="pattern-identity" class="pattern-card search-unit" data-title="身份、权限与账号恢复：OAuth、OIDC、MFA、Passkey" data-context="卷三 · 后台与运营做法">
+<h3 id="pattern-identity-title">03．账号：能登录，还要能正确退出和找回</h3>
+			<p class="coach-start">有账号、私人数据或管理员时，分别检查身份与权限。试着让甲修改请求中的笔记编号，确认后台只交出允许甲访问的内容。</p>
+
+<p>先评估框架与身份服务的现有能力。OAuth 处理授权，OpenID Connect 补充身份层；MFA 是组合不同类型的验证因素，Passkey 是基于密钥的身份凭据。这些可加强登录保护，账号恢复与业务权限仍分别安排。</p>
+			<p>把注册、登录、退出、会话失效、找回、注销和权限变化连成流程。接入身份服务后，继续定义笔记归属与管理员范围。</p>
+
+
+
+<p class="source-note">标准与建议：<a href="https://openid.net/specs/openid-connect-core-1_0.html" target="_blank" rel="noopener noreferrer">OpenID Connect</a>、<a href="https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP 找回密码</a>、<a href="https://fidoalliance.org/passkeys/" target="_blank" rel="noopener noreferrer">FIDO 通行密钥</a>。具体权限继续见<a href="/zh/jisuanji/web-apps-and-tech-choices/#stack-data">已有数据隔离说明</a>。</p>
+<details class="misconceptions"><summary>身份服务接入之后的工作</summary>
+			<p>先明确每类人能看什么，测试跨账号访问、失效、退出和恢复。找回使用受控且可失效的验证过程，并控制账号存在信息的泄露。密码保存与恢复采用有依据的成熟方案。</p>
+			<p>普通与高权限账号分别保护。换身份服务时核对用户标识、会话、绑定和重新验证；人工客服也按可信依据核对身份。</p></details></section>
+			<section id="pattern-retry" class="pattern-card search-unit" data-title="请求重试与异步回调：幂等、去重、退避和结果未知" data-context="卷三 · 后台与运营做法" data-alias="幂等 idempotency Webhook 回调 退避">
+<h3 id="pattern-retry-title">04．请求超时，不一定表示对方没执行</h3>
+			<p class="coach-start">保存、付款、通知、AI任务和设备上传，都可能没收到答复：请求也许没到，对方也许已处理而答复丢失。先把结果视为待确认，再查询原操作和可靠重试，避免把它重新算成一笔业务。</p>
+			<p>给同一笔业务可识别的标记，后台用持久记录与并发处理保证约定范围内只产生一次业务效果，这涉及幂等。再配合结果查询、去重与有限重试。</p>
+			<p>失败后逐步延长等待、分散重试时间，叫退避。较长工作可放队列等待处理，同时安排重复、积压和失败的去向。Webhook 是外部服务向你的入口通知事件，也要处理重复、延迟与顺序变化。</p>
+
+
+
+
+<p>把待处理、已完成、失败和结果未知分开。同一操作重试使用原业务标识，新的操作用新标识；重要外部操作准备结果核对和人工接手入口。</p>
+
+<section id="demo-idempotency" class="demo-panel" aria-labelledby="demo-idempotency-title">
+<h4 id="demo-idempotency-title">动手看看：答复丢失，重试会多出一条吗？</h4>
+<p class="small muted">演示假设后台已能识别同一笔操作，并同时展示请求端与处理端，方便观察答复丢失。真实用户通常看不到后台内部状态。</p>
+<noscript>
+			<p>脚本关闭时仍可阅读做法说明；此演示需要启用页面脚本。</p></noscript>
+<dl class="demo-metrics">
+			<div><dt>当前业务操作</dt><dd><output id="demo-operation">记录-001</output></dd></div>
+			<div><dt>收到的请求次数</dt><dd><output id="demo-requests">0</output></dd></div>
+			<div><dt>实际保留的笔记</dt><dd><output id="demo-records">0</output></dd></div></dl>
+<div class="demo-actions"><button id="demo-request-lost" type="button" class="primary">① 提交，但答复丢失</button><button id="demo-request-retry" type="button" disabled>② 重试同一操作</button><button id="demo-request-new" type="button" disabled>③ 模拟另一个新操作</button><button id="demo-retry-reset" type="button">重新开始</button></div>
+<p id="demo-retry-status" class="demo-status" role="status" aria-live="polite">尚未提交。先模拟一次“对方已处理，但答复丢失”。</p>
+<p class="small muted">这里演示操作识别。正式实现还要安排权限、持久记录、并发、保留期限和外部副作用，再按相应服务验证。</p>
+</section>
+
+<p class="source-note">具体服务行为示例：<a href="https://docs.stripe.com/api/idempotent_requests" target="_blank" rel="noopener noreferrer">Stripe 幂等请求</a>、<a href="https://docs.stripe.com/webhooks" target="_blank" rel="noopener noreferrer">Stripe 回调</a>。这些机制需要按所用服务核对，演示不是通用生产实现。设备例子见<a href="/zh/jisuanji/desktop-and-embedded/#hardware-storage">断网上传与重复记录</a>。</p>
+<details class="misconceptions"><summary>重试与回调的适用条件</summary>
+			<p>核对幂等接口范围和记录期限。页面禁用按钮配合后台保障；回调验证来源与权限，按业务规则处理顺序，分别确认通信收到了什么和业务完成了什么。</p></details></section>
+			<section id="pattern-files" class="pattern-card search-unit" data-title="文件处理：受控上传、下载权限和附件生命周期" data-context="卷三 · 后台与运营做法">
+<h3 id="pattern-files-title">05．文件：上传成功后，谁能访问？</h3>
+			<p class="coach-start">处理用户头像、附件、图片和文档时，把类型、大小、谁能访问、放在哪里和删除后怎样处理一起设计。</p>
+
+
+<p>按业务限定文件类型与大小，核对内容和权限，选择存储及受控访问；按处理方式与风险评估是否需要扫描等保护。对象存储提供基础能力，访问策略由项目配置。</p>
+
+
+<p class="source-note">安全建议：<a href="https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP 文件上传</a>。备份范围继续见<a href="/zh/jisuanji/web-apps-and-tech-choices/#stack-data">已有案例说明</a>。</p>
+<details class="misconceptions"><summary>附件怎样备份、删除与迁移？</summary>
+			<p>上传会占资源，也会产生新的可访问内容。检查文件内容和实际访问权限，扩展名和下载地址只提供部分信息。</p>
+			<p>明确谁能上传、查看、替换和删除，控制文件最终存放位置。用甲乙账号检查私人附件，再试大文件、中断、配额和重复提交。</p>
+			<p>公开分享与私人附件分别定规则。数据库保存附件信息时，另行备份文件；删除、迁移和停服都同时处理文件与关联记录。</p></details></section>
+			<section id="pattern-data" class="pattern-card search-unit" data-title="数据生命周期：结构变更、迁移、备份与恢复演练" data-context="卷三 · 后台与运营做法">
+<h3 id="pattern-data-title">08．数据：还要活过软件升级和服务迁移</h3>
+			<p class="coach-start">重要数据从创建、结构变化到导出、备份和删除，都有需要负责的环节。持续升级、旧客户端与服务商依赖会让这些环节互相影响。</p>
+
+<p>把标题改为可为空，或把一个字段拆成两个，会影响旧数据和程序。迁移就是按步骤把结构或数据调整过去，页面与数据库一起检查。</p>
+
+
+
+<p class="source-note">技术依据：<a href="https://docs.djangoproject.com/en/5.2/topics/migrations/" target="_blank" rel="noopener noreferrer">Django 数据迁移与不可逆操作</a>、<a href="https://www.postgresql.org/docs/current/backup.html" target="_blank" rel="noopener noreferrer">PostgreSQL 备份与恢复</a>。已有案例见<a href="/zh/jisuanji/reading-companion/#book-ref-stack-costs">费用与迁移</a>。</p>
+<details class="misconceptions"><summary>迁移与恢复覆盖了哪些条件？</summary>
+			<p>记录结构变化，检查新旧版本兼容，在合适副本上试迁移并安排失败恢复。程序退回旧版与数据恢复分别处理，有些数据变化难以逆转。</p>
+			<p>列清关键数据、附件和配置备在哪里、谁能访问、保留多久，实际恢复后重新完成核心任务。按可接受的数据损失与恢复等待决定备份间隔和方案。</p>
+			<p>换服务商时一起检查身份、权限、文件、格式与切换期间的新写入。用实际核心操作验证完整迁移，并说明恢复演练覆盖了哪些故障条件。</p></details></section>
+			<section id="pattern-release" class="pattern-card search-unit" data-title="发布与运行：小步发布、回滚、监控、告警和成本" data-context="卷三 · 后台与运营做法">
+<h3 id="pattern-release-title">10．上线之后：知道是否可用，也知道怎样回去</h3>
+			<p class="coach-start">真实服务开始后，持续看核心操作、异常、费用与恢复，观察结果要能通知到人并引出处理。</p>
+			<p>除了机器是否在线，还要测用户能否保存、等待多久、数据是否正确，以及异常多久能被发现。这样才能了解真正的服务状态。</p>
+
+
+<p>小步发布，必要时先给少量用户或流量，再观察是否扩大，这叫灰度或金丝雀发布。提前安排回滚和数据兼容，用监控看状态、日志查过程、告警通知处理。</p>
+
+
+<p class="source-note">工程参考：<a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener noreferrer">Google SRE 监控</a>、<a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener noreferrer">小范围发布</a>；日志建议：<a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP Logging</a>。</p>
+<details class="misconceptions"><summary>记录故障时怎样控制敏感信息？</summary>
+			<p>先抓最重要的两三条任务，安排失败通知、版本记录和恢复步骤。设成本与配额提醒，核对是否另有停费上限；用户行为分析与系统运行监控分别定义记录口径。</p>
+			<p>先建立适合规模的运行办法。日志按需要记录并控制敏感内容，避免收集完整笔记、密码、令牌或密钥；事故后记录原因与改进。</p></details></section>
+			<nav class="chapter-nav"><a href="#ops-synthesis">← 上一篇</a><a href="/zh/jisuanji/#catalog">完整目录与后续分卷</a><a href="#top">本卷入口</a></nav></article>
+			<article id="payment-case" class="chapter search-unit" data-reader data-title="收费与对账" data-context="卷三 · 收费实战案例">
+  <p class="kicker">卷三实战</p>
+  <h2 id="payment-case-title">收费与对账：一笔付款怎样变成功能权益</h2>
+			<p class="book-length" data-noindex="true">正文约 9 分钟</p>
+			<p class="deck">换一个长期运行的例子。用户付了钱，软件需要知道付款结果，并确认他现在可以使用哪些功能。这章沿一笔订单走一遍。</p>
+  <p class="lead">你给笔记产品增加付费附件空间。用户付了一笔订阅费，后台接下来要弄清哪笔订单收了钱、谁该获得空间、什么时候结束，以及钱怎么核得上。</p>
+
+  <section id="payment-first-order" class="search-unit" data-title="从下单到开通">
+    <h3 id="payment-first-order-title">从下单到开通，每一步都留下能查的记录</h3>
+    <p>小林用账号 A 购买一个月的高级版。界面先说明价格、币种、周期、是否自动续费和取消入口。后台依据已登录账号与产品的价格记录建立订单 O-01，再让用户进入支付服务商的收银页。订单写明购买时的方案。以后调价，旧订单仍能按当时约定解释。</p>
+    <ol>
+      <li><strong>提出购买。</strong>后台保存账号、方案、金额和本次购买标识。如果访问收银页失败，可以从原订单继续。</li>
+      <li><strong>确认收款。</strong>后台依据可信的服务商通知或查询结果，把订单与交易 P-01 对上。确认时检查商户、交易对象、金额、币种和适用于开通的支付状态。</li>
+      <li><strong>开通权益。</strong>权益就是账号当前能用的功能。后台记录 O-01 为账号 A 增加的附件额度与有效期。具体功能仍由后台按账号和资源检查权限。</li>
+      <li><strong>反馈结果。</strong>付款后的返回页查询订单进度。若收款已确认、权益还在处理，就显示相应状态与求助入口。用户关掉支付页后也能回来查。</li>
+      <li><strong>记下凭据。</strong>记录内部订单号及相应外部交易号、账单号、订阅号和处理结果。日后凭这些编号核对，而不是从截图猜是哪笔钱。</li>
+    </ol>
+    <p>同一订单沿途可能出现「待付款」「付款处理中」「已收款待开通」「权益生效」等状态。订单、付款、订阅和权益是四份能关联的记录。它们可以处在不同阶段，界面应告诉用户现在到了哪一步。</p>
+  </section>
+
+  <section id="payment-missing-access" class="search-unit" data-title="扣钱后功能没开通怎么办">
+    <h3 id="payment-missing-access-title">客户说已扣钱但功能没开通，按什么顺序查</h3>
+    <p>先给用户一个订单查询入口，让他保留原订单号，并告诉他后台正在核对。操作员通过原订单找到外部交易，再从服务商查询实际状态。若服务商仍显示处理中，记录待确认和下次查询时间。若确认已经成功收款，继续检查有无收到通知、处理是否中断、权益是否落在对应账号，以及后台读取的权限是否已经更新。</p>
+    <div class="table-wrap">
+			<table>
+      <thead>
+			<tr><th scope="col">看到什么</th><th scope="col">接下来做什么</th></tr></thead>
+      <tbody>
+        <tr><td>用户点了两次付款，订单结果未知</td><td>按同一次购买标识查询原订单。确定状态后再允许重试，新购买才产生新意图。</td></tr>
+        <tr><td>服务商确认付款成功，通知记录缺失</td><td>依据可信查询补入处理流程，记录补查来源与交易号。</td></tr>
+        <tr><td>同一通知重送，或两条事件都指向同一次付款</td><td>识别事件是否已处理，并用业务订单与交易关联限制重复开通。事件去重和业务只生效一次分别检查。</td></tr>
+        <tr><td>较旧的失败通知在成功之后才到</td><td>按服务商最新可核实状态与对应账期处理，保留冲突记录。收到时间只能帮助排查。</td></tr>
+        <tr><td>权益记录已写入，用户仍打不开功能</td><td>核对是否登录正确账号、权益期限、权限检查与缓存刷新。复验真实功能入口。</td></tr>
+      </tbody>
+    </table></div>
+    <p>Webhook 是服务商向你的后台发来的事件通知。后台需要按服务商提供的方式验证来源，再将通知与可信业务对象对应。先可靠记录，之后该重试的动作有迹可循。处理失败时保存出错阶段。补开通走受控后台，记录原交易、操作人、原因与结果。</p>
+    <nav class="chapter-nav"><a href="#pattern-retry">回看第 04 组，结果未知与安全重试</a><a href="/zh/jisuanji/technology-reference/#tech-webhook">查 Webhook</a><a href="/zh/jisuanji/technology-reference/#tech-idempotency">查幂等</a></nav>
+  </section>
+
+  <section id="payment-renewal" class="search-unit" data-title="续费、到期和权益">
+    <h3 id="payment-renewal-title">过了一个月，付款与访问期限怎样一起变</h3>
+    <p>每个账期都可能有自己的账单和付款结果。案例约定小林当期已经付费，其权益持续到一个明确的截止时刻。续费成功且账期核对一致时延长有效期。续费失败时查看服务商的重试与当前订阅，再按产品公开的规则决定是否有宽限期、何时降级以及怎样提示用户。</p>
+    <p>用户取消自动续费之后，要能看到实际结束日期。切换方案时要明确何时生效、怎样处理已付部分和资料。高级版附件额度到期后，产品还需约定能否查看、导出，以及是否继续新增附件。先用说明和测试明确这条规则，避免界面状态和后台权限各说一套。</p>
+    <p>测试时走三个时点：当期仍有效、跨过约定截止、后续收款确认。每个时点分别检查账户页面、真实功能、账单和用户提示。把时间按约定时区记录，核对日期边界。</p>
+  </section>
+
+  <section id="payment-reversal" class="search-unit" data-title="退款、争议和人工处理">
+    <h3 id="payment-reversal-title">退款申请受理后，继续追踪实际结果</h3>
+    <p>退款可能涉及全额或部分金额。产品先明确退款理由、原交易、授权操作人及完成后的权益处理。后台记录申请、平台处理中和最终结果。若同一笔退款还在处理中，操作员从原退款编号接续。用户应能看懂当前是否已经实际退回及该找谁处理。</p>
+    <p>争议是付款人通过支付渠道提出异议后进入的另一套处理。通知到达后，记录交易对象、应答时限、所需证据及最后处理结果。按对应服务商核对流程，再根据已公开的产品规则安排权益与沟通。每次处理都能回到原订单，供下一位处理者复核。</p>
+  </section>
+
+  <section id="payment-reconcile" class="search-unit" data-title="用户实付、平台结算与银行到账怎样对账">
+    <h3 id="payment-reconcile-title">对账分两遍，先核交易再核到账</h3>
+    <p>第一遍把内部订单与服务商交易、退款和争议记录逐笔关联。用稳定编号查同一笔业务，再检查时间范围、币种、金额和状态。缺交易、缺订单和缺权益是三种差异。记下差异从哪一层产生，指定谁查，查完再补正。第二遍把服务商已归到某批拨款的明细，与银行该笔入账对上。</p>
+    <div class="table-wrap">
+			<table>
+      <caption>教学数字，假设同一币种与同一结算范围</caption>
+      <thead>
+			<tr><th scope="col">记录</th><th scope="col">金额</th><th scope="col">怎样核</th></tr></thead>
+      <tbody>
+        <tr><td>用户两笔实付</td><td>100 + 60 = 160</td><td>两张内部订单对应两笔成功交易。</td></tr>
+        <tr><td>服务费用与一笔部分退款</td><td>4 + 3 + 20 = 27</td><td>费用和退款从平台明细核对，退款连到原交易。</td></tr>
+        <tr><td>范围内净额</td><td>160 − 27 = 133</td><td>平台报表按本案例口径可解释到 133。</td></tr>
+        <tr><td>本批已拨款并到账</td><td>130</td><td>在拨款记录与银行流水核对同一批次。</td></tr>
+        <tr><td>仍留在平台的余额</td><td>3</td><td>凭余额与批次报表解释剩余部分。</td></tr>
+      </tbody>
+    </table></div>
+    <p>这里的 3 是教学例里能由平台余额解释的差异。实际遇到少一笔时，先核对批次、期初余额、时间范围和是否存在在途拨款，再查退款、手续费、预留余额或其他平台调整。不同币种各自核对。记录证据、原因和修正结果，避免为了凑平总额改掉原记录。</p>
+  </section>
+
+  <section id="payment-service-check" class="search-unit" data-title="收费前核对服务商和迁移条件">
+    <h3 id="payment-service-check-title">收费前问清服务商接手什么，自己负责什么</h3>
+    <p>列明谁提供收银、订阅、通知、账单与退款操作，谁负责用户沟通和实际功能。收据、账单和符合当地要求的发票，需要按销售主体、用户地区、业务类型、合同及适用规范逐项核对。现成的计税或开票功能要根据所在地区和所选模式确认。</p>
+    <p>换服务商前试出一份订单、历史账单、交易与权益对应表。核对已有订阅如何结束或转接、用户是否要重新授权、旧退款和争议由谁继续处理、通知地址及密钥如何过渡。实际可迁数据、账号和支付授权按服务商支持与条款确认。先用测试用户走完旧周期、新周期和退款，再决定切换窗口。</p>
+    <nav class="chapter-nav"><a href="/zh/jisuanji/reading-companion/#stage-charge">收费前提醒</a><a href="/zh/jisuanji/reading-companion/#pattern-ops">人工处理与操作记录</a></nav>
+  </section>
+
+
+  <p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-payment-case">查本章的原例、技术对照和细节</a></p>
+			<nav class="chapter-nav"><a href="#retirement-case">下一案例：迁移与停服</a></nav>
+<details class="sources"><summary>案例依据与核验</summary>
+			<p>资料核验日 2026-11-18。产品、金额与演练步骤为教学示例。</p>
+			<ul>
+			<li><a href="https://docs.stripe.com/webhooks">Stripe：接收事件通知</a> · 通知来源验证、重送、重复及顺序条件。</li>
+			<li><a href="https://docs.stripe.com/billing/subscriptions/overview">Stripe：订阅生命周期</a> · 订阅、账单、续费失败及受配置影响的状态。</li>
+			<li><a href="https://docs.stripe.com/billing/entitlements">Stripe：功能权益</a> · 订阅产品与功能访问权限的配套实例。</li>
+			<li><a href="https://docs.stripe.com/reports/payout-reconciliation">Stripe：结算拨款对账报告</a> · 交易、退款、手续费、拨款和期末余额。</li>
+			<li><a href="https://docs.stripe.com/refunds">Stripe：退款与取消付款</a> · 付款取消、部分退款及退款状态。</li>
+			<li><a href="https://docs.stripe.com/disputes/how-disputes-work">Stripe：交易争议流程</a> · 争议受理、回应与最终处理结果。</li>
+			<li><a href="https://docs.stripe.com/tax">Stripe：Tax 产品说明</a> · 计税配套实例，实际适用范围按产品、地区与条件核对。</li>
+			<li><a href="https://docs.stripe.com/invoicing/overview">Stripe：账单生命周期</a> · 账单建立、确认、支付及相关状态。</li></ul></details></article>
+			<article id="retirement-case" class="chapter search-unit" data-reader data-title="迁移与停服" data-context="卷三 · 产品退役实战案例">
+  <p class="kicker">卷三实战</p>
+  <h2 id="retirement-case-title">迁移与停服：怎样把用户、数据和服务交接好</h2>
+			<p class="book-length" data-noindex="true">正文约 9 分钟</p>
+			<p class="deck">再换一种情况。团队决定迁走或停掉一项服务，要让用户有时间拿走资料，也要知道什么时候可以关掉旧入口。下面用一个在线笔记产品来说明。</p>
+  <p class="lead">笔记产品考虑换托管方，或者停止提供服务。两条路都有一项共同工作：查清每份数据和每个入口由谁负责，然后实走一次用户如何取回资料。</p>
+
+  <section id="retirement-decision" class="search-unit" data-title="何时迁移或停服">
+    <h3 id="retirement-decision-title">先明确要继续提供什么</h3>
+    <p>团队先列活跃用户、剩余付费周期、每月费用、故障处理和维护时间。如果核心需求仍在，只有原服务成本或限制变得不合适，可以比较更换服务商。如果已经有替代工具，用户很少，维护也无持续条件，可以安排退役。退役指有计划地结束产品的服务责任。</p>
+    <p>本案例采用两条路径。迁移后原账号应继续找到笔记和附件，尽可能保持原地址。退役则提前说明何时停止购买、写入、导出和最终访问，并留合适的联系办法。余额、退款和承诺要有处理人。决定之前核对实际条款、地区与数据保留责任。</p>
+    <aside class="case">
+			<p><strong>真实项目旁注。</strong>2026 年 11 月 16 日的 mdtopdf 任务记录中，用户提出下线的是已经部署的网站，给出的理由是节省资源。同一记录把它和本机 Markdown 转 Word 工具分开。这个例子可用于说明停用对象和决策理由。执行结果以各资源自己的记录为准。</p></aside>
+  </section>
+
+  <section id="retirement-inventory" class="search-unit" data-title="停服与迁移前的资产和共享资源盘点">
+    <h3 id="retirement-inventory-title">顺着一条用户路径，列出所有依赖</h3>
+    <p>从浏览器打开旧网址开始。跟着登录、读笔记、下载附件、发邮件通知、付款和客服请求各走一次。对每一环记下资源所属账号、谁还在使用、要保留什么、谁决定停用，以及可以用什么证据核对。先在这张表里区分专用资源与公用资源。</p>
+    <div class="table-wrap">
+			<table>
+      <thead>
+			<tr><th scope="col">对象</th><th scope="col">迁移时核对</th><th scope="col">停服时核对</th></tr></thead>
+      <tbody>
+        <tr><td>网址、域名和 DNS</td><td>将网址接到新服务，检查证书、跳转与邮箱。</td><td>在用户仍依赖通知或导出时保留必要入口，查清其他子域、邮箱和验证记录。</td></tr>
+        <tr><td>托管、代码与运行配置</td><td>保留版本与依赖清单，按新环境重建并试核心任务。</td><td>保留必要代码、截图、说明或私有归档。公开范围另按权属、敏感信息和历史记录核对。</td></tr>
+        <tr><td>数据库、附件与用户导出</td><td>分别准备数据库、文件对象、关联关系及恢复验证。</td><td>安排用户可读导出，再按到期或适用要求处理保留数据。</td></tr>
+        <tr><td>第三方登录与权限</td><td>核对客户端归属、回跳地址、身份对应、会话与后台权限。</td><td>等用户完成导出，再解除该产品的登录入口。公用客户端继续服务其他产品。</td></tr>
+        <tr><td>付款、通知和后台任务</td><td>核对订阅、回调和队列未完成项，同时保留历史对账。</td><td>关好新增订单和续费，跟进已承诺服务、未决退款、争议和最后账单。</td></tr>
+        <tr><td>监控、邮件和外部链接</td><td>调试新环境并继续观察关键流程。</td><td>在过渡期保留必要监控和联系渠道，更新旧入口，同时检查邮箱转发与自动任务。</td></tr>
+      </tbody>
+    </table></div>
+    <p>例如旧网址和维护邮箱可能同属一个域名，支付账户也可能服务其他产品。只停一个网站时，先查哪些 DNS 记录、订阅、Webhook 和账号权限专供它，再处理对应对象。凭据在受保护位置交接，交接表记录归属与核对方法即可。</p>
+  </section>
+
+  <section id="retirement-rehearsal" class="search-unit" data-title="数据导出与恢复演练">
+    <h3 id="retirement-rehearsal-title">导出以后，在独立环境把资料真的打开</h3>
+    <p>做两份有不同用途的产物。给用户的导出可以包含正文、附件和能读懂的关系说明。给后台的恢复资料还需要表结构、归属关系、权限策略、相应配置和版本说明。对于某些托管方案，数据库快照和文件对象有各自的备份范围。例如 Supabase 的数据库备份会保存相应对象的元数据，文件对象需另行处理。</p>
+    <p>新增一个隔离的演练环境，用有权限的代表数据试导入。一组测试至少覆盖两个账号、两条带附件记录和一条已删除记录。先核对记录数与附件清点结果，再逐项打开文件并检查访问范围。确认旧笔记链接和账号归属。若第三方登录接续或附件关系中断，先修复再继续。</p>
+    <p>导出若发生在用户继续写入时，还要处理从取副本到切换之间的新增和修改。小项目可以约定短时只读并对齐最后一份数据。需要持续写入的服务要规划同步与核对，先确定切换前后各由哪个环境接收写入。</p>
+    <nav class="chapter-nav"><a href="#ops-recovery">回看恢复点、恢复时间与备份</a><a href="/zh/jisuanji/reading-companion/#book-ref-web-buy-exit">回看小样迁出</a></nav>
+  </section>
+
+  <section id="retirement-migrate" class="search-unit" data-title="换服务商怎样切换和恢复">
+    <h3 id="retirement-migrate-title">继续营业时，先试新环境，再切入口</h3>
+    <p>新环境先跑通登录、列表、查找、附件、保存、支付回调和恢复。逐项记录通过条件。外部登录要核对供应方账号归属、授权客户端和精确的回跳地址。已有用户怎样对应新系统中的身份，需要用实际账户验证，不能单靠姓名或邮件看起来一样。</p>
+    <p>约定切换时刻和停止条件。例如切换后测试账号无法登录，或新增笔记打开时缺附件，就暂停继续放量。保留已验证的旧入口和必要服务，点清切换后写到新环境的数据。若要返回旧环境，先处理这些新增写入，把未接续的对象列给负责人。只改回域名可能看不到用户刚保存的内容。</p>
+    <p>切换后走真实网址和核心操作，再观察旧客户端、邮件和回调实际去了哪里。旧环境保留多久，以验证窗口、用户风险与费用来决定。承诺都接续好后，再停止相应旧资源与扣费。</p>
+  </section>
+
+  <section id="retirement-handoff" class="search-unit" data-title="停止服务前用户的数据怎样交接">
+    <h3 id="retirement-handoff-title">正式停服前，让用户还有时间取回资料</h3>
+    <ol>
+      <li><strong>告知时间和影响。</strong>通过适合的渠道告诉受影响的用户停止购买、只读、停止导出与最终停服的时间。说明资料怎样取回、到哪里求助、付费权益怎样处理。</li>
+      <li><strong>测试导出和转接。</strong>用自己的账号走完登录、下载、解包和查看，还要用代表用户数据检查附件是否可读、记录之间的关联是否能解释。若提供替代入口，用相同任务验证。</li>
+      <li><strong>按阶段关停。</strong>先处理新的收费、定时续费和承诺，再根据通知收紧写入。导出窗口内仍需保留相应读取、认证和支持。窗口结束后按保留要求处理余下数据和资源。</li>
+      <li><strong>安排结尾责任。</strong>追踪未完成退款、争议和账单，保留有权限、带期限的必要记录。关闭或缩减相应托管、数据库、文件、回调、监控和自动任务，逐项核对共享资源。</li>
+    </ol>
+    <p>如果导出最后一天还发现附件损坏，先保障继续取回的路径，再调整关停安排和通知。对现存导出副本也设定保管人、可访问范围与到期动作，避免停服之后留下无主资料。</p>
+    <nav class="chapter-nav"><a href="/zh/jisuanji/reading-companion/#stage-exit">迁移、更换服务商及停用前的统一提醒</a></nav>
+  </section>
+
+  <section id="retirement-done" class="search-unit" data-title="停服后怎么验收">
+    <h3 id="retirement-done-title">验收靠证据，分别核对服务、数据和费用</h3>
+    <p>分别检查旧网址的实际响应、已保留的联系方式和是否还有回调或后台任务在跑。查一份代表导出和一条恢复记录。共享的邮箱和其他产品用测试确认正常。核对服务状态、账单和下一周期是否继续扣费，记下在途事项该何时再查。</p>
+    <p>最后用一张短表归档处理对象、责任人、最终状态、证据和余项。删除、归档、取消订阅和停止运行可能发生在不同时间，按每个动作的真实结果记录。这样以后需要找回代码或解释旧账单时，知道去哪里查。</p>
+  </section>
+
+
+  <p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-retirement-case">查本章的原例、技术对照和细节</a></p><aside class="book-judgment">
+			<h3>走到这里，可以先怎么做？</h3>
+			<p>小馆先比较能承担日常运行的托管方案。报名规则、权限和恢复演练仍要安排到人。如果数据必须留在自有环境，或你的团队已经有值守和恢复能力，再把自管的时间与费用一起算进去。</p>
+			<p>报名网站稳定运行以后，图书馆还想让读者到馆后用手机借书。下一卷从扫一本实体书的码开始。 <a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-intro">继续读卷四</a></p></aside>
+			<nav class="chapter-nav"><a href="#payment-case">上一案例：收费与对账</a></nav>
+<details class="sources"><summary>案例依据与核验</summary>
+			<p>资料核验日 2026-11-18。产品、金额与演练步骤为教学示例。</p>
+			<ul>
+			<li><a href="https://www.postgresql.org/docs/current/app-pgdump.html">PostgreSQL：pg_dump</a> · 数据库备份工具、输出形式与适用范围。</li>
+			<li><a href="https://supabase.com/docs/guides/platform/backups">Supabase：数据库备份</a> · 数据库备份包含相应对象元数据，文件对象需要另行保存。</li>
+			<li><a href="https://developers.google.com/identity/protocols/oauth2/web-server">Google：网站 OAuth 回跳条件</a> · 授权客户端、准确的回跳地址及受保护凭据。</li>
+			<li><a href="https://vercel.com/docs/domains/working-with-domains/transfer-your-domain">Vercel：迁移域名与项目</a> · 域名注册、DNS与网站迁移分别安排，核对邮箱与验证记录。</li>
+			<li><a href="https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/">Cloudflare：DNS 记录类型</a> · 网站、邮箱与验证等记录分别承担职责。</li>
+			<li><a href="https://docs.github.com/en/repositories/archiving-a-github-repository/archiving-repositories">GitHub：归档仓库</a> · 归档后的只读状态与取消归档。</li></ul></details></article></div>
+
+<book-slot name="footer"></book-slot>

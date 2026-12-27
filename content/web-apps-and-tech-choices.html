@@ -1,0 +1,635 @@
+<book-slot name="reading-controls"></book-slot>
+
+<book-slot name="search"></book-slot>
+
+<header id="top">
+			<p class="eyebrow">卷一 在线阅读</p>
+			<h1>网站怎样运转与选型</h1>
+			<p class="lead">先认识网站和浏览器，再看网页怎样显示，以及网站怎样处理你提交的信息。有了这条线索，就能看懂网站各层的技术选择。</p>
+			<nav class="chapter-route" aria-label="首卷阅读顺序"><a href="#intro">网站是什么</a><a href="#web-workings">查看网页</a><a href="#web-interaction">提交信息</a><a href="#web-evolution">详细演变</a><a href="#web-stacks">两套技术方案</a><a href="#web-three-layers">样式、组件与数据访问</a></nav></header>
+
+<div class="reading">
+			<article id="intro" class="chapter" data-reader data-title="网站是什么？">
+<p class="kicker">卷一导读</p>
+<h2 id="intro-title">网站是什么？</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+<p class="deck">假如你想知道区图书馆星期天几点开门，可以用手机打开图书馆的网站，在首页找一找《开放时间》。图书馆把开馆时间发布在网站上，有需要的人就可以自己查。这是网站的一种基本用途。</p>
+
+<section class="search-unit" id="intro-roles" data-title="网站、网页和浏览器，各是什么？" data-context="导读">
+			<h3 id="intro-roles-title">网站、网页和浏览器，各是什么？</h3>
+			<p>图书馆的首页是一张<strong>网页</strong>，介绍开放时间的页面也是一张网页。这些网页，连同查书、报名等服务，一起组成了图书馆的<strong>网站</strong>。你在手机上用来打开网页的工具，叫作<strong>浏览器</strong>。Chrome、Edge 和手机自带的浏览器，都可以用来访问网站。</p></section>
+<section class="search-unit" id="intro-history" data-title="网站为什么出现，后来能做什么？" data-context="导读">
+<h3 id="intro-history-title">网站为什么出现，后来能做什么？</h3>
+			<p>我们用浏览器访问的这些网页及相关服务，属于 Web，也叫万维网。</p>
+			<p>早期的 Web，就是为了让不同机构的研究人员更方便地共享资料。资料发布成网页以后，可以用链接彼此连起来。读到一份资料，想看它提到的另一份，点开链接就能继续查阅。今天，你在图书馆首页点开「开放时间」，用的也是这个办法。</p>
+			<p>网页后来也能接收访客填写的内容。图书馆可以用同一个网站公布通知、接收活动报名，后台也可以按不同访问需要准备内容。1995 年发布的 HTML 2.0 规范记录了网页表单的填写和提交，相关做法在规范发布前已经使用。后来，浏览器里的程序还能让网页局部更新。</p>
+			<p class="related-reading"><a href="/zh/jisuanji/#event-9">Web 提案</a>　<a href="/zh/jisuanji/#history-html-form-rfc">HTML 2.0 规范中的表单</a>　<a href="/zh/jisuanji/#event-6">JavaScript 出现</a>　<a href="#web-evolution">Web 应用怎样演变</a></p>
+
+
+
+<details class="extend"><summary>怎样理解技术演变和年份</summary>
+			<p class="coach-start">读历史，先找当时的问题：只有公开说明页时，可以分发文件；每人要看自己的笔记时，需要按请求组织内容；页面操作越来越多时，又要更好地管理界面代码。随后再看新办法省了什么、增加了什么。</p>
+			<p>这些关系有不同名称：思想可能被继承，旧做法可能在部分场景被替代，也可能长期并存或互相配合。书中会把关系写明，方便你看懂新旧办法各自留下的价值。</p>
+			<details class="misconceptions"><summary>怎样读历史年份</summary>
+			<p>时间也要分开看：提出想法、发布可用产品、逐渐普及，可能相隔多年。编年史标明具体事件，帮助你区分“已经发布”与“很多人开始使用”。</p></details></details></section>
+
+
+<div class="quiz"><strong>停一下，用自己的话想想</strong>
+<details><summary>把 Chrome 换成 Edge，看到的还是图书馆的网站吗？</summary>
+			<p>是。Chrome 和 Edge 都是浏览器。只要访问同一个网址，打开的是同一个网站提供的页面。</p></details>
+<details><summary>图书馆首页和《开放时间》有什么关系？</summary>
+			<p>它们是同一个网站里的两张网页。首页上的链接可以带你打开那张通知页。</p></details></div>
+<details class="sources"><summary>本章来源与进一步阅读</summary>
+			<p>核验：2026-11-15。贯穿案例及阅读建议为本书自行组织的教学示意。术语的细节依据见相关章节。</p>
+			<ol>
+<li>“协作链与角色”：<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview" target="_blank" rel="noopener noreferrer">MDN：客户端与服务器概览</a>。</li>
+<li>“语言与运行环境”：<a href="https://nodejs.org/en/about" target="_blank" rel="noopener noreferrer">Node.js 官方介绍</a>；<a href="https://react.dev/learn/your-first-component" target="_blank" rel="noopener noreferrer">React：组件是什么</a>。</li>
+<li>“阅读位置”：<a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" target="_blank" rel="noopener noreferrer">MDN：本机浏览器存储及本地文件的限制</a>。</li>
+</ol>
+			<ul>
+			<li><a href="https://home.cern/science/computing/the-birth-of-the-web/short-history-web/">CERN 的 Web 历史</a></li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc1866.html#section-8">RFC 1866 的表单章节</a></li></ul></details>
+<nav class="chapter-nav" aria-label="相邻章节"><a href="/zh/jisuanji/">上一篇</a><a href="#web-workings">下一篇</a><a href="#top">本卷入口</a></nav>
+</article>
+<aside class="book-track">
+			<h3>图书馆接下来要做什么</h3>
+			<p>图书馆先把开馆通知放到网上，再让读者在线报名。你先作为读者看网页，再和馆里的人一起决定怎样做出能用的报名入口。</p></aside>
+			<article id="web-workings" class="chapter" data-reader data-title="为什么能在手机上看到图书馆的通知？">
+<p class="kicker">查看网页</p>
+<h2 id="workings-title">为什么能在手机上看到图书馆的通知？</h2>
+			<p class="book-length" data-noindex="true">正文约 4 分钟</p>
+<p class="deck">图书馆把通知发布成网页，这张网页有自己的<strong>网址</strong>。你在首页点「开放时间」，实际上是在告诉浏览器，你想看这个网址对应的那一页。</p>
+			<p>浏览器根据网址，通过网络向图书馆的网站发出请求。网站那边负责接收请求、提供内容的一端，叫作<strong>服务器</strong>。服务器把网页的内容发回来，浏览器读取这些内容，再把标题、文字和图片显示在手机屏幕上。</p>
+<p>如果你换成电脑，用浏览器打开同一个网址，也可以查看开放时间。图书馆发布的是一张可以通过网络访问的网页，手机和电脑上的浏览器都能打开它。</p>
+			<p class="reading-prerequisites"><a href="#intro">回到网站、网页和浏览器</a></p>
+<section id="work-start" class="search-unit" data-title="点开一个链接，浏览器怎么找到网页？" data-context="技术讲解一">
+<h3 id="work-start-title">点开一个链接，浏览器怎么找到网页？</h3>
+			<p>你点开《开放时间》，浏览器会读到这页的网址。示例网址 https://library.example.org/hours 里，library.example.org 帮浏览器找到网站，/hours 指出你想看哪一页。</p>
+			<p>查域名记录的系统叫 DNS。找到地址后，浏览器按 HTTP 约定发出请求，网站按约定回答。浏览器拿到内容，再显示给你看。</p>
+
+
+
+
+
+<figure class="diagram book-figure" id="book-fig-1"><svg viewbox="0 0 344 148" role="img" aria-labelledby="book-fig-1-title" aria-describedby="book-fig-1-desc" focusable="false"><title id="book-fig-1-title">一次请求的往返</title><defs><marker id="book-fig-1-a" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"></path></marker></defs><rect x="8" y="8" width="136" height="42" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="76.0" y="34.0" text-anchor="middle" font-size="15" fill="#231815">手机浏览器</text><rect x="200" y="8" width="136" height="42" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="268.0" y="34.0" text-anchor="middle" font-size="15" fill="#231815">图书馆网站</text><text x="172" y="74" text-anchor="middle" font-size="15" fill="#231815">请求开放时间</text><line x1="76" y1="85" x2="268" y2="85" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-1-a)"></line><text x="172" y="113" text-anchor="middle" font-size="15" fill="#231815">送回网页内容</text><line x1="268" y1="124" x2="76" y2="124" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-1-a)"></line></svg><figcaption id="book-fig-1-desc"><strong>一次请求的往返</strong>　点开通知后，浏览器发请求，网站回应；最后由浏览器显示。</figcaption></figure>
+			<figure class="diagram book-figure" id="book-fig-2"><svg viewbox="0 0 344 103" role="img" aria-labelledby="book-fig-2-title" aria-describedby="book-fig-2-desc" focusable="false"><title id="book-fig-2-title">网址的两个部分</title><text x="12" y="28" font-size="15" textlength="56" lengthadjust="spacingAndGlyphs" fill="#231815">https://</text><text x="68" y="28" font-size="15" textlength="154" lengthadjust="spacingAndGlyphs" fill="#231815">library.example.org</text><text x="222" y="28" font-size="15" textlength="54" lengthadjust="spacingAndGlyphs" fill="#231815">/hours</text><path d="M68 37v8h154v-8 M224 37v8h52v-8" fill="none" stroke="#c2410c"></path><text x="145" y="67" text-anchor="middle" font-size="15" fill="#231815">域名：找哪个网站</text><text x="250" y="88" text-anchor="middle" font-size="15" fill="#231815">路径：找哪一页</text></svg><figcaption id="book-fig-2-desc"><strong>网址的两个部分</strong>　域名帮助找到网站，斜线后面的路径帮助网站识别页面。</figcaption></figure>
+			<p class="small muted related-reading">相关说明：<a href="/zh/jisuanji/reading-companion/#term-dns">DNS，域名系统</a></p>
+			<details class="extend"><summary>延伸：HTTPS 保护哪一段？</summary>
+			<p>HTTPS 通过加密保护浏览器和服务器之间交换的内容，并帮助浏览器核对连接的对象。谁可以查看报名记录，仍由网站检查账号和权限。</p>
+			<p><a href="/zh/jisuanji/reading-companion/#term-https">HTTPS</a></p></details></section>
+<section id="work-page" class="search-unit" data-title="浏览器拿到什么，为什么能变成页面" data-context="技术讲解一">
+			<h3 id="work-page-title">浏览器拿到什么，为什么能变成页面</h3>
+			<p>网页有标题、文字、按钮和图片。HTML 告诉浏览器各部分是什么，CSS 说明它们怎样摆放，JavaScript 可以在你点击或输入时响应操作。</p>
+			<p>打开同一条通知，手机和电脑可能排得不同。网页若有窄屏规则，手机浏览器就会按自己的可用宽度应用这套样式。</p>
+<ol class="reading-steps">
+<li><strong>先读页面的结构。</strong>浏览器通常先收到一份 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-html">HTML</a>。它标明哪段是标题、哪段是正文、哪个位置要放图片。浏览器可以根据里面的地址继续请求图片、字体和样式等内容。</li>
+<li><strong>再把内容排好、画出来。</strong><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-css">CSS</a> 是网页的样式规则。假如其中有一条说窄屏上的图片应缩到正文宽度，手机浏览器就可以把图缩小。浏览器按照内容和样式形成画面的过程，叫渲染。有的网站在送出页面之前先由服务器准备 HTML，最后仍由浏览器把它显示出来。</li>
+<li><strong>页面还可以响应操作。</strong>假如图书馆在一页里列出全年的开馆安排，浏览器可以运行网页里的 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-javascript">JavaScript</a>，在你选中「一月」时只显示一月的记录。页面也可能联系后台取得新信息，这取决于它要完成的工作。</li>
+</ol>
+
+<div class="table-wrap">
+			<table><caption>一张图书馆网页里，三种基础技术各管什么</caption><thead>
+			<tr><th>技术</th><th>负责什么</th><th>在图书馆页面上的例子</th></tr></thead><tbody>
+<tr><td><a href="/zh/jisuanji/reading-companion/#term-html">HTML</a></td><td>说明网页各部分的含义</td><td>把「开放时间」标为标题，把开放日期列成表格。</td></tr>
+<tr><td><a href="/zh/jisuanji/reading-companion/#term-css">CSS</a></td><td>规定内容怎样显示</td><td>规定标题字号，以及窄屏上的图片宽度。</td></tr>
+<tr><td><a href="/zh/jisuanji/reading-companion/#term-js">JavaScript</a></td><td>让网页按规则响应操作</td><td>选中「一月」后，只显示对应月份的安排。</td></tr>
+</tbody></table></div>
+			<figure class="diagram book-figure" id="book-fig-4"><svg viewbox="0 0 344 137" role="img" aria-labelledby="book-fig-4-title" aria-describedby="book-fig-4-desc" focusable="false"><title id="book-fig-4-title">同一张网页的三个部分</title><rect x="26" y="4" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="31.5" text-anchor="middle" font-size="15" fill="#231815">HTML　有哪些内容</text><rect x="26" y="53" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="80.5" text-anchor="middle" font-size="15" fill="#231815">CSS　内容怎样排</text><rect x="26" y="102" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="129.5" text-anchor="middle" font-size="15" fill="#231815">JavaScript　怎样响应操作</text></svg><figcaption id="book-fig-4-desc"><strong>同一张网页的三个部分</strong>　例如 HTML 标记通知标题，CSS 规定字号，JavaScript 让分类按钮能更新列表。</figcaption></figure></section>
+
+
+
+
+
+
+<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-web-workings">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章来源与核验说明</summary>
+			<p>核验：2026-11-15。流程、类比与故障示例为本书组织的教学说明。下列来源分别支持相应概念，不构成具体项目的安全验收结论。</p>
+			<ol>
+<li>“网址与找地址”：<a href="https://developer.mozilla.org/en-US/docs/Glossary/DNS" target="_blank" rel="noopener noreferrer">MDN：DNS</a>；“请求与答复”：<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview" target="_blank" rel="noopener noreferrer">MDN：HTTP 概览</a>。</li>
+<li>“保护传输”：<a href="https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security" target="_blank" rel="noopener noreferrer">MDN：TLS</a>。</li>
+<li>“网页基础”：<a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer">MDN：HTML</a>；<a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN：CSS</a>；<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_browsers_load_websites" target="_blank" rel="noopener noreferrer">MDN：浏览器怎样装配页面</a>。</li>
+<li>“接口与后台”：<a href="https://developer.mozilla.org/en-US/docs/Web/API" target="_blank" rel="noopener noreferrer">MDN：Web API</a>；<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction" target="_blank" rel="noopener noreferrer">MDN：服务器端编程入门</a>。</li>
+<li>“登录与权限”：<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies" target="_blank" rel="noopener noreferrer">MDN：Cookie</a>；<a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP：授权检查</a>。</li>
+<li>“数据存储”：<a href="https://www.sqlite.org/whentouse.html" target="_blank" rel="noopener noreferrer">SQLite：适用场景与其他数据库的区别</a>。</li>
+</ol>
+			<p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works">MDN《Web 如何运作》</a></p></details>
+<nav class="chapter-nav" aria-label="相邻章节"><a href="#intro">上一篇</a><a href="#web-interaction">下一篇</a><a href="#top">本卷入口</a></nav>
+</article>
+			<article class="chapter" id="web-interaction" data-reader data-title="填完报名表，信息去了哪里？">
+			<p class="kicker">提交信息</p>
+			<h2 id="web-interaction-title">填完报名表，信息去了哪里？</h2>
+			<p class="book-length" data-noindex="true">正文约 4 分钟</p>
+			<p class="deck">你已经用手机查到了图书馆的开放时间。现在想报名周六的读书会，就要把姓名和所选活动交给网站。接下来跟着这次点击走一遍。</p>
+			<section id="work-save" class="search-unit" data-title="报名表交给谁，网站怎样给你答复？" data-context="网站提交与保存">
+<h3 id="work-save-title">报名表交给谁，网站怎样给你答复？</h3>
+			<p>把姓名和活动编号填好后，点「提交」。网页把这些内容送给报名程序。程序先看必填项齐不齐，再查活动还有没有名额。通过时保存这份报名，然后把成功或失败的结果发回网页。</p>
+			<p>网页要知道向哪里提交、传哪些信息、会收到什么答复。双方对这些问题的约定叫接口，技术资料里也常叫 API。</p>
+
+
+
+
+
+
+<figure class="diagram book-figure" id="book-fig-3"><svg viewbox="0 0 344 200" role="img" aria-labelledby="book-fig-3-title" aria-describedby="book-fig-3-desc" focusable="false"><title id="book-fig-3-title">谁接操作、查规则、留记录</title><defs><marker id="book-fig-3-a" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"></path></marker></defs><rect x="26" y="4" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="22.0" text-anchor="middle" font-size="15" fill="#231815">前端</text><text x="172.0" y="41.0" text-anchor="middle" font-size="15" fill="#231815">接收你的输入</text><line x1="172" y1="50" x2="172" y2="70" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-3-a)"></line><rect x="26" y="74" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="92.0" text-anchor="middle" font-size="15" fill="#231815">后台</text><text x="172.0" y="111.0" text-anchor="middle" font-size="15" fill="#231815">检查和处理报名</text><line x1="172" y1="120" x2="172" y2="140" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-3-a)"></line><rect x="26" y="144" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="162.0" text-anchor="middle" font-size="15" fill="#231815">数据库</text><text x="172.0" y="181.0" text-anchor="middle" font-size="15" fill="#231815">长期保留记录</text></svg><figcaption id="book-fig-3-desc"><strong>谁接操作、查规则、留记录</strong>　三块画的是工作分工。简单系统可以把其中几块放在同一台机器上。</figcaption></figure>
+			<figure class="diagram book-figure" id="book-fig-5"><svg viewbox="0 0 344 148" role="img" aria-labelledby="book-fig-5-title" aria-describedby="book-fig-5-desc" focusable="false"><title id="book-fig-5-title">报名提交之后</title><defs><marker id="book-fig-5-a" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"></path></marker></defs><rect x="8" y="8" width="136" height="42" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="76.0" y="34.0" text-anchor="middle" font-size="15" fill="#231815">报名网页</text><rect x="200" y="8" width="136" height="42" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="268.0" y="34.0" text-anchor="middle" font-size="15" fill="#231815">报名后台</text><text x="172" y="74" text-anchor="middle" font-size="15" fill="#231815">提交姓名与活动</text><line x1="76" y1="85" x2="268" y2="85" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-5-a)"></line><text x="172" y="113" text-anchor="middle" font-size="15" fill="#231815">返回成功或原因</text><line x1="268" y1="124" x2="76" y2="124" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-5-a)"></line></svg><figcaption id="book-fig-5-desc"><strong>报名提交之后</strong>　同一个提交入口可返回成功、缺项或名额已满，网页据此给出提示。</figcaption></figure><noscript>
+			<ul>
+			<li id="work-sdk"><a href="/zh/jisuanji/reading-companion/#book-ref-work-sdk">延伸：API、SDK、库和框架怎样区分</a></li></ul></noscript>
+<p class="small muted related-reading">相关说明：<a href="/zh/jisuanji/reading-companion/#term-api">API，也就是接口</a></p></section>
+			<section id="work-auth" class="search-unit" data-title="网站怎么知道谁可以看这份报名？" data-context="网站提交与保存">
+<h3 id="work-auth-title">网站怎么知道谁可以看这份报名？</h3>
+			<p>如果活动只对持证读者开放，图书馆要先确认谁在报名，这一步叫身份认证。读者打开「我的报名」时，系统还得检查这条记录是不是他可以看的，这一步叫授权。</p>
+
+
+
+
+<details class="misconceptions"><summary>登录状态怎样保持？</summary>
+			<p>后台可以记住这次登录，并让它在一段时间内有效，这份记录叫会话。浏览器保存含会话标识的 Cookie（浏览器保存的小片信息），并在符合规则的请求中带上，后台据此识别会话。这是一种常见登录方案。</p></details></section>
+			<section id="work-data" class="search-unit" data-title="关掉网页以后，报名记录还在吗？" data-context="网站提交与保存">
+<h3 id="work-data-title">关掉网页以后，报名记录还在吗？</h3>
+			<p>姓名显示在页面上，只能说明网页收到了你的输入。报名成功后，后台还要把记录留在能长期保存的地方。你以后换台电脑登录，网站可以按账号再查回同一份报名。</p>
+			<details class="extend"><summary>延伸：只在一台设备上保存时</summary>
+			<p>本地笔记可以使用设备上的存储。<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-sqlite">SQLite</a> 把数据库引擎嵌入应用；<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-mysql">MySQL</a>、<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-postgresql">PostgreSQL</a> 等数据库服务适合另一类共享访问。比较时看运行位置、访问方式和同时写入的条件。</p></details>
+
+
+
+
+<details class="extend"><summary>延伸：为什么有时看见笔记了，系统仍在保存？</summary>
+			<p>有的界面先显示预期结果，再等待后台确认，以减少等待感。采用时要说明保存进度，失败后保留内容并提示怎样继续。影响较大的操作，应仔细判断何时适合显示成功。</p></details>
+</section>
+			<section id="work-failure" class="search-unit" data-title="提交报名后一直没有结果，先查哪里？" data-context="网站提交与保存">
+<h3 id="work-failure-title">提交报名后一直没有结果，先查哪里？</h3>
+			<p>假如点了提交却一直转圈，先查「我的报名」有没有这条记录。可能是请求没发出去，也可能已经保存、但答复没到。确认以后再重试，可以避免重复提交。</p>
+
+
+
+</section>
+			<section id="work-summary" class="search-unit" data-title="从查看通知到查回报名，网站多做了哪些事？" data-context="网站提交与保存">
+<h3 id="work-summary-title">从查看通知到查回报名，网站多做了哪些事？</h3>
+			<p>查看通知时，浏览器向网站取内容。提交报名时，浏览器还要送出你填写的内容，由后台检查、保存和答复。下一章会讲为什么网页后来能只更新中间的一小块。</p>
+
+
+
+<details class="misconceptions"><summary>增加客户端后，哪些工作可以共用？</summary>
+			<p>手机 App 或小程序可以承担客户端工作，并共享合适的后台与数据。它们还要分别适配运行环境、系统能力和平台规则，卷四会比较这些差异。</p></details></section><noscript>
+			<ul>
+			<li id="intro-categories"><a href="/zh/jisuanji/reading-companion/#book-ref-intro-categories">先分清类别，再比较技术</a></li>
+			<li id="intro-categories-title"><a href="/zh/jisuanji/reading-companion/#book-ref-intro-categories-title">先分清类别，再比较技术</a></li></ul></noscript><noscript>
+			<ul>
+			<li id="intro-howread"><a href="/zh/jisuanji/reading-companion/#book-ref-intro-howread">怎样读这份预览</a></li>
+			<li id="intro-howread-title"><a href="/zh/jisuanji/reading-companion/#book-ref-intro-howread-title">怎样读这份预览</a></li></ul></noscript>
+			<div class="quiz"><strong>现在试着回答</strong>
+<details><summary>1．保存时，前端、接口、后端和数据库分别做什么？</summary>
+			<p>前端收输入、显示结果；接口约定交接；后端检查规则并访问数据；数据库保存和查询。它们是职责，可以用不同技术组成完整流程。</p></details>
+<details><summary>2．为什么不能把“隐藏删除按钮”当作权限控制？</summary>
+			<p>别人可以绕过页面直接发请求，所以后台要检查每次相关访问是否允许。隐藏按钮只能改变页面入口。</p></details>
+<details><summary>3．一篇公开文章和一个多人私密笔记产品，需要同样的后台吗？</summary>
+			<p>公开文章可提前生成文件供访问；私人笔记还需处理账号、权限和用户数据。先固定任务，再安排后台工作量。</p></details>
+			<details><summary>看通知和提交报名，网站分别要做什么？</summary>
+			<p>看通知时，网站把已经准备好的内容发给浏览器。报名时，浏览器还要送出你填的信息，后台要检查报名是否符合规则，保存需要保留的记录，然后告诉页面结果。</p></details>
+			<details><summary>1．页面显示“已保存”，就一定已经存入数据库了吗？</summary>
+			<p>要检查实际流程。页面可以先改变显示，后台随后才处理；保存失败时应明确提示。关闭后能否找回、事故后能否恢复，也需要分别检查。</p></details>
+			<details><summary>2．前端、后端和数据库必须分别放在三台电脑上吗？</summary>
+			<p>这些首先是工作角色。一台机器可以同时承担多个角色，之后再根据规模等条件决定怎样拆分。</p></details>
+			<details><summary>3．为什么“后来出现”不能直接理解为“已经取代以前”？</summary>
+			<p>看它解决了什么问题。旧做法可能在简单程度、费用或特定条件下更合用；书中的关系说明用来帮助判断。</p></details></div><aside class="book-judgment">
+			<h3>这时用现成表单，还是自己做网站？</h3>
+			<p>只要收报名、查名单时，先试一个现成表单。实际提交一份，确认谁能看名单、能不能导出。如果报名必须和读者账号或借阅记录相连，再评估自建的工作。</p></aside>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-web-interaction">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章来源与进一步阅读</summary>
+			<p><a href="https://www.rfc-editor.org/rfc/rfc1866.html#section-8">RFC 1866 的表单和提交说明</a>　<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works">MDN 的浏览器与服务器概览</a></p>
+			<p>账号权限、数据保存及技术选型还可查本卷「查看网页」章末列出的相关资料与对应技术档案。</p></details>
+			<nav class="chapter-nav" aria-label="相邻章节"><a href="#web-workings">上一篇</a><a href="#web-evolution">下一篇</a><a href="#top">本卷入口</a></nav><noscript>
+			<ul>
+			<li id="intro-scene"><a href="/zh/jisuanji/reading-companion/#book-ref-intro-scene">再看一个例子：怎样在另一台设备上找回笔记？</a></li>
+			<li id="intro-scene-title"><a href="/zh/jisuanji/reading-companion/#book-ref-intro-scene-title">再看一个例子：怎样在另一台设备上找回笔记？</a></li></ul></noscript></article>
+<article id="web-evolution" class="chapter" data-reader>
+<p class="kicker">发展历程　网站与 Web 应用</p>
+<h2 id="evolution-title">Web 应用怎样演变</h2>
+			<p class="book-length" data-noindex="true">正文约 11 分钟</p>
+<p class="deck">假如图书馆的网站起初只放通知，每位读者都能看到提前准备好的同一页。后来加上「我的报名」，网站就要先知道是谁来查，再取出他的记录。本章从这两种需求出发，看网站为什么会用到不同的页面生成和交互方式。</p>
+			<p class="reading-prerequisites">相关基础：<a href="#work-page">网页结构、外观和交互</a></p>
+<section id="evo-origins" class="search-unit" data-title="从相互链接的文档开始：静态网页仍有位置" data-context="技术讲解二">
+<h3 id="evo-origins-title">从相互链接的文档开始</h3>
+			<p class="coach-start">一张开馆通知提前写好，每个人打开都能读到同一份。网站可以直接把文件送给浏览器。很多人同时查同一份内容时，还可以把文件分发到离读者更近的服务。</p>
+<p>Web 最早围绕分享和连接信息发展：1989年 Tim Berners-Lee 在 CERN 提出方案，1990年写出最初的浏览器和服务器，1993年 CERN 开放 Web 软件，方便其他人实现和使用。互联网提供连接基础，Web 是在其上发展的一种信息访问方式。</p>
+
+
+
+<p>两种做法长期并用：动态应用增加按人、按请求处理的能力，静态文件继续服务稳定的公开内容、文档和展示页。</p>
+<details class="misconceptions"><summary>静态文件适合承担什么？</summary>
+			<p>这部读物就是现成例子：正文和图表已在文件中，浏览器里的程序还能搜索、折叠。静态说的是内容怎样提供；需要时也可另接服务来增加能力。</p>
+			<p>私人笔记需要根据身份提供相应内容。公开分发的文件只应放适合公开的信息，遮住页面文字无法改变别人已经取得文件这个事实。</p></details></section>
+<section id="evo-dynamic" class="search-unit" data-title="动态页面：根据这次请求组织内容" data-context="技术讲解二">
+<h3 id="evo-dynamic-title">每个人要看不同内容，怎么办？</h3>
+			<p class="coach-start">甲和乙分别打开「我的报名」，网址可以一样，内容却要按账号查。服务器查出当前账号可以看的记录，再填进生成的页面发给浏览器。这种在收到请求后按当时的数据组织出来的页面，叫动态页面。 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-html">HTML</a></p>
+
+
+<p>由后台生成整页，可以集中管理许多规则，围绕页面和表单开发。交互增多后，每次小修改都重拿整页会打断操作，于是开始更多地只交换变化所需的信息。</p>
+<p>同一网站可以混合使用：公开说明用静态文件，账号中心按请求生成。动态增加了一类能力，静态仍有适合的工作。</p>
+<details class="misconceptions"><summary>动态页面怎样与静态配合？</summary>
+			<p>看内容怎样产生，而不是看有没有动画。固定内容加动画可以静态提供；看起来很安静、却按账号显示不同余额的页面，可以动态生成。</p></details></section>
+<section id="evo-js" class="search-unit" data-title="JavaScript 与 CSS：结构、外观、行为各有分工" data-context="技术讲解二">
+<h3 id="evo-js-title">把外观和交互交给更合适的表达方式</h3>
+			<p class="coach-start">笔记标题和输入框是结构，按钮间距与手机排版是外观，输入后显示字数是行为。<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-html">HTML</a>、<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-css">CSS</a>、<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-javascript">JavaScript</a> 分别提供表达这些工作的方式。</p>
+
+
+<p><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-javascript">JavaScript</a> 在1995年出现，让浏览器执行更多页面逻辑；<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-css">CSS</a> 早期方案在1994年提出，<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-css">CSS</a>1 于1996年成为 W3C 推荐标准。它们分别补上了行为与样式的表达。</p>
+			<p>分工之后，改间距主要看样式，改字数统计主要看程序；同时也要协调结构、样式与程序，维护这些部分的配合。</p>
+			<p>三者互相配合：结构、外观和行为各有职责。<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-css">CSS</a>1 由后续规范更新，则属于同一标准体系内的版本演进。</p>
+<details class="extend"><summary>延伸：<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-javascript">JavaScript</a> 与 Java 为什么不能混为一谈？</summary>
+			<p><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-javascript">JavaScript</a> 与 Java 是两种语言，各有历史、工具和运行环境。遇到名称相近的技术，先查它负责什么，再按项目条件比较。</p></details>
+</section>
+<section id="evo-ajax" class="search-unit" data-title="点了收藏，为什么可以只更新页面的一小块？" data-context="技术讲解二">
+<h3 id="evo-ajax-title">点了收藏，为什么可以只更新页面的一小块？</h3>
+<p class="coach-start">假如你想把一条图书馆通知留着以后再看，就点了通知旁边的「收藏」。按钮变成「已收藏」，页面还停在你刚才读到的位置。浏览器可以把这次操作交给后台，收到答复后，只更新收藏按钮和相关提示。这种向后台请求数据，再按结果更新页面一部分的做法，常叫 Ajax。</p>
+
+<figure class="diagram">
+			<ol class="flow">
+			<li><strong>原来的操作</strong>提交 → 返回整页<span>简单表单仍可采用</span></li>
+			<li class="arrow" aria-hidden="true">⇄</li>
+			<li><strong>局部更新</strong>提交 → 返回结果 → 改局部<span>需要处理等待与失败状态</span></li></ol><figcaption>局部更新能减少操作打断，也要增加浏览器端逻辑。它可以与整页提交在同一产品中配合。</figcaption></figure>
+
+<p>2005年 Jesse James Garrett 用 Ajax 给这类组合做法命名并介绍。它把已有能力组合成更流畅的体验。名称含 XML，实际也可用 JSON 等格式交换数据。</p>
+			<p>请求发出后，按钮可以先显示「收藏中」。后台确认以后才显示「已收藏」。如果后台明确拒绝，就告诉读者收藏失败。如果没收到答复，可以提示稍后查看或重试。也要处理连续点击，避免同一项操作被重复办理。有的页面会先更新按钮来减少等待，后台后来拒绝时，页面就要把按钮改回去。</p>
+			<p>局部更新减少许多整页刷新，简单表单仍可以提交后返回整页。两种方式可按任务混用。</p>
+</section>
+<section id="evo-components" class="search-unit" data-title="组件化：当页面复杂到难以一起修改" data-context="技术讲解二">
+<h3 id="evo-components-title">界面越来越复杂，怎样避免牵一处动全身？</h3>
+			<p class="coach-start">假如一个网站有几十张活动卡片，每张都有标题、日期和报名按钮。把一张卡片的结构和操作写成可复用的组件，以后要换日期样式，就能从共用的写法开始查改。</p>
+			<p><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-react">React</a> 于2013年开源，是组件界面的代表工具；<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-vue">Vue</a> 等也能组织界面与数据变化。组件思想可由不同工具实现，具体结构仍要由项目设计。</p>
+
+
+<p>组件方便分块理解和复用。采用工具后，需要学它的约定、安排组件之间传信息，并管理依赖和升级。发布前把开发文件整理、转换为所需内容的过程，叫构建。</p>
+
+<details class="misconceptions"><summary>组件为什么仍需设计？</summary>
+			<p>界面组织方式在演进，浏览器的基础技术继续存在。少量交互可直接用基础技术，复杂界面再比较组件工具能省下什么。</p></details>
+			<p class="small muted related-reading">相关说明：<a href="/zh/jisuanji/technology-reference/#tech-html">HTML</a></p></section>
+<section id="evo-render" class="search-unit" data-title="一张网页的内容，可以由谁准备？" data-context="技术讲解二">
+<h3 id="evo-render-title">一张网页的内容，可以由谁准备？</h3>
+			<p class="coach-start">图书馆的开馆通知，可以提前生成好页面文件，读者打开时直接取来，这叫静态生成。查「我的报名」时，网站也可以等到访问发生，再由服务器选出报名记录、做好页面，这叫服务端渲染。</p>
+			<p>还有一种做法是让浏览器先取得程序和数据，再把记录排成页面，这叫客户端渲染。单页应用说的是另一件事：主要页面打开以后，里面的画面怎样切换。两组安排可以按页面配合。 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-spa">SPA</a>　<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-csr">CSR</a>　<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-ssr">SSR</a>　<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-ssg">SSG</a></p>
+
+<div class="table-wrap">
+			<table><caption>先比较生成位置和时间，再考虑是否适合具体页面。</caption><thead>
+			<tr><th>方式</th><th>怎样理解</th><th>可能的价值</th><th>需要承担的代价</th></tr></thead><tbody>
+<tr><td><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-csr">CSR</a><br>客户端渲染</td><td>浏览器拿到程序与数据后，主要由浏览器组织页面。</td><td>适合许多持续交互的界面。</td><td>首次加载和执行脚本可能较重；内容可见时间与设备、网络和实现有关。</td></tr>
+<tr><td><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-ssr">SSR</a><br>服务端渲染</td><td>访问时，服务器先生成页面 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-html">HTML</a>。</td><td>可较早提供主体内容，适合需要按请求产生内容的页面。</td><td>增加请求时的服务器工作和运行维护要求；仍要控制等待与缓存。</td></tr>
+<tr><td><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-ssg">SSG</a><br>静态生成</td><td>发布前先生成页面文件，访问时直接提供。</td><td>适合内容相对稳定的公开页面。</td><td>数据变化后要考虑如何更新，页面数量很多时也有生成成本。</td></tr>
+</tbody></table>
+			<p><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-nextjs">Next.js</a> 等框架帮助组合服务器和浏览器的工作。选择时可以逐页说明：“这一页为什么这样生成？”公开内容和私人编辑区可以采用不同策略。</p></div>
+
+
+
+<noscript>
+			<ul>
+			<li id="evo-seo"><a href="/zh/jisuanji/reading-companion/#book-ref-evo-seo">延伸：CSR 就不能被搜索引擎收录吗</a></li></ul></noscript>
+<p>页面的工作分配可以调整，不同方式按内容和任务长期并用；一个产品也可以逐页选择。</p>
+<details class="misconceptions"><summary>页面怎样生成，交互又怎样接上？</summary>
+			<p>有些框架先提供可显示的 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-html">HTML</a>，再让浏览器接上交互逻辑，这个衔接叫 Hydration，常译作水合。它能改善某些体验，也会增加脚本下载或部分重复处理的工作。</p></details>
+			<p class="small muted related-reading">相关说明：<a href="/zh/jisuanji/reading-companion/#term-hydration">Hydration，水合</a></p></section>
+<section id="evo-today" class="search-unit" data-title="今天怎样选：从使用场景出发" data-context="技术讲解二">
+<h3 id="evo-today-title">今天怎样选：先说要完成什么</h3>
+			<p class="coach-start">公开文章先看正文能否顺利读到；私人工作台先看持续操作、身份和数据。再比较运行、维护与团队负担。</p>
+<p>下面按这些条件给出教学判断，依据核验于2026年11月15日。放到实际项目时，再结合团队经验、现有系统和数据要求。</p>
+<div class="table-wrap">
+			<table><thead>
+			<tr><th>产品情境</th><th>可以先考虑</th><th>为什么及边界</th></tr></thead><tbody>
+<tr><td>公开文章、个人介绍、帮助文档</td><td>静态页面或静态生成，按需添加交互</td><td>内容稳定时运行负担较轻；有用户数据和付费功能时需另行设计。</td></tr>
+<tr><td>已有后台的表单与管理页面</td><td>沿用后台页面，按需局部更新</td><td>可复用现有后台，再按操作需要增加局部更新。</td></tr>
+<tr><td>持续编辑、筛选、切换视图的笔记工作台</td><td>组件化界面，结合合适的数据接口</td><td>有利于管理交互复杂度；要承担状态、错误反馈和依赖维护。</td></tr>
+<tr><td>既有公开产品介绍，又有私密工作台</td><td>公开页面与工作台分别选择渲染方式</td><td>两部分目标不同，可以在同一项目中采用不同策略。</td></tr>
+<tr><td>主要依托微信入口的服务</td><td>评估小程序入口及相应后台</td><td>先核对平台能力、发布与外部服务连接，再验证哪些网页代码可以复用。</td></tr>
+</tbody></table></div>
+
+<details class="extend search-unit" id="evo-popularity" data-title="延伸：常见到底有什么证据" data-context="延伸阅读">
+<summary>延伸：“大家都在用”，怎样有依据地理解？</summary>
+<p>2026 年 Stack Overflow 开发者调查的 Web 技术题中，10,281 名该题回答者的结果显示：<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-react">React</a> 约 41.5%，<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-nextjs">Next.js</a> 约 20.6%，<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-jquery">jQuery</a> 约 19.7%，Vue.js 约 17.2%。这是允许多选的调查结果，不能相加为市场份额，也不能据此推算所有网站、所有开发者或中国市场的占比。</p>
+<p>这份调查可以帮助认识样本中的使用情况。招募方式与样本会影响结果，使用率、喜欢程度、维护状态和项目适用性还要分别看，选型最终回到自己的需求。</p>
+</details>
+<details class="misconceptions"><summary>项目规模怎样影响判断？</summary>
+			<p>个人项目重点看能否持续维护；小团队还要看成员能否共同理解；较大系统再评估组织协作、可靠性和扩展。规模与任务、现有资产等条件一起考虑。</p></details></section>
+<section id="evo-relations" class="search-unit" data-title="回到编年史：画箭头前先写清关系" data-context="技术讲解二">
+<h3 id="evo-relations-title">回到编年史：画箭头前，先写清关系</h3>
+			<p class="coach-start">沿着年表看，每项技术都先问两件事：它替哪一部分省了工作？原来的做法现在还在哪里用？用同一个网站回想，就能看出有些页面仍可提前准备，另一些页面则要按当前用户生成。</p>
+<ol class="timeline-list">
+			<li><time>文档分享 → 按用户生成内容</time>
+			<p>静态负责稳定内容，动态负责按请求变化的内容，可以组合。</p></li>
+			<li><time>整页交互 → 按需局部更新</time>
+			<p>局部更新减少打断，同时要多管理界面状态和失败处理。</p></li>
+			<li><time>散落的界面逻辑 → 组件化组织</time>
+			<p>组件改变组织复杂界面的方式，基础技术继续承担显示工作。</p></li>
+			<li><time>单一渲染选择 → 多种策略组合</time>
+			<p>生成方式按内容、交互和运行条件选择，同站各页也可不同。</p></li></ol>
+<p>数据库、部署和 AI 也会出现“新能力加新代价”。以后遇到新名称，沿着“谁遇到什么问题、这项技术怎样帮忙”去理解。</p>
+</section>
+
+<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-web-evolution">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章来源、调查口径与延伸阅读</summary>
+			<p>核验：2026-11-15。场景选型表及演化线索为本书的教学归纳，不是各来源给出的统一采购或选型结论。</p>
+			<ol>
+<li>“Web 起点”：<a href="https://www.w3.org/about/history/" target="_blank" rel="noopener noreferrer">W3C 历史</a>；<a href="https://home.cern/science/computing/the-birth-of-the-web/" target="_blank" rel="noopener noreferrer">CERN：Web 的诞生</a>。</li>
+<li>“动态页面”：<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/The_web_standards_model" target="_blank" rel="noopener noreferrer">MDN：Web 标准模型</a>。</li>
+<li>“<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-javascript">JavaScript</a> 1995”：<a href="https://hopl4.sigplan.org/details/hopl-4-papers/10/JavaScript-The-First-20-Years" target="_blank" rel="noopener noreferrer">语言作者参与撰写的历史论文</a>；“<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-css">CSS</a>”：<a href="https://www.w3.org/Style/CSS20/history.html" target="_blank" rel="noopener noreferrer">W3C：CSS 历史</a>及<a href="https://www.w3.org/TR/REC-CSS1/" target="_blank" rel="noopener noreferrer">CSS1 标准与被替代状态</a>。</li>
+<li>“Ajax 命名”：<a href="https://www.oceanpark.com/webmuseum/2005/garrett_on_ajax.html" target="_blank" rel="noopener noreferrer">2005 年 Garrett 原文的存档副本</a>；“局部请求”：<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Network_requests" target="_blank" rel="noopener noreferrer">MDN：用 JavaScript 发出网络请求</a>。</li>
+<li>“<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-react">React</a> 与组件”：<a href="https://react.dev/versions" target="_blank" rel="noopener noreferrer">React 开源日期</a>；<a href="https://react.dev/learn/your-first-component" target="_blank" rel="noopener noreferrer">React：组件基础</a>。</li>
+<li>“渲染方式与边界”：<a href="https://web.dev/articles/rendering-on-the-web" target="_blank" rel="noopener noreferrer">web.dev：Web 渲染方式</a>；<a href="https://vuejs.org/guide/scaling-up/ssr.html" target="_blank" rel="noopener noreferrer">Vue：SSR 的收益与代价</a>；<a href="https://nextjs.org/docs/app/getting-started/server-and-client-components" target="_blank" rel="noopener noreferrer">Next.js：服务器与客户端的工作分配</a>。</li>
+<li>“常见程度”：<a href="https://survey.stackoverflow.co/2026/technology/data/web-framework" target="_blank" rel="noopener noreferrer">2026 调查该题数据</a>；<a href="https://survey.stackoverflow.co/2026/methodology" target="_blank" rel="noopener noreferrer">招募方法和样本说明</a>。比例采用该题回答者口径。</li>
+</ol></details>
+<nav class="chapter-nav" aria-label="相邻章节"><a href="#web-interaction">上一篇</a><a href="#web-stacks">下一篇</a><a href="#top">本卷入口</a></nav>
+</article>
+<article id="web-stacks" class="chapter" data-reader>
+<p class="kicker">实践一　网站内部如何组合技术</p>
+<h2 id="stacks-title">同一个网站，两套技术栈怎样比较</h2>
+			<p class="book-length" data-noindex="true">正文约 9 分钟</p>
+			<div class="callout quick-answer"><strong>先这样理解 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-nextjs">Next.js</a> 与 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-django">Django</a> 的选择</strong>
+			<p><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-nextjs">Next.js</a> 在 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-react">React</a> 上组织页面、数据和服务器工作；<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-django">Django</a> 用 Python 提供后台框架，也能生成页面。先认清职责，再把各自的配套补齐，比较能完成同一任务的整套方案。</p>
+			<p>想少管理部分基础运行，可先评估 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-nextjs">Next.js</a>＋<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-supabase">Supabase</a>＋<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-vercel">Vercel</a> 的服务条件；已有 Python、后台或运维能力，且重视环境控制，可先评估 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-vue">Vue</a>＋<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-django">Django</a>＋<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-postgresql">PostgreSQL</a>＋云服务器。下面把理由与代价逐项展开，两套也都能更换配套。</p></div>
+<p class="deck">假如你要做一个能登录、保存私人笔记并导出的在线工具，两套技术都可能把它做出来。比较时可以沿着做界面、处理保存、保管记录和上线运行这几件事，看看在每套方案里分别由谁接手。</p>
+			<p class="reading-prerequisites">相关基础：<a href="#web-workings">为什么能在手机上看到图书馆的通知？</a></p>
+<section id="stack-needs" class="search-unit" data-title="选技术之前，先固定同一份需求" data-context="网站技术栈">
+<h3 id="stack-needs-title">先固定需求，才有办法公平比较</h3>
+			<p class="coach-start">两套都完成这些任务：注册登录，新增、修改、删除、搜索笔记，导出个人内容；不同账号数据隔离，电脑和手机浏览器都能用。本例把支付、多人实时协作与复杂离线同步留待其他需求。</p>
+
+<p>假设由个人或小团队运营，先验证功能，也为可靠运行留出工作。评估规模时，一起看用户数、使用频率、每次处理量和可靠性要求。</p>
+<p><a href="/zh/jisuanji/reading-companion/#term-stack">技术栈</a>就是配合完成产品的一组技术。像厨房里的灶具、储物与供水，每项有职责，也要连接好；多加一种工具，就多一项学习、配置与维护。</p>
+<div class="callout"><strong>比较的对象</strong>
+			<p>这两套用于教学。比较重点是谁承担身份、权限、导出、备份和失败处理，实际费用与性能再按条件验证。</p></div>
+</section>
+<section id="stack-a" class="search-unit" data-title="方案 A：Next.js、Supabase 与 Vercel" data-context="网站技术栈">
+<h3 id="stack-a-title">方案 A：较多使用现成的托管能力</h3>
+			<p class="coach-start">方案 A：Next.js 组织网站，<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-supabase">Supabase</a> 提供后台服务，<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-vercel">Vercel</a> 发布运行。托管就是让服务商承担一部分运行维护，项目继续负责自己的功能与配置。</p>
+
+<figure class="diagram scheme">
+			<h4>方案 A 的组成示意</h4>
+			<ol class="flow">
+			<li><strong>浏览器</strong>显示与操作<span><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-react">React</a> 界面</span></li>
+			<li class="arrow" aria-hidden="true">↔</li>
+			<li><strong><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-nextjs">Next.js</a> 应用</strong>组织页面和业务入口<span>示例部署在 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-vercel">Vercel</a></span></li>
+			<li class="arrow" aria-hidden="true">↔</li>
+			<li><strong><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-supabase">Supabase</a></strong>数据库、身份等服务<span>底层数据库是 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-postgresql">PostgreSQL</a></span></li></ol><figcaption>图中画职责。按接口与权限设计，浏览器可调用部分受保护的数据服务，也可先经过应用后台；各请求的路径可以不同。</figcaption></figure>
+
+
+
+<p><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-react">React</a> 组织界面，<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-nextjs">Next.js</a> 在其上提供页面、数据处理与发布约定。本例借它组织公开介绍与私人工作台；页面很简单时，也可比较更直接的做法。</p>
+			<p><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-supabase">Supabase</a> 围绕 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-postgresql">PostgreSQL</a> 组合身份、数据访问和文件服务，减少部分接入工作。你再把“这条笔记允许谁看”写成权限规则并验证。</p>
+			<p><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-vercel">Vercel</a> 在本例承接部署与运行。<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-nextjs">Next.js</a> 也能放到其他支持环境。选平台时逐项核对运行方式、地区、执行限制、费用和真实访问链路。</p>
+			<p>借用现成服务可以少做部分基础工作，把精力放在产品上；同时要管好多家服务的连接、账号、费用、限制和故障处理。</p>
+</section>
+<section id="stack-b" class="search-unit" data-title="方案 B：Vue、Django、PostgreSQL 与云服务器" data-context="网站技术栈">
+<h3 id="stack-b-title">方案 B：自己管理主要应用运行环境</h3>
+			<p class="coach-start">方案 B：<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-vue">Vue</a> 组织界面，Django 处理后台规则与接口，<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-postgresql">PostgreSQL</a> 保存数据，Linux 云服务器承载运行。主要运行环境由项目管理。</p>
+
+<figure class="diagram scheme">
+			<h4>方案 B 的组成示意</h4>
+			<ol class="flow">
+			<li><strong>浏览器里的 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-vue">Vue</a></strong>列表、编辑与反馈<span>前端</span></li>
+			<li class="arrow" aria-hidden="true">↔</li>
+			<li><strong><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-django">Django</a></strong>接口、身份与规则<span>后端</span></li>
+			<li class="arrow" aria-hidden="true">↔</li>
+			<li><strong><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-postgresql">PostgreSQL</a></strong>保存与查询<span>主要业务数据</span></li></ol>
+			<p class="small muted">后台和数据库可以先在同一环境，也可以拆开。还要安排 HTTPS 入口、程序持续运行、升级、监控和备份；这些是运行计划的一部分。</p></figure>
+
+
+
+
+<details class="misconceptions"><summary>自管后还要维护什么？</summary>
+			<p>本例用 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-vue">Vue</a> 与 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-react">React</a> 生态作对照，已有代码、团队经验和维护能力都值得考虑。两种界面工具都能配合不同后台和托管方式。</p>
+			<p><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-django">Django</a> 提供数据访问、账号和管理等基础，减少部分重复开发。笔记归属由业务进一步约定：按账号限制数据，再测试跨账号请求。</p>
+			<p>自行管理能更直接地选择地点、配置和更新节奏，也要负责系统更新、证书、后台进程、日志、容量与恢复。<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-docker">Docker</a> 等容器工具帮助打包和隔离运行内容，改善环境一致性；日常维护仍按计划进行。</p>
+			<p>也可以让 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-django">Django</a> 生成页面，再加少量浏览器交互，减少独立前端的工作。本例保留 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-vue">Vue</a> 和接口，是为了展示一种分工；自主控制与是否前后端分开是两项选择。</p></details></section>
+<section id="stack-data" class="search-unit" data-title="两套方案都需要的数据权限与备份" data-context="网站技术栈">
+<h3 id="stack-data-title">两套方案都绕不开：数据是谁的，坏了怎样恢复</h3>
+			<p class="coach-start">比较两套方案前，先用两个账号核对各自能看到的笔记；再假设有人误删，检查用已有副本能否找回正文和附件。这是两项不同的验证。</p>
+
+
+<p>方案 A 可用行级安全（RLS），在数据库规定某种身份能读写哪些记录；方案 B 可在后台检查归属，也可结合数据库能力。身份以可信检查结果为依据，再决定记录权限。</p>
+			<p>用同一组操作验证：甲能读自己的笔记，改编号取乙的数据会被拒绝，未登录取不到私人内容，导出也遵守相同规则。把允许和拒绝的路径都试到。</p>
+			<p><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-supabase">Supabase</a> 官方说明，数据库备份不含通过文件存储 API 保存的文件本身，因此附件另行备份。自管 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-postgresql">PostgreSQL</a> 则要选择备份方法、位置，并试着恢复。先列清实际备了什么。</p>
+<p>一起试这几步：用备份恢复数据库，从文件服务取回一份附件，再用原来的账号登录并打开那条笔记。能重新使用这三部分，才知道这份备份在故障时能做什么。</p>
+<p class="small muted related-reading">相关说明：<a href="/zh/jisuanji/reading-companion/#term-rls">行级安全，也叫 RLS</a></p></section>
+<section id="stack-compare" class="search-unit" data-title="上线之后，两套方案分别要管哪些事？" data-context="网站技术栈">
+<h3 id="stack-compare-title">上线之后，两套方案分别要管哪些事？</h3>
+			<p class="coach-start">两套方案都会做出笔记页面。区别会出现在每天谁保持网站可用、误删时找谁恢复，以及换平台时有哪些数据需要搬走。把这几项放在一起比较，比单看框架名更容易判断。</p>
+<div class="table-wrap">
+			<table><caption>以下为在本案例条件下的教学判断。具体优劣取决于团队、地区、使用量和服务条款。</caption><thead>
+			<tr><th>比较维度</th><th>A：较多托管能力</th><th>B：自管主要运行环境</th></tr></thead><tbody>
+<tr><td>开始开发</td><td>身份、数据等能力可较快接入，但要学会服务的配置与边界。</td><td>框架已有基础功能，仍需组织接口、运行环境和部署。</td></tr>
+<tr><td>日常维护</td><td>部分底层维护由平台承担；仍要关注依赖、配额、配置、告警和费用。</td><td>更多运行责任由自己安排；可以购买运维或部分托管服务分担。</td></tr>
+<tr><td>费用</td><td>按平台套餐、用量和附加服务核算，使用量变化可能改变成本结构。</td><td>服务器只是成本的一部分，还需计算存储、带宽、备份与人的维护时间。</td></tr>
+<tr><td>数据与控制</td><td>数据库等能力有明确服务边界，需要核对地区、导出和权限。</td><td>运行配置和位置较可控，但保护与恢复也要自己落实。</td></tr>
+<tr><td>扩展</td><td>在现有平台能力内通常有明确路径，超出边界时可能增加集成或迁移工作。</td><td>可自行组织服务，但每增加一项能力也增加维护与协调。</td></tr>
+<tr><td>访问条件</td><td>需要验证用户到应用、应用到数据库等实际链路。</td><td>可以选择运行地区，同样需要验证网络、服务商和用户条件。</td></tr>
+<tr><td>更换路线</td><td>数据、登录身份、文件、平台专有能力和部署方式分别迁移。</td><td>框架、系统与配置也要接续，逐项计算迁移工作。</td></tr>
+</tbody></table></div>
+
+<figure class="diagram book-figure" id="book-fig-6"><svg viewbox="0 0 344 132" role="img" aria-labelledby="book-fig-6-title" aria-describedby="book-fig-6-desc" focusable="false"><title id="book-fig-6-title">两套方案，责任分别落在哪</title><rect x="8" y="6" width="155" height="39" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="85.5" y="30.5" text-anchor="middle" font-size="15" fill="#231815">较多使用托管</text><rect x="181" y="6" width="155" height="39" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="258.5" y="30.5" text-anchor="middle" font-size="15" fill="#231815">项目管理运行环境</text><text x="85" y="76" text-anchor="middle" font-size="15" fill="#231815">页面和后台规则</text><text x="85" y="95" text-anchor="middle" font-size="15" fill="#231815">由项目负责</text><text x="259" y="76" text-anchor="middle" font-size="15" fill="#231815">页面、规则与运行</text><text x="259" y="95" text-anchor="middle" font-size="15" fill="#231815">都要安排人员</text></svg><figcaption id="book-fig-6-desc"><strong>两套方案，责任分别落在哪</strong>　两种方案都要管好项目数据、权限与恢复，服务商接手的范围由实际产品决定。</figcaption></figure>
+			<details class="misconceptions"><summary>为什么还有其他组合？</summary>
+			<p>控制程度看的是谁负责哪部分。开源或自部署仍有升级维护；托管也可以保留一定控制。按具体责任与退出条件比较。</p></details></section>
+<noscript>
+			<ul>
+			<li id="stack-web-tools"><a href="/zh/jisuanji/reading-companion/#book-ref-stack-web-tools">React、Vue、Svelte 与 Next、Nuxt、Astro 怎样分层比较</a></li>
+			<li id="stack-web-tools-title"><a href="/zh/jisuanji/reading-companion/#book-ref-stack-web-tools-title">React、Vue、Svelte 与 Next、Nuxt、Astro 怎样分层比较</a></li></ul></noscript>
+<noscript>
+			<ul>
+			<li id="stack-backend"><a href="/zh/jisuanji/reading-companion/#book-ref-stack-backend">Node.js、Django、Flask、FastAPI 以及托管后台的角色</a></li>
+			<li id="stack-backend-title"><a href="/zh/jisuanji/reading-companion/#book-ref-stack-backend-title">Node.js、Django、Flask、FastAPI 以及托管后台的角色</a></li></ul></noscript>
+<noscript>
+			<ul>
+			<li id="stack-databases"><a href="/zh/jisuanji/reading-companion/#book-ref-stack-databases">PostgreSQL、MySQL、SQLite、MongoDB、Redis 怎样定位</a></li>
+			<li id="stack-databases-title"><a href="/zh/jisuanji/reading-companion/#book-ref-stack-databases-title">PostgreSQL、MySQL、SQLite、MongoDB、Redis 怎样定位</a></li></ul></noscript>
+<noscript>
+			<ul>
+			<li id="stack-costs"><a href="/zh/jisuanji/reading-companion/#book-ref-stack-costs">费用与迁移：算哪些账，换技术搬什么</a></li>
+			<li id="stack-costs-title"><a href="/zh/jisuanji/reading-companion/#book-ref-stack-costs-title">费用与迁移：算哪些账，换技术搬什么</a></li>
+			<li id="stack-selfhost"><a href="/zh/jisuanji/reading-companion/#book-ref-stack-selfhost">费用与迁移：算哪些账，换技术搬什么</a></li></ul></noscript>
+<section id="stack-decision" class="search-unit" data-title="什么时候倾向哪套方案，什么时候先简化" data-context="网站技术栈">
+<h3 id="stack-decision-title">有条件地作判断</h3>
+			<p class="coach-start">如果想先让少数人试用，并愿意接受托管方的地区、费用和使用条件，可以先评估方案 A。如果你对运行地点或配置有要求，又有熟悉后台、能处理更新和恢复的人，可以先试方案 B。两套都用同样的笔记操作核算，才能看到你实际要承担的事。</p>
+
+
+<p>公开展示加少量交互，可先比较静态页面。内部简单表单可先看现成系统或模板。需要深入使用设备功能时，参考卷四的平台选择案例。先选能完成任务的最简单合适路线。</p>
+
+<details class="misconceptions"><summary>两套方案各自适合什么条件？</summary>
+			<p>已有产品先找具体限制，再比较继续维护、局部改动、增加服务或迁移。新方案应说明怎样改善当前任务，以及收益是否值得切换。</p></details>
+			<p class="small muted related-reading">相关说明：<a href="/zh/jisuanji/mini-programs-and-mobile-apps/#platform-choice">平台选择案例</a></p></section>
+<noscript>
+			<ul>
+			<li id="stack-failure-paths"><a href="/zh/jisuanji/reading-companion/#book-ref-stack-failure-paths">网站异常分支：重复保存、附件恢复、账号找回和费用</a></li>
+			<li id="stack-failure-paths-title"><a href="/zh/jisuanji/reading-companion/#book-ref-stack-failure-paths-title">网站异常分支：重复保存、附件恢复、账号找回和费用</a></li></ul></noscript>
+<div class="quiz"><strong>现在试着回答</strong>
+<details><summary>1．为什么 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-supabase">Supabase</a> 与 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-postgresql">PostgreSQL</a> 不能简单比较谁更好？</summary>
+			<p><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-postgresql">PostgreSQL</a> 是数据库，<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-supabase">Supabase</a> 组合数据库、身份等后台服务。放回完整方案后，再比较是否需要这组服务。</p></details>
+<details><summary>2．方案 B 使用 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-vue">Vue</a>，表示 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-vue">Vue</a> 更适合自管服务器吗？</summary>
+			<p>两套是不同因素的组合案例。<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-vue">Vue</a>、<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-react">React</a> 和应用框架都可与不同后台、部署方式配合，要分别核对理由。</p></details>
+<details><summary>3．如果以后多做一个手机 App，第一步一定要重写数据库吗？</summary>
+			<p>先检查 App 能否通过共同接口和身份规则访问已有数据，再评估同步与系统适配。数据库是否要改，由这些需求决定。</p></details></div>
+<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-web-stacks">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章来源、日期与教学判断边界</summary>
+			<p>新增资料核验：2026-11-16。组合、比较、费用框架与条件结论为本书基于需求的教学归纳，不是厂商性能测试或对某个实际项目的报价。</p>
+			<ol>
+<li><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-nextjs">Next.js</a> 的部署位置与支持边界：<a href="https://nextjs.org/docs/app/getting-started/deploying" target="_blank" rel="noopener noreferrer">官方部署说明</a>；<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-vue">Vue</a>：<a href="https://vuejs.org/guide/introduction.html" target="_blank" rel="noopener noreferrer">官方介绍</a>。</li>
+<li><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-supabase">Supabase</a> 数据隔离：<a href="https://supabase.com/docs/guides/database/postgres/row-level-security" target="_blank" rel="noopener noreferrer">RLS</a>；<a href="https://supabase.com/docs/guides/platform/backups" target="_blank" rel="noopener noreferrer">备份范围</a>；<a href="https://supabase.com/docs/guides/self-hosting" target="_blank" rel="noopener noreferrer">自托管</a>。</li>
+<li><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-django">Django</a>：<a href="https://docs.djangoproject.com/en/5.2/topics/auth/" target="_blank" rel="noopener noreferrer">身份与权限能力</a>；<a href="https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/" target="_blank" rel="noopener noreferrer">部署检查</a>。前者也列明对象级权限等需额外处理的能力。</li>
+<li>数据库与恢复：<a href="https://www.postgresql.org/docs/current/backup.html" target="_blank" rel="noopener noreferrer">PostgreSQL 备份</a>；<a href="https://www.sqlite.org/whentouse.html" target="_blank" rel="noopener noreferrer">SQLite 适用条件</a>；<a href="https://www.mongodb.com/docs/manual/data-modeling/" target="_blank" rel="noopener noreferrer">MongoDB 数据建模</a>；<a href="https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/" target="_blank" rel="noopener noreferrer">Redis 持久化</a>。</li>
+<li>其他代表技术：<a href="https://svelte.dev/docs/svelte/overview" target="_blank" rel="noopener noreferrer">Svelte</a>；<a href="https://nuxt.com/docs/4.x/getting-started/introduction" target="_blank" rel="noopener noreferrer">Nuxt</a>；<a href="https://docs.astro.build/en/concepts/why-astro/" target="_blank" rel="noopener noreferrer">Astro</a>；<a href="https://flask.palletsprojects.com/en/stable/" target="_blank" rel="noopener noreferrer">Flask</a>；<a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener noreferrer">FastAPI</a>；<a href="https://firebase.google.com/docs/projects/learn-more" target="_blank" rel="noopener noreferrer">Firebase</a>。</li>
+<li>地区作为部署输入：<a href="https://vercel.com/docs/functions/configuring-functions/region" target="_blank" rel="noopener noreferrer">Vercel Functions 地区说明</a>。本章未实测国内访问，也不承诺某地区的访问表现。</li>
+</ol></details>
+<nav class="chapter-nav" aria-label="网站技术栈前后章节"><a href="#web-evolution">← 上一篇</a><a href="#web-three-layers">下一篇</a><a href="#top">本页入口</a></nav>
+<nav class="chapter-nav"><a href="#web-build-or-buy">先判断是否需要自行开发</a><a href="#web-ui-choice">比较界面工具</a><a href="#web-framework-choice">比较应用框架</a></nav></article>
+<article id="web-three-layers" class="chapter" data-reader>
+			<p class="kicker">首卷补充　技术栈中容易漏掉的三层</p>
+			<h2 id="layers-title">外观、交互构件和数据访问，分别怎样选择</h2>
+			<p class="book-length" data-noindex="true">正文约 4 分钟</p>
+			<p class="deck">假如要给笔记网站增加一个「删除」功能，先要让用户找得到按钮，再让他能在确认框里安全操作，最后才把删除交给后台。外观、交互和数据访问是三项不同工作，可以分别决定用什么工具。</p>
+<section id="layer-style" class="search-unit" data-title="样式层：原生 CSS 与 Tailwind" data-context="首卷讲解">
+			<h3 id="layer-style-title">第一层：外观规则怎样组织？</h3>
+			<p>第一次学习样式时，可以先用少量 CSS 做出同一个按钮。项目已经有 Tailwind 并能稳定构建时，可沿用现有规则；类名看似写对却没效果时，先查所需样式有没有生成并加载。</p>
+			<p><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-css">CSS</a> 是浏览器理解外观的基础；<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-tailwind">Tailwind CSS</a> 是组织使用 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-css">CSS</a> 的工具方式。你也可以直接写布局和样式。先认清这层关系，再比较具体写法。</p>
+			<p class="coach-start">十个页面的保存按钮要保持一致，可以直接按页面和组件组织 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-css">CSS</a>，也可以采用 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-tailwind">Tailwind</a> 的工具类约定。前者要管理命名、规则覆盖和复用；后者便于统一部分间距与颜色，也要维护类名、主题、构建和升级。</p>
+
+
+<details class="misconceptions"><summary>原生CSS与工具类怎样比较？</summary>
+			<p>可以拿两张最常用的页面来试：在手机上能不能看清保存按钮，按下后有没有等待和失败的提示。改了一处规则后，再查看另一个页面是否仍保持原来的布局。</p></details></section>
+<section id="layer-components" class="search-unit" data-title="组件层：原生控件、Radix 与 shadcn/ui" data-context="首卷讲解">
+			<h3 id="layer-components-title">第二层：按钮之外，复杂交互由谁承担？</h3>
+			<p class="coach-start">用键盘点开删除确认框，先要知道光标落在哪个按钮，关掉后还要接得上刚才的操作。浏览器已有的按钮、表单和折叠可以先用。弹窗涉及多项键盘规则时，可以比较是否有现成构件能帮你处理。</p>
+
+
+
+<details class="misconceptions"><summary>组件采用后还要检查什么？</summary>
+			<p><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-radix">Radix</a> Primitives 提供底层交互构件，项目安排外观和组合；<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-shadcn">shadcn/ui</a> 提供把组件代码引入项目并定制的方式。两者可有关联，具体底层和升级流程按采用版本核对。</p>
+			<p>构件能减少部分重复实现，也要学习组合方式、升级和定制维护。实际页面继续检查标签、键盘焦点及错误提示：用户是否知道正在操作哪里、关闭后回到哪里、出错后怎样继续。</p>
+			<p>本书的两个离线演示用来体验这些问题。先检查用户能否完成任务，再判断哪种构件或组件库更省事。</p></details></section>
+<section id="layer-data" class="search-unit" data-title="想看最近十条笔记，后台怎样把它们查出来？" data-context="首卷讲解">
+			<h3 id="layer-data-title">想看最近十条笔记，后台怎样把它们查出来？</h3>
+			<p class="coach-start">假如你打开笔记网站的「最近笔记」，页面需要显示你自己的最近十条。后台要告诉数据库查谁的笔记、按什么顺序、取几条。一种做法是直接写 SQL，也就是用数据库读得懂的语言写查询。另一种是用 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-orm">ORM</a>，让工具根据程序里对笔记的描述生成数据库操作，少写一些重复代码。两种办法都可以从同一个数据库查出笔记。</p>
+
+
+
+<details class="misconceptions"><summary>查询与结构变化还要安排什么？</summary>
+			<p>不论是自己写 SQL，还是用 <a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-orm">ORM</a> 生成查询，程序都需要检查谁能取到记录，以及交给查询的账号和时间条件是否正确。如果一次保存包括正文和标签，还要说清中途失败时哪些改动一起取消。这类一起处理的安排，在数据库里可以用事务。</p>
+			<p>简单任务可直接用数据库驱动连接；业务模型多、重复工作多时，再比较现成访问工具。拿真实查询和一次结构变更来验证“轻量”“类型安全”等说法能省什么。</p></details>
+			<p class="small muted related-reading">相关说明：<a href="/zh/jisuanji/technology-reference/#tech-drizzle">Drizzle</a> · <a href="/zh/jisuanji/technology-reference/#tech-prisma">Prisma</a></p></section>
+<noscript>
+			<ul>
+			<li id="layer-composition"><a href="/zh/jisuanji/reading-companion/#book-ref-layer-composition">把三层放回两套网站方案</a></li>
+			<li id="layer-composition-title"><a href="/zh/jisuanji/reading-companion/#book-ref-layer-composition-title">把三层放回两套网站方案</a></li></ul></noscript>
+<section id="project-notes" class="search-unit" data-title="真实项目旁注：依赖声明与实际使用分开" data-context="已核对依赖声明">
+			<h3 id="project-notes-title">回到你的项目：先只说已经核实的事实</h3>
+			<p class="coach-start">下表只记录仓库依赖文件中的声明。线上实际使用要查源码与发布，历史选择理由要查决策记录；先把这几层证据分开。</p>
+<div class="table-wrap">
+			<table><caption>2026-11-17 只读核对各项目根 package.json，未读取凭据或业务数据。</caption><thead>
+			<tr><th>项目目录</th><th>核对到的声明</th><th>证据层次</th></tr></thead><tbody>
+			<tr><td>Weekly_Planner</td><td>tailwindcss ^4；@radix-ui/react-dialog ^1.1.15</td><td>依赖声明，非线上启用结论</td></tr>
+			<tr><td>OneKnowledgeBase-V2</td><td>tailwindcss ^4.3.0；@radix-ui/react-dialog ^1.1.16</td><td>依赖声明，非线上启用结论</td></tr>
+			<tr><td>Mr.Six</td><td>drizzle-orm ^0.45.2；tailwindcss ^4</td><td>依赖声明，非线上启用结论</td></tr>
+			<tr><td>MindTypo</td><td>@radix-ui/react-dialog 1.1.4；creem 1.4.4；@creem_io/nextjs ^0.6.0</td><td>依赖声明，非线上启用结论</td></tr></tbody></table></div>
+<details class="misconceptions"><summary>项目依赖记录说明了哪层事实？</summary>
+			<p>要写实际收益和代价，再继续查对应代码、发布与决策记录。这里先保留已核对的依赖事实，缺少依据的结论留待确认。</p></details></section>
+
+<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-web-three-layers">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>资料与判断边界</summary>
+			<p>核验：2026-11-17。本章取舍是教学判断，未进行通用性能测试。直接依据：<a href="https://tailwindcss.com/docs/styling-with-utility-classes">Tailwind</a>、<a href="https://www.radix-ui.com/primitives/docs/overview/introduction">Radix</a>、<a href="https://ui.shadcn.com/docs">shadcn/ui</a>、<a href="https://orm.drizzle.team/docs/overview">Drizzle</a>与<a href="https://www.prisma.io/docs/orm/overview/introduction/what-is-prisma">Prisma</a>。各卡片保留进一步说明。</p></details>
+			<nav class="chapter-nav"><a href="#web-stacks">← 上一篇</a><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#platform-choice">继续看平台选择</a><a href="#top">本页入口</a><a href="/zh/jisuanji/programs-and-data/">继续卷二：程序与数据</a></nav></article>
+<article id="web-build-or-buy" class="chapter" data-reader>
+			<p class="kicker">卷一　Web应用与选型</p>
+			<h2 id="web-build-or-buy-title">现成系统、低代码与自行开发，怎样决定</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">假如你想请三个人先试用一个能搜笔记、带走附件的工具，可以试已经做好的应用，也可以用可视化工具搭建，或自行开发。三条路都用同一套操作来比，才看得出哪些事值得自己做。</p>
+			<section id="web-buy-task" class="search-unit" data-title="拿四个真实操作比较候选" data-context="卷一">
+			<h3 id="web-buy-task-title">拿四个真实操作比较候选</h3>
+			<p>给同一个人一条记录任务。让他新建笔记、找出旧内容、导出正文与附件，再确认另一个账号读不到这些笔记。把联网、离线和协作要求写清。</p>
+			<p>先试能直接用的工具。核心任务用现有功能就能完成，通常省下开发与上线工作。需要增加流程时，比较配置、扩展或低代码能否覆盖。核心体验由独特规则决定时，再考虑自研。</p>
+			<figure class="diagram">
+			<ol class="flow">
+			<li><strong>写任务</strong>入口、数据、权限和出口</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>试成品</strong>用代表记录走完一轮</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>试配置</strong>核对最难的权限或流程</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>决定开发</strong>限定确需自研部分</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>复核退出</strong>拿数据试迁，计算长期成本</li></ol><figcaption>三条路线可以组合。成品系统先承担通用工作，自研部分接到已有明确边界上。</figcaption></figure></section>
+			<section id="web-buy-options" class="search-unit" data-title="成品、搭建平台与自研各接手什么" data-context="卷一">
+			<h3 id="web-buy-options-title">成品、搭建平台与自研各接手什么</h3>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>路线</th><th>通常省下什么</th><th>主要代价与边界</th></tr></thead><tbody>
+			<tr><td>现成服务（如直接订用<a href="/zh/jisuanji/technology-reference/#tech-saas" class="tech-link">SaaS</a>）</td><td>服务商运营成品，自己配置账号、权限和流程。</td><td>订阅、配额、流程约束、数据条款与退出。</td></tr>
+			<tr><td>现成系统自行部署（如<a href="/zh/jisuanji/technology-reference/#tech-wordpress" class="tech-link">WordPress</a>内容站）</td><td>复用成熟的发布、主题和插件。</td><td>主机、备份、安全更新、插件兼容和运维。</td></tr>
+			<tr><td>低代码或无代码</td><td>用表单、组件、流程、连接器缩短搭建。</td><td>平台许可、连接限制、复杂规则、多端体验与迁出。</td></tr>
+			<tr><td>自行开发</td><td>能按任务安排数据、交互和系统边界。</td><td>需求、开发、测试、部署、安全、升级和故障接续都要承担。</td></tr></tbody></table></div>
+			<p>你打开网址直接使用服务商运行的应用，描述的是交付方式，这类服务常叫 SaaS。你自己用可视化界面搭表单、配流程，描述的是搭建方式，常叫低代码或无代码。用哪一种都可以先试一下：能否按要求保存、设置权限和导出附件。</p>
+			<p>WordPress适合评估以文章、栏目、编辑和发布为核心的网站。若要离线笔记、逐条账号隔离和复杂同步，先验证插件或替代方案。Microsoft Power Apps是有低代码能力的一个例子，适合用表单、数据源和业务流程做比较，授权、连接器和分发按实际条件核对。</p></section><noscript>
+			<ul>
+			<li id="web-buy-exit"><a href="/zh/jisuanji/reading-companion/#book-ref-web-buy-exit">怎样试出来，以后能带走哪些东西？</a></li>
+			<li id="web-buy-exit-title"><a href="/zh/jisuanji/reading-companion/#book-ref-web-buy-exit-title">怎样试出来，以后能带走哪些东西？</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-web-build-or-buy">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。产品比较与笔记案例属于本书教学归纳。具体版本、型号、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://wordpress.org/about/features/" target="_blank" rel="noopener noreferrer">WordPress：产品能力</a>：内容管理、发布、主题和插件。</li>
+			<li><a href="https://wordpress.org/documentation/article/tools-export-screen/" target="_blank" rel="noopener noreferrer">WordPress：导出工具</a>：内容导出范围，迁移仍需验证媒体、配置和运行。</li>
+			<li><a href="https://learn.microsoft.com/en-us/power-apps/powerapps-overview" target="_blank" rel="noopener noreferrer">Microsoft：Power Apps概览</a>：低代码应用、连接器和数据来源的代表路线。</li>
+			<li><a href="https://csrc.nist.gov/glossary/term/software_as_a_service" target="_blank" rel="noopener noreferrer">NIST：SaaS定义</a>：使用提供方运行的成品应用这一服务层次。</li></ul></details>
+			<nav class="chapter-nav"><a href="#web-stacks">回看两套完整技术栈</a><a href="#web-ui-choice">继续选择界面工具</a></nav></article>
+			<article id="web-ui-choice" class="chapter" data-reader>
+			<p class="kicker">卷一　Web应用与选型</p>
+			<h2 id="web-ui-choice-title">界面工具怎样选，原生网页与组件路线</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">假如只做一张能编辑和保存的网页，浏览器已有的标题、输入框和按钮就能承担许多工作。等到好几个页面都要显示并编辑同一类记录，再考虑把重复的界面做成可复用的小块。</p>
+			<section id="web-ui-compare" class="search-unit" data-title="先看界面交互复杂度和已有资产" data-context="卷一">
+			<h3 id="web-ui-compare-title">先看界面交互复杂度和已有资产</h3>
+			<p>只需要给一张旧页面加交互时，先试已有的 HTML、CSS 和 JavaScript 是否够用。要用 Vue 或 React，也可以只接管页面的一部分。拿同一个报名表比较谁更好测试、调整和维护。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>办法</th><th>适合先比较的情况</th><th>主要代价</th></tr></thead><tbody>
+			<tr><td><a href="/zh/jisuanji/technology-reference/#tech-html" class="tech-link">HTML</a>、<a href="/zh/jisuanji/technology-reference/#tech-css" class="tech-link">CSS</a>与<a href="/zh/jisuanji/technology-reference/#tech-javascript" class="tech-link">JavaScript</a></td><td>页面少、交互清楚，或原有静态站点局部增强。</td><td>界面状态多起来后，需要自己组织重复界面与更新。</td></tr>
+			<tr><td><a href="/zh/jisuanji/technology-reference/#tech-react" class="tech-link">React</a></td><td>状态耦合的复杂界面，或已有React组件与经验。</td><td>路由、数据、构建和应用框架仍需决定。</td></tr>
+			<tr><td><a href="/zh/jisuanji/technology-reference/#tech-vue" class="tech-link">Vue</a></td><td>希望逐步增强，或团队已使用Vue的模板与响应式组织。</td><td>选择项目配套，按依赖与组件资产验证。</td></tr>
+			<tr><td><a href="/zh/jisuanji/technology-reference/#tech-svelte" class="tech-link">Svelte</a></td><td>愿意使用<a href="/zh/jisuanji/technology-reference/#tech-compilation" class="tech-link">编译</a>参与的组件路线，关键配套齐全。</td><td>核对目标库、迁移、团队经验和构建条件。</td></tr></tbody></table></div>
+			<p>用同一个编辑页试四件事：切换筛选，回到刚才的编辑内容，模拟一次保存失败，再用键盘完成操作。哪套写法能把这些状态交代清楚、团队也能持续修改，就更值得先比较。 <a href="/zh/jisuanji/technology-reference/#tech-list" class="tech-link">列表</a></p>
+			<p>组件是一块可复用的界面与交互。设计先明确信息和状态，再看工具是否减少了重复。CSS、Tailwind、Radix 或 <a href="/zh/jisuanji/technology-reference/#tech-shadcn" class="tech-link">shadcn/ui</a> 等又是不同层次，回看三层选择。</p></section><noscript>
+			<ul>
+			<li id="web-ui-move"><a href="/zh/jisuanji/reading-companion/#book-ref-web-ui-move">已有项目怎样决定调整幅度</a></li>
+			<li id="web-ui-move-title"><a href="/zh/jisuanji/reading-companion/#book-ref-web-ui-move-title">已有项目怎样决定调整幅度</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-web-ui-choice">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。产品比较与笔记案例属于本书教学归纳。具体版本、型号、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://react.dev/learn" target="_blank" rel="noopener noreferrer">React：Quick Start</a>：组件、事件和状态。</li>
+			<li><a href="https://vuejs.org/guide/introduction.html" target="_blank" rel="noopener noreferrer">Vue：介绍</a>：声明式渲染、响应式更新、逐步采用。</li>
+			<li><a href="https://svelte.dev/docs/svelte/overview" target="_blank" rel="noopener noreferrer">Svelte：概览</a>：编译参与组件实现；语言与工程配套分别看。</li></ul></details>
+			<nav class="chapter-nav"><a href="#web-three-layers">回看样式、组件与数据层</a><a href="#web-framework-choice">继续比较应用框架</a></nav></article>
+			<article id="web-framework-choice" class="chapter" data-reader>
+			<p class="kicker">卷一　Web应用与选型</p>
+			<h2 id="web-framework-choice-title">应用框架怎样选，Next.js、Nuxt 与 Astro</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">假如公开说明页每周才改一次，网站可以先把它准备好。个人笔记页要等用户登录后再查记录。应用框架能帮你把网址、取数据和生成页面组织在一起，先弄清哪一页需要谁来准备，再比较采用哪个。</p>
+			<section id="web-framework-compare" class="search-unit" data-title="从网站任务选择应用配套" data-context="卷一">
+			<h3 id="web-framework-compare-title">从网站任务选择应用配套</h3>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>框架</th><th>通常先拿来比较</th><th>采用后还要核对</th></tr></thead><tbody>
+			<tr><td><a href="/zh/jisuanji/technology-reference/#tech-nextjs" class="tech-link">Next.js</a></td><td>基于<a href="/zh/jisuanji/technology-reference/#tech-react" class="tech-link">React</a>的应用，页面、路由和服务端能力需要配合。</td><td>不同页面的生成、<a href="/zh/jisuanji/technology-reference/#tech-cache" class="tech-link">缓存</a>、账号数据和目标<a href="/zh/jisuanji/technology-reference/#tech-runtime" class="tech-link">运行环境</a>。</td></tr>
+			<tr><td><a href="/zh/jisuanji/technology-reference/#tech-nuxt" class="tech-link">Nuxt</a></td><td>沿用<a href="/zh/jisuanji/technology-reference/#tech-vue" class="tech-link">Vue</a>的应用，希望组织页面、服务端与多种渲染路线。</td><td>具体模块、部署目标、缓存和应用边界。</td></tr>
+			<tr><td><a href="/zh/jisuanji/technology-reference/#tech-astro" class="tech-link">Astro</a></td><td>文章、说明和内容页为主，需要在局部增加交互。</td><td>内容流程、交互范围、动态功能与部署配套。</td></tr></tbody></table></div>
+			<p>同一项目可以让文章页预先生成，让个人笔记页在登录后读取当前账号内容。静态生成、请求时渲染与浏览器内渲染可按页面组合。先说明何时生成与何时更新，再决定框架与托管。</p>
+			<p>公开内容要检查首次可见、链接和更新。私人工作台重点查权限、缓存和输入保留。用相同任务比较后，回到两套完整技术栈决定后端、数据库与部署。</p></section><noscript>
+			<ul>
+			<li id="web-framework-check"><a href="/zh/jisuanji/reading-companion/#book-ref-web-framework-check">把运行条件写到验证记录里</a></li>
+			<li id="web-framework-check-title"><a href="/zh/jisuanji/reading-companion/#book-ref-web-framework-check-title">把运行条件写到验证记录里</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-web-framework-choice">查本章的原例、技术对照和细节</a></p><aside class="book-judgment">
+			<h3>走到这里，可以先怎么做？</h3>
+			<p>先试一场活动的报名。现成工具如果能按要求收信息、限制名单访问并导出记录，可以先用它。需要让报名和馆里的账号或借阅系统联动时，把登录、权限和数据连接都列出来，再比较自建的工作。</p>
+			<p>读者看过通知，又在网站报了周六读书会。下一卷换到馆员这边，从一份有重名、日期不全的报名名单说起。 <a href="/zh/jisuanji/programs-and-data/#program-intro">继续读卷二</a></p></aside>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。产品比较与笔记案例属于本书教学归纳。具体版本、型号、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://nextjs.org/docs" target="_blank" rel="noopener noreferrer">Next.js：文档</a>：React应用框架及路由、渲染和构建。</li>
+			<li><a href="https://nuxt.com/docs/4.x/getting-started/introduction" target="_blank" rel="noopener noreferrer">Nuxt：介绍</a>：Vue应用框架及路由、服务端与渲染配套。</li>
+			<li><a href="https://docs.astro.build/en/concepts/why-astro/" target="_blank" rel="noopener noreferrer">Astro：设计目标</a>：内容网站与局部交互组织。</li></ul></details>
+			<nav class="chapter-nav"><a href="#web-stacks">回看两套技术栈</a><a href="/zh/jisuanji/programs-and-data/">进入卷二</a></nav></article></div>
+
+<book-slot name="footer"></book-slot>

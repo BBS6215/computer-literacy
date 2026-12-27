@@ -1,0 +1,18 @@
+name: 勘误
+description: 报告书中可定位的错误或阅读问题
+title: "[勘误] "
+body:
+  - type: input
+    id: location
+    attributes:
+      label: 卷、章或锚点
+      description: 可附正式书页链接及片段定位。
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: 当前问题及建议改法
+      description: 可附公开原始来源、阅读端、版本和复现步骤。请勿提供私人材料。
+    validations:
+      required: true

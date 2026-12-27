@@ -1,0 +1,577 @@
+<book-slot name="reading-controls"></book-slot>
+
+<book-slot name="search"></book-slot>
+
+<header id="top">
+			<p class="eyebrow">卷六 在线阅读</p>
+			<h1>桌面软件、智能硬件与嵌入式</h1>
+			<p class="lead">从自助借还机和古籍室监测两件事出发，理解软件怎样使用设备，以及记录、通信和维护怎样接起来。</p>
+			<nav class="chapter-route" aria-label="卷六阅读顺序"><a href="#device-intro">导读与时间线</a><a href="#desktop-native">1 本机桌面</a><a href="#desktop-cross">2 跨平台桌面</a><a href="#desktop-automation">3 自动化</a><a href="#equipment-core">4 设备组成</a><a href="#equipment-software">5 固件与系统</a><a href="#equipment-connect">6 连接</a><a href="#equipment-physical">7 供电与结构</a><a href="#equipment-product">8 从原型到产品</a><a href="#device-synthesis">综合串联</a><a href="#hardware-case">温湿度完整案例</a></nav>
+			<p class="small muted">图表用于判断职责与取舍，真实软硬件在目标条件验证；手机上较宽内容可在对应区域左右滑动。</p></header>
+
+<div class="reading">
+			<article id="device-intro" class="chapter" data-reader data-title="桌面软件和智能硬件，分别在哪里工作？">
+			<p class="kicker">卷六　桌面软件、智能硬件与嵌入式</p>
+			<h2 id="device-intro-title">桌面软件和智能硬件，分别在哪里工作？</h2>
+			<p class="book-length" data-noindex="true">正文约 4 分钟</p>
+			<p class="deck">线上能问馆藏以后，图书馆想加一台自助借还机，还想知道古籍室的温湿度有没有超出要求。借还机要能读书号、显示办理结果。监测设备要按时读数、留下记录，必要时提醒馆员。</p>
+			<p>借还机上的桌面程序负责屏幕和扫码器，后台检查借阅规则。监测设备里的程序随设备启动，负责测量和记录，常称为固件。两台设备都可能连后台，但停网时要处理的事不同。</p>
+			<section id="device-history" class="search-unit" data-title="几条演进线怎样相遇" data-context="卷六">
+			<h3 id="device-history-title">几条演进线怎样相遇</h3>
+			<p>桌面软件逐渐有了可以跨系统使用的界面工具，也出现了用网页技术做桌面界面的方案。小型设备则沿着另一条路径发展：控制芯片和开发板降低了做样机的门槛，联网工具让设备能把记录交给手机或后台。</p>
+			<p class="related-reading"><a href="/zh/jisuanji/#history-qt-public">Qt 首次公开</a>　<a href="/zh/jisuanji/#event-31">树莓派首款电脑开售</a>　<a href="/zh/jisuanji/#event-32">ESP32 发布</a>　<a href="/zh/jisuanji/#history-electron-1">Electron 1.0</a></p>
+			<details class="extend"><summary>查看本领域的时间线</summary>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>节点</th><th>留下的认识</th></tr></thead><tbody>
+			<tr><td>早期桌面与嵌入式发展</td><td>图形界面服务人，控制程序服务设备，资源与交付条件不同。</td></tr>
+			<tr><td>1991／1995：Qt开发与公开发布</td><td>项目记载1991年开始、1995年首次公开，跨平台界面逐步积累。</td></tr>
+			<tr><td>控制芯片和开发生态演进</td><td>集成外设、工具与板卡减少部分原型工作，具体家族仍各有版本。</td></tr>
+			<tr><td>2012：<a href="/zh/jisuanji/technology-reference/#tech-raspberry-pi" class="tech-link">树莓派计算板</a>推出</td><td>较完整计算与系统进入小型板卡；后来的Pico是另一类路线。</td></tr>
+			<tr><td>2013首次提交／2014公开测试：Electron相关节点</td><td>Web界面与本机应用组合，代码起点与产品公开分开。</td></tr>
+			<tr><td>2019：<a href="/zh/jisuanji/technology-reference/#tech-mqtt" class="tech-link">MQTT</a> 5.0标准</td><td>设备消息的代表协议节点，相关协议和物联网更早已发展。</td></tr>
+			<tr><td>当代设备与跨端工具</td><td>无线、低功耗、更新和多平台界面不断组合，长期维护仍需整体判断。</td></tr></tbody></table></div>
+			<p>这张表帮助理解任务与集成方式的变化。网页、原生桌面、控制芯片与计算板仍各有位置，技术关系按具体能力区分替代、继承、互补与并存。</p></details></section>
+			<p class="reading-prerequisites">相关基础：<a href="/zh/jisuanji/programs-and-data/#program-intro">程序与数据的基础</a> · <a href="/zh/jisuanji/backend-and-ops/#ops-intro">后台怎样运行</a></p>
+			<section id="device-two-products" class="search-unit" data-title="借还机和监测器分别做什么？" data-context="卷六">
+			<h3 id="device-two-products-title">借还机和监测器分别做什么？</h3>
+			<p>读者触碰借还机的屏幕并扫书时，本机程序要把操作及时显示出来，再向后台确认能不能办理。古籍室监测则没有人一直在设备旁，读数要由设备定时采集、写下并在需要时上报。</p>
+			<p>先沿着这两次操作判断职责：借还机一边处理现场界面和扫码，一边等后台答复；古籍室监测要安排采集、供电、保存和断网后的补传。两条路线都要约定出问题时谁能发现和恢复。</p>
+			<figure class="diagram">
+			<ol class="flow">
+			<li><strong>任务</strong>记录、处理或产生动作</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>运行地点</strong>电脑、手机、芯片或板卡</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>输入输出</strong>文件、界面、<a href="/zh/jisuanji/technology-reference/#tech-sensor" class="tech-link">传感器</a>与<a href="/zh/jisuanji/technology-reference/#tech-actuator" class="tech-link">执行器</a></li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>连接与能源</strong>网络、接口及供电</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>长期接续</strong>更新、恢复、维修和退出</li></ol><figcaption>桌面和设备可以共享后台与数据，客户端、系统及物理条件分别承担自己的责任。</figcaption></figure></section>
+			<section id="device-object-map" class="search-unit" data-title="芯片、板卡、系统和生态，先放回不同层" data-context="卷六">
+			<h3 id="device-object-map-title">芯片、板卡、系统和生态，先放回不同层</h3>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>层次</th><th>代表对象</th><th>负责什么</th></tr></thead><tbody>
+			<tr><td>芯片与集成</td><td>MCU、<a href="/zh/jisuanji/technology-reference/#tech-soc" class="tech-link">SoC</a>、<a href="/zh/jisuanji/technology-reference/#tech-esp32" class="tech-link">ESP32</a>、<a href="/zh/jisuanji/technology-reference/#tech-stm32" class="tech-link">STM32</a></td><td>处理、存储、外设与可能的无线功能。</td></tr>
+			<tr><td>模块与板卡</td><td><a href="/zh/jisuanji/technology-reference/#tech-development-board" class="tech-link">开发板</a>、计算板、Compute Module等</td><td>把芯片和供电、端口等配套组织起来。</td></tr>
+			<tr><td>设备程序与系统</td><td><a href="/zh/jisuanji/technology-reference/#tech-firmware" class="tech-link">固件</a>、RTOS、<a href="/zh/jisuanji/technology-reference/#tech-embedded-linux" class="tech-link">嵌入式Linux</a></td><td>执行规则、调度、驱动和应用配套。</td></tr>
+			<tr><td>语言实现与生态</td><td><a href="/zh/jisuanji/technology-reference/#tech-c" class="tech-link">C</a>/<a href="/zh/jisuanji/technology-reference/#tech-cpp" class="tech-link">C++</a>、<a href="/zh/jisuanji/technology-reference/#tech-micropython" class="tech-link">MicroPython</a>、<a href="/zh/jisuanji/technology-reference/#tech-arduino" class="tech-link">Arduino</a>工具等</td><td>表达规则、运行或开发相应程序。</td></tr>
+			<tr><td>用户入口</td><td>桌面、手机、小程序与后台</td><td>查看、操作、同步和维护。</td></tr></tbody></table></div>
+			<p>MCU与SoC从不同角度描述芯片，可能存在交集。开发板也可能承载MCU或较完整计算芯片。先看类别，再看具体型号，比较才不会错位。</p>
+			<p>桌面部分也分层：<a href="/zh/jisuanji/technology-reference/#tech-csharp" class="tech-link">C#</a>是语言，<a href="/zh/jisuanji/technology-reference/#tech-dotnet" class="tech-link">.NET</a>是运行与库平台，<a href="/zh/jisuanji/technology-reference/#tech-wpf" class="tech-link">WPF</a>或<a href="/zh/jisuanji/technology-reference/#tech-winui" class="tech-link">WinUI</a>是界面路线，<a href="/zh/jisuanji/technology-reference/#tech-electron" class="tech-link">Electron</a>、<a href="/zh/jisuanji/technology-reference/#tech-tauri" class="tech-link">Tauri</a>、<a href="/zh/jisuanji/technology-reference/#tech-qt" class="tech-link">Qt</a>则有各自组合与支持范围。</p></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-device-intro">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。案例用于建立判断，真实程序、设备和产品需在目标条件验证。具体版本、型号、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://contribute.qt-project.org/" target="_blank" rel="noopener noreferrer">Qt项目：背景与贡献</a>：1991年开始开发、1995年首次公开发布；具体模块和许可需按采用版本核对。</li>
+			<li><a href="https://www.electronjs.org/blog/10-years-of-electron" target="_blank" rel="noopener noreferrer">Electron：十年回顾</a>：2013年3月首次仓库提交；2014年Atom公开测试，区别于命名和版本节点。</li>
+			<li><a href="https://www.raspberrypi.com/news/raspberry-pi-at-embedded-world-2022/" target="_blank" rel="noopener noreferrer">Raspberry Pi：Embedded World回顾</a>：官方回顾确认原计算板2012年推出，RP2040与计算板是不同产品。</li>
+			<li><a href="https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html" target="_blank" rel="noopener noreferrer">OASIS：MQTT 5.0标准</a>：2019年3月标准节点，发布订阅、消息传递与QoS；业务完成另行检查。</li>
+			<li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/" target="_blank" rel="noopener noreferrer">Espressif：ESP32与ESP-IDF</a>：芯片、开发板、工具链及固件分工；系列内具体能力各异。</li>
+			<li><a href="https://learn.microsoft.com/en-us/dotnet/core/introduction" target="_blank" rel="noopener noreferrer">Microsoft：.NET概览</a>：跨平台运行、语言和库；具体界面框架有自己的支持范围。</li></ul></details>
+			<nav class="chapter-nav"><a href="/zh/jisuanji/ai-applications/#ai-synthesis">← 卷五综合串联</a><a href="#desktop-native">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="desktop-native" class="chapter" data-reader>
+			<p class="kicker">卷六　桌面软件、智能硬件与嵌入式</p>
+			<h2 id="desktop-native-title">第一章 · 桌面软件怎样接到本机系统</h2>
+			<p class="book-length" data-noindex="true">正文约 2 分钟</p>
+			<p class="deck">读者在自助借还机上扫了一本书。扫出来的编号要交给本机程序，屏幕还要显示等候、成功或请去柜台。桌面程序能用到哪些扫码器和屏幕能力，取决于机器上的系统与设备。</p>
+			<section id="desktop-task" class="search-unit" data-title="自助借还机为什么需要本机程序？" data-context="卷六">
+			<h3 id="desktop-task-title">自助借还机为什么需要本机程序？</h3>
+			<p>自助借还机的本机程序负责屏幕、扫码器和读者操作。是否能借、借阅记录怎样保存，交给后台按馆规处理。本机出现断网时，要提示当前借还无法确认，并留出人工办理入口。</p>
+			<figure class="diagram book-figure" id="book-fig-26"><svg viewbox="0 0 344 148" role="img" aria-labelledby="book-fig-26-title" aria-describedby="book-fig-26-desc" focusable="false"><title id="book-fig-26-title">自助机怎样确认借还</title><defs><marker id="book-fig-26-a" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"></path></marker></defs><rect x="8" y="8" width="136" height="42" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="76.0" y="34.0" text-anchor="middle" font-size="15" fill="#231815">自助借还机</text><rect x="200" y="8" width="136" height="42" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="268.0" y="34.0" text-anchor="middle" font-size="15" fill="#231815">图书馆后台</text><text x="172" y="74" text-anchor="middle" font-size="15" fill="#231815">送出读者和图书号</text><line x1="76" y1="85" x2="268" y2="85" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-26-a)"></line><text x="172" y="113" text-anchor="middle" font-size="15" fill="#231815">答复是否办成</text><line x1="268" y1="124" x2="76" y2="124" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-26-a)"></line></svg><figcaption id="book-fig-26-desc"><strong>自助机怎样确认借还</strong>　借还机负责读书号、显示操作结果，后台负责核对馆规和保存借阅记录。断网时提示还无法确认。</figcaption></figure></section><noscript>
+			<ul>
+			<li id="desktop-windows"><a href="/zh/jisuanji/reading-companion/#book-ref-desktop-windows">Windows：语言、运行平台和界面分别选</a></li>
+			<li id="desktop-windows-title"><a href="/zh/jisuanji/reading-companion/#book-ref-desktop-windows-title">Windows：语言、运行平台和界面分别选</a></li></ul></noscript><noscript>
+			<ul>
+			<li id="desktop-macos-linux"><a href="/zh/jisuanji/reading-companion/#book-ref-desktop-macos-linux">macOS和Linux：本机框架与生态怎样认识</a></li>
+			<li id="desktop-macos-linux-title"><a href="/zh/jisuanji/reading-companion/#book-ref-desktop-macos-linux-title">macOS和Linux：本机框架与生态怎样认识</a></li></ul></noscript>
+			<section id="desktop-data" class="search-unit" data-title="本地文件、内部数据和同步，分别负责什么" data-context="卷六">
+			<h3 id="desktop-data-title">本地文件、内部数据和同步，分别负责什么</h3>
+			<p>借还机可以在本机留下一段巡检记录，便于馆员查设备情况。真正的借阅记录由后台保存。机器临时显示的结果、馆员能导出的巡检文件和借阅系统里的正式记录，要分别安排保存和清理。</p></section><noscript>
+			<ul>
+			<li id="desktop-delivery"><a href="/zh/jisuanji/reading-companion/#book-ref-desktop-delivery">打包、签名、更新与卸载，也在方案里</a></li>
+			<li id="desktop-delivery-title"><a href="/zh/jisuanji/reading-companion/#book-ref-desktop-delivery-title">打包、签名、更新与卸载，也在方案里</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-desktop-native">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。案例用于建立判断，真实程序、设备和产品需在目标条件验证。具体版本、型号、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://learn.microsoft.com/en-us/windows/apps/get-started/" target="_blank" rel="noopener noreferrer">Microsoft：WinUI入门</a>：WinUI与Windows App SDK，界面、绑定及开发分发路线。</li>
+			<li><a href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/overview/" target="_blank" rel="noopener noreferrer">Microsoft：WPF概览</a>：Windows界面、XAML与.NET，现代.NET实现和旧.NET Framework分别看。</li>
+			<li><a href="https://learn.microsoft.com/en-us/dotnet/core/introduction" target="_blank" rel="noopener noreferrer">Microsoft：.NET概览</a>：跨平台运行、语言和库；具体界面框架有自己的支持范围。</li>
+			<li><a href="https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/" target="_blank" rel="noopener noreferrer">Microsoft：C#资料入口</a>：语言与类型、工具、应用生态的分工。</li>
+			<li><a href="https://developer.apple.com/documentation/appkit" target="_blank" rel="noopener noreferrer">Apple：AppKit</a>：本次读取官方Markdown：macOS窗口、文档、交互与SwiftUI互操作。</li>
+			<li><a href="https://www.gtk.org/docs/" target="_blank" rel="noopener noreferrer">GTK：开发文档</a>：界面工具、语言绑定与平台安装，不把Linux生态简化成单一框架。</li>
+			<li><a href="https://www.electronjs.org/docs/latest/tutorial/application-distribution" target="_blank" rel="noopener noreferrer">Electron：应用打包</a>：运行依赖、打包与平台分发配套。</li>
+			<li><a href="https://v2.tauri.app/distribute/" target="_blank" rel="noopener noreferrer">Tauri：分发</a>：不同操作系统的产物、签名与分发配套。</li></ul></details>
+			<nav class="chapter-nav"><a href="#device-intro">← 上一篇</a><a href="#desktop-cross">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="desktop-cross" class="chapter" data-reader>
+			<p class="kicker">卷六　桌面软件、智能硬件与嵌入式</p>
+			<h2 id="desktop-cross-title">第二章 · Electron、Tauri、Qt怎样组成完整桌面方案</h2>
+			<p class="book-length" data-noindex="true">正文约 2 分钟</p>
+			<p class="deck">如果一批借还机用 Windows，另一批用别的系统，馆方可能想复用界面。先从两边都能扫码、都能看到明确的办理结果开始验证，再比较打包、更新和日后维护。</p><noscript>
+			<ul>
+			<li id="desktop-electron"><a href="/zh/jisuanji/reading-companion/#book-ref-desktop-electron">Electron：把Web界面和本机能力接在一起</a></li>
+			<li id="desktop-electron-title"><a href="/zh/jisuanji/reading-companion/#book-ref-desktop-electron-title">Electron：把Web界面和本机能力接在一起</a></li></ul></noscript><noscript>
+			<ul>
+			<li id="desktop-tauri"><a href="/zh/jisuanji/reading-companion/#book-ref-desktop-tauri">Tauri：系统WebView与受控本机部分</a></li>
+			<li id="desktop-tauri-title"><a href="/zh/jisuanji/reading-companion/#book-ref-desktop-tauri-title">Tauri：系统WebView与受控本机部分</a></li></ul></noscript><noscript>
+			<ul>
+			<li id="desktop-qt"><a href="/zh/jisuanji/reading-companion/#book-ref-desktop-qt">Qt：跨平台界面、系统模块与语言绑定</a></li>
+			<li id="desktop-qt-title"><a href="/zh/jisuanji/reading-companion/#book-ref-desktop-qt-title">Qt：跨平台界面、系统模块与语言绑定</a></li></ul></noscript>
+			<section id="desktop-stack-compare" class="search-unit" data-title="同一台借还机，怎样比较桌面方案？" data-context="卷六">
+			<h3 id="desktop-stack-compare-title">同一台借还机，怎样比较桌面方案？</h3>
+			<p>拿一台借还机测试三件事：扫码器能不能读书号，后台没答复时有没有明确提示，以及下一版能不能顺利装上。对照几套桌面方案时，用同样的设备、操作和需求比较开发与维护。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>代表组合</th><th>能复用什么</th><th>要承担什么</th></tr></thead><tbody>
+			<tr><td>Web界面＋Electron＋本地数据＋共享后台</td><td>Web知识、部分组件和规则。</td><td>运行组件、安全、本机连接、资源与各端分发。</td></tr>
+			<tr><td>Web界面＋Tauri本机部分＋本地数据＋共享后台</td><td>界面资产和部分系统组件。</td><td>Rust或插件、WebView差异、权限与各端交付。</td></tr>
+			<tr><td>Qt界面与模块＋相应语言＋本地数据＋共享后台</td><td>跨平台框架和部分业务。</td><td>绑定、工具、模块、许可、系统适配与交付。</td></tr>
+			<tr><td>系统原生界面＋相应平台语言工具＋共享后台</td><td>本机生态与旧资产。</td><td>各端界面、共同规则一致和独立维护。</td></tr></tbody></table></div></section><noscript>
+			<ul>
+			<li id="desktop-migrate"><a href="/zh/jisuanji/reading-companion/#book-ref-desktop-migrate">已有网站改桌面，先盘点能保留什么</a></li>
+			<li id="desktop-migrate-title"><a href="/zh/jisuanji/reading-companion/#book-ref-desktop-migrate-title">已有网站改桌面，先盘点能保留什么</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-desktop-cross">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。案例用于建立判断，真实程序、设备和产品需在目标条件验证。具体版本、型号、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://www.electronjs.org/docs/latest/tutorial/process-model" target="_blank" rel="noopener noreferrer">Electron：进程模型</a>：Chromium多进程、主进程与渲染进程的职责；结合Node.js等能力组织桌面应用。</li>
+			<li><a href="https://www.electronjs.org/docs/latest/tutorial/security" target="_blank" rel="noopener noreferrer">Electron：安全</a>：远程内容、本机能力、隔离与更新的责任边界。</li>
+			<li><a href="https://www.electronjs.org/docs/latest/tutorial/application-distribution" target="_blank" rel="noopener noreferrer">Electron：应用打包</a>：运行依赖、打包与平台分发配套。</li>
+			<li><a href="https://v2.tauri.app/concept/architecture/" target="_blank" rel="noopener noreferrer">Tauri：架构</a>：系统WebView与Rust等本机部分通过消息协作，具体支持按目标核对。</li>
+			<li><a href="https://v2.tauri.app/security/capabilities/" target="_blank" rel="noopener noreferrer">Tauri：能力与权限</a>：按窗口等配置能力，后台命令和资源边界需明确维护。</li>
+			<li><a href="https://v2.tauri.app/distribute/" target="_blank" rel="noopener noreferrer">Tauri：分发</a>：不同操作系统的产物、签名与分发配套。</li>
+			<li><a href="https://doc.qt.io/qt-6/qt-intro.html" target="_blank" rel="noopener noreferrer">Qt：介绍</a>：跨平台应用框架，Qt Quick、Widgets与不同开发语言绑定的关系。</li>
+			<li><a href="https://contribute.qt-project.org/" target="_blank" rel="noopener noreferrer">Qt项目：背景与贡献</a>：1991年开始开发、1995年首次公开发布；具体模块和许可需按采用版本核对。</li></ul></details>
+			<nav class="chapter-nav"><a href="#desktop-native">← 上一篇</a><a href="#desktop-automation">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="desktop-automation" class="chapter" data-reader>
+			<p class="kicker">卷六　桌面软件、智能硬件与嵌入式</p>
+			<h2 id="desktop-automation-title">第三章 · 脚本、浏览器扩展和自动化，怎样选择入口</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">馆员每天要整理借还机的巡检记录，并把异常的一台挑出来。与其让程序照着屏幕逐项点击，可以先看看能不能直接读取巡检文件或后台提供的数据。</p>
+			<section id="automation-route" class="search-unit" data-title="巡检记录可以从哪里读？" data-context="卷六">
+			<h3 id="automation-route-title">巡检记录可以从哪里读？</h3>
+			<p>馆员可以先问巡检数据存在哪里。能直接读文件或调用后台接口时，就能把输入、输出及异常写清楚。只有信息只能从屏幕取得时，才评估怎样操作现在的界面。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>办法</th><th>代表任务</th><th>主要边界</th></tr></thead><tbody>
+			<tr><td>现成导入导出或应用API</td><td>搬走记录、批量查询或受控修改。</td><td>身份、字段、版本与失败状态。</td></tr>
+			<tr><td>脚本与命令行</td><td>检查本机文件、转换和汇总。</td><td>路径、权限、输入与操作范围。</td></tr>
+			<tr><td><a href="/zh/jisuanji/technology-reference/#tech-webextensions" class="tech-link">浏览器扩展</a></td><td>取得当前网页允许的片段。</td><td>网站许可、内容脚本和浏览器API。</td></tr>
+			<tr><td>界面自动化</td><td>在缺少合适接口时操作现有程序。</td><td>界面变化、焦点、等待和重复执行。</td></tr></tbody></table></div></section><noscript>
+			<ul>
+			<li id="automation-scripts"><a href="/zh/jisuanji/reading-companion/#book-ref-automation-scripts">PowerShell与Python，各自借什么配套</a></li>
+			<li id="automation-scripts-title"><a href="/zh/jisuanji/reading-companion/#book-ref-automation-scripts-title">PowerShell与Python，各自借什么配套</a></li></ul></noscript><noscript>
+			<ul>
+			<li id="automation-extensions"><a href="/zh/jisuanji/reading-companion/#book-ref-automation-extensions">网页进入笔记：浏览器扩展多了什么能力</a></li>
+			<li id="automation-extensions-title"><a href="/zh/jisuanji/reading-companion/#book-ref-automation-extensions-title">网页进入笔记：浏览器扩展多了什么能力</a></li></ul></noscript>
+			<section id="automation-reliable" class="search-unit" data-title="把重复、失败和恢复放进操作顺序" data-context="卷六">
+			<h3 id="automation-reliable-title">把重复、失败和恢复放进操作顺序</h3>
+			<figure class="diagram">
+			<ol class="flow">
+			<li><strong>明确范围</strong>固定对象与权限</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>预览候选</strong>列出将发生的变化</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>小范围验证</strong>观察真实结果与失败</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>执行记录</strong>逐项保存状态</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>检查接续</strong>重试、恢复或交用户处理</li></ol><figcaption>这是可审查操作的通用组织方式，批量修改前先确认实际任务与授权。</figcaption></figure>
+			<p>界面自动化遇到弹窗、加载和焦点变化时，先确认观察到的状态再继续。缺少成功证据时标记结果未知，查询实际对象，避免重复提交。</p>
+			<p>文件操作遇到同名、只读或中断，按约定保留原件或恢复信息。修改和删除范围要能解释，日志也限制敏感内容。</p>
+			<p>AI可以帮助安排与编写工具，执行仍以实际结果为准。卷五的工具权限与评估，卷三的重试和恢复，继续适用于自动化。</p></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-desktop-automation">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。案例用于建立判断，真实程序、设备和产品需在目标条件验证。具体版本、型号、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://learn.microsoft.com/en-us/powershell/scripting/overview" target="_blank" rel="noopener noreferrer">Microsoft：PowerShell概览</a>：命令行、脚本语言与自动化配套；对象管道和平台支持。</li>
+			<li><a href="https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions" target="_blank" rel="noopener noreferrer">Mozilla：浏览器扩展</a>：WebExtensions及浏览器能力，跨浏览器适配条件。</li>
+			<li><a href="https://developer.chrome.com/docs/extensions/develop/concepts/declare-permissions" target="_blank" rel="noopener noreferrer">Chrome：声明扩展权限</a>：平台API、网站访问和可选权限按功能声明。</li>
+			<li><a href="https://www.electronjs.org/docs/latest/tutorial/security" target="_blank" rel="noopener noreferrer">Electron：安全</a>：远程内容、本机能力、隔离与更新的责任边界。</li>
+			<li><a href="https://v2.tauri.app/security/capabilities/" target="_blank" rel="noopener noreferrer">Tauri：能力与权限</a>：按窗口等配置能力，后台命令和资源边界需明确维护。</li></ul></details>
+			<nav class="chapter-nav"><a href="#desktop-cross">← 上一篇</a><a href="#equipment-core">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="equipment-core" class="chapter" data-reader data-title="第四章 · 一个温度记录仪里有哪些部件？">
+			<p class="kicker">卷六　桌面软件、智能硬件与嵌入式</p>
+			<h2 id="equipment-core-title">第四章 · 一个温度记录仪里有哪些部件？</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">古籍室要持续测温度和湿度。传感器负责取得读数，控制程序负责安排时间、保存记录和发送提醒。选部件前，先说明监测范围、要分辨的变化，以及读数在什么条件下才可信。</p>
+			<section id="equipment-sensing" class="search-unit" data-title="温度计显示的小数位越多，就测得越准吗？" data-context="卷六">
+			<h3 id="equipment-sensing-title">温度计显示的小数位越多，就测得越准吗？</h3>
+			<p>量程表示设备按规定条件能测的范围。分辨率说的是测量系统能分清多小的变化。误差则看读数和参考值相差多少，这些判断要结合说明书和实际安装条件。</p>
+			<p>举例说，在同一条件下参考温度是 25.00℃，一台设备显示 25.37℃，这次相差 0.37℃。后面两位小数说明屏幕这样显示。它能否分辨很小的变化，还得用相近的参考温度验证。</p>
+			<p>古籍室温度变了以后，传感器可能要过一会儿才反映出来，这和程序每隔几秒读一次是两件事。确定警报条件时，要同时核对器件的响应和程序的读取间隔。</p>
+			<figure class="diagram book-figure" id="book-fig-28"><svg viewbox="0 0 344 116" role="img" aria-labelledby="book-fig-28-title" aria-describedby="book-fig-28-desc" focusable="false"><title id="book-fig-28-title">参考温度和显示读数</title><line x1="28" y1="58" x2="316" y2="58" stroke="#231815"></line><circle cx="101" cy="58" r="5" fill="#231815"></circle><text x="101" y="31" text-anchor="middle" font-size="15" fill="#231815">参考 25.00℃</text><circle cx="246" cy="58" r="5" fill="#c2410c"></circle><text x="246" y="86" text-anchor="middle" font-size="15" fill="#231815">显示 25.37℃</text></svg><figcaption id="book-fig-28-desc"><strong>参考温度和显示读数</strong>　教学例子：参考温度 25.00℃，屏幕显示 25.37℃，这次读数相差 0.37℃。显示位数与能分辨的变化需要分别验证。</figcaption></figure></section>
+			<section id="equipment-chip-types" class="search-unit" data-title="处理核心、RAM、Flash和外设分别负责什么" data-context="卷六">
+			<h3 id="equipment-chip-types-title">处理核心、RAM、Flash和外设分别负责什么</h3>
+			<p>监测器里，处理核心执行检查和记录步骤，运行中的工作信息可以暂存于 RAM；Flash 等存储可以保留设备程序与一部分运行数据。传感器、按键和通信模块通过各自的接口接到芯片。</p></section><noscript>
+			<ul>
+			<li id="equipment-board-types"><a href="/zh/jisuanji/reading-companion/#book-ref-equipment-board-types">芯片、模块、开发板和计算板怎样区分</a></li>
+			<li id="equipment-board-types-title"><a href="/zh/jisuanji/reading-companion/#book-ref-equipment-board-types-title">芯片、模块、开发板和计算板怎样区分</a></li></ul></noscript><noscript>
+			<ul>
+			<li id="equipment-ecosystems"><a href="/zh/jisuanji/reading-companion/#book-ref-equipment-ecosystems">代表对象补齐以后再比较</a></li>
+			<li id="equipment-ecosystems-title"><a href="/zh/jisuanji/reading-companion/#book-ref-equipment-ecosystems-title">代表对象补齐以后再比较</a></li></ul></noscript>
+			<section class="quiz">
+			<h3>试着用自己的话解释</h3>
+			<details><summary>显示小数位很多，是否表示测量更准确？</summary>
+			<p>还要看精度、量程、响应、校准和整机安装条件。</p></details>
+			<details><summary>MCU和SoC一定互斥吗？</summary>
+			<p>描述角度不同，集成功能可能有交集，要看具体芯片。</p></details>
+			<details><summary>开发板跑通后，为什么还要判断产品条件？</summary>
+			<p>尺寸、供电、结构、可靠性、供货和维护可能与试验不同。</p></details></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-equipment-core">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。案例用于建立判断，真实程序、设备和产品需在目标条件验证。具体版本、型号、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://sensirion.com/products/catalog/SHT40" target="_blank" rel="noopener noreferrer">Sensirion：温湿度传感器资料示例</a>：测量范围、精度、响应与接口分别核对；示例不作为采购推荐。</li>
+			<li><a href="https://www.microchip.com/en-us/products/microcontrollers/8-bit-mcus" target="_blank" rel="noopener noreferrer">Microchip：微控制器概览示例</a>：MCU、外设、存储和工具组合的代表产品资料，参数按具体型号。</li>
+			<li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/" target="_blank" rel="noopener noreferrer">Espressif：ESP32与ESP-IDF</a>：芯片、开发板、工具链及固件分工；系列内具体能力各异。</li>
+			<li><a href="https://www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html" target="_blank" rel="noopener noreferrer">ST：STM32 MCU家族</a>：多种处理、存储、外设和功耗路线，不能用家族名代替型号。</li>
+			<li><a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html" target="_blank" rel="noopener noreferrer">Raspberry Pi：硬件系列</a>：计算板、Compute Module及Pico的差别；计算板与微控制器板分别认识。</li>
+			<li><a href="https://www.arduino.cc/en/about/" target="_blank" rel="noopener noreferrer">Arduino：平台介绍</a>：开放硬件软件生态、板卡和工具，区别于单一芯片型号。</li>
+			<li><a href="https://docs.arduino.cc/hardware/uno-rev3/" target="_blank" rel="noopener noreferrer">Arduino：UNO Rev3</a>：一块具体开发板及其芯片、端口和存储，代表实例不推导全部Arduino。</li>
+			<li><a href="https://docs.arduino.cc/hardware/motor-shield-rev3/" target="_blank" rel="noopener noreferrer">Arduino：电机驱动扩展板</a>：控制信号、驱动与实际执行器配套的例子，本书不提供接线步骤。</li>
+			<li><a href="https://docs.micropython.org/en/latest/reference/constrained.html" target="_blank" rel="noopener noreferrer">MicroPython：微控制器资源</a>：受限RAM、Flash和平台差异；文档为开发分支，实际部署应核对发布版。</li>
+			<li><a href="https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html" target="_blank" rel="noopener noreferrer">Espressif：硬件方案检查</a>：供电、复位、存储和外围配套条件；不能照搬到所有芯片。</li></ul></details>
+			<nav class="chapter-nav"><a href="#desktop-automation">← 上一篇</a><a href="#equipment-software">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="equipment-software" class="chapter" data-reader>
+			<p class="kicker">卷六　桌面软件、智能硬件与嵌入式</p>
+			<h2 id="equipment-software-title">第五章 · 设备上的程序怎样运行，怎样保留数据</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">古籍室监测器上电后，负责控制它的程序要按间隔读数并保存。断电重启时，还要知道上一次记到了哪里。这种随设备启动、控制设备工作的程序常叫固件。</p>
+			<p class="reading-prerequisites">相关基础：<a href="/zh/jisuanji/technology-reference/#tech-firmware">固件</a> · <a href="/zh/jisuanji/technology-reference/#tech-embedded-linux">嵌入式Linux</a> · <a href="/zh/jisuanji/technology-reference/#tech-micropython">MicroPython</a></p>
+			<section id="equipment-boot" class="search-unit" data-title="上电、启动与固件，把职责串起来" data-context="卷六">
+			<h3 id="equipment-boot-title">上电、启动与固件，把职责串起来</h3>
+			<figure class="diagram">
+			<ol class="flow">
+			<li><strong>上电与复位</strong>进入约定初始状态</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>启动流程</strong>选择并检查相应程序</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>设备程序</strong>采样、控制、存储与通信</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>状态接续</strong>处理暂停、异常与重开</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>维护</strong>版本、更新与恢复</li></ol><figcaption>不同设备有不同启动机制，固件、配置与用户数据各自需要清楚去向。</figcaption></figure>
+			<p>固件通常指与设备硬件密切配合的程序内容。启动加载部分、应用和设备数据可能分开存放，更新其中一部分时要考虑其他部分。</p>
+			<p>驱动把应用需要的操作接到具体器件接口。换<a href="/zh/jisuanji/technology-reference/#tech-sensor" class="tech-link">传感器</a>或主控后，读取规则、数据格式与时序可能变化，业务代码和硬件配套一起复验。</p>
+			<p>程序保存在非易失存储中，运行中的变量未必在断电后保留。明确哪些状态必须保存，何时写入以及中断时怎样恢复。</p></section>
+			<section id="equipment-runtime-options" class="search-unit" data-title="直接运行、实时系统和Linux，分别接手什么" data-context="卷六">
+			<h3 id="equipment-runtime-options-title">直接运行、实时系统和Linux，分别接手什么</h3>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>路线</th><th>可以省什么</th><th>要自己承担什么</th></tr></thead><tbody>
+			<tr><td>直接程序或裸机路线</td><td>很小任务可保持简单，配套较少。</td><td>循环、时序、中断和共享资源的组织。</td></tr>
+			<tr><td>RTOS</td><td>提供任务调度、同步和时间等机制。</td><td>优先级、资源、驱动和实时验证。</td></tr>
+			<tr><td>嵌入式Linux</td><td>复用较完整网络、文件、进程和应用生态。</td><td>系统、启动、存储、驱动、更新与资源。</td></tr></tbody></table></div>
+			<p>实时强调在相应时间约束内响应。用了RTOS后，任务执行时间、阻塞、优先级和硬件条件仍要验证；速度快与按时可预测是不同问题。</p>
+			<p>Linux系统既有内核，也有用户空间、驱动和应用。板卡支持配套把系统接到具体硬件，完整系统的资源与维护负担也随之进入。</p>
+			<p>这些路线可按设备分工：小控制芯片做采样和时序工作，计算板或后台做较重处理。是否拆分看任务收益和连接成本。</p></section><noscript>
+			<ul>
+			<li id="equipment-languages"><a href="/zh/jisuanji/reading-companion/#book-ref-equipment-languages">语言与运行实现放回系统组合</a></li>
+			<li id="equipment-languages-title"><a href="/zh/jisuanji/reading-companion/#book-ref-equipment-languages-title">语言与运行实现放回系统组合</a></li></ul></noscript>
+			<section id="equipment-records" class="search-unit" data-title="采样、时间与存储，也是一份数据模型" data-context="卷六">
+			<h3 id="equipment-records-title">采样、时间与存储，也是一份数据模型</h3>
+			<p>古籍室的一条记录可以写清哪台设备测的、是第几次、几点测的、数值多少。传感器读不出数值时写成未知或读取失败。馆员看到一段缺失后，能分辨是设备没测到，还是网络尚未把记录送回来。</p></section><noscript>
+			<ul>
+			<li id="equipment-software-verify"><a href="/zh/jisuanji/reading-companion/#book-ref-equipment-software-verify">验证程序，也验证目标设备条件</a></li>
+			<li id="equipment-software-verify-title"><a href="/zh/jisuanji/reading-companion/#book-ref-equipment-software-verify-title">验证程序，也验证目标设备条件</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-equipment-software">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。案例用于建立判断，真实程序、设备和产品需在目标条件验证。具体版本、型号、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/" target="_blank" rel="noopener noreferrer">Espressif：ESP32与ESP-IDF</a>：芯片、<a href="/zh/jisuanji/technology-reference/#tech-development-board" class="tech-link">开发板</a>、工具链及固件分工；系列内具体能力各异。</li>
+			<li><a href="https://docs.aws.amazon.com/freertos/latest/userguide/what-is-freertos.html" target="_blank" rel="noopener noreferrer">FreeRTOS：系统与内核介绍</a>：本次读取官方Markdown：微控制器实时系统及配套，具体生态与内核区分。</li>
+			<li><a href="https://docs.zephyrproject.org/latest/introduction/index.html" target="_blank" rel="noopener noreferrer">Zephyr：系统介绍</a>：受限设备系统与任务、驱动、网络、存储等配套的另一代表。</li>
+			<li><a href="https://www.kernel.org/category/about.html" target="_blank" rel="noopener noreferrer">Linux内核：背景</a>：内核与Unix关系，设备系统还需用户空间和板卡支持配套。</li>
+			<li><a href="https://docs.micropython.org/en/latest/reference/constrained.html" target="_blank" rel="noopener noreferrer">MicroPython：微控制器资源</a>：受限RAM、Flash和平台差异；文档为开发分支，实际部署应核对发布版。</li>
+			<li><a href="https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html" target="_blank" rel="noopener noreferrer">Espressif：硬件方案检查</a>：供电、复位、存储和外围配套条件；不能照搬到所有芯片。</li>
+			<li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html" target="_blank" rel="noopener noreferrer">Espressif：OTA更新</a>：接收、校验、切换与回退条件，不同分区断电风险不同。</li></ul></details>
+			<nav class="chapter-nav"><a href="#equipment-core">← 上一篇</a><a href="#equipment-connect">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="equipment-connect" class="chapter" data-reader>
+			<p class="kicker">卷六　桌面软件、智能硬件与嵌入式</p>
+			<h2 id="equipment-connect-title">第六章 · 设备怎样连接世界，按层次比较接口与网络</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">监测器读到了数值，接下来要分清三段：传感器怎样告诉控制芯片，设备怎样连到网络，后台怎样接收。馆员不总在房间里，离开现场能否查记录是选连接方式的条件。</p><noscript>
+			<ul>
+			<li id="equipment-inside-links"><a href="/zh/jisuanji/reading-companion/#book-ref-equipment-inside-links">I2C、SPI、UART，先看器件约定</a></li>
+			<li id="equipment-inside-links-title"><a href="/zh/jisuanji/reading-companion/#book-ref-equipment-inside-links-title">I2C、SPI、UART，先看器件约定</a></li></ul></noscript>
+			<section id="equipment-outside-links" class="search-unit" data-title="蓝牙、Wi-Fi与蜂窝，先看谁在附近" data-context="卷六">
+			<h3 id="equipment-outside-links-title">蓝牙、Wi-Fi与蜂窝，先看谁在附近</h3>
+			<p>如果馆员总在房间里，可以先试走到设备旁查看与导出。馆员要在办公室看，设备就得能连到后台或经常有人替它传送。两种路线都要试断网时的保存与之后的接续。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>路线</th><th>代表组合</th><th>主要代价</th></tr></thead><tbody>
+			<tr><td>本地记录、线缆取回</td><td>设备保存，电脑按接口导出。</td><td>现场操作、线材、驱动和设备入口。</td></tr>
+			<tr><td>BLE接手机</td><td>手机靠近读取，按需要再上传。</td><td>发现、许可、身份、断线与手机在场。</td></tr>
+			<tr><td><a href="/zh/jisuanji/technology-reference/#tech-wifi" class="tech-link">Wi-Fi</a>直接联网</td><td>设备接入局域网，再访问后台。</td><td>配网、凭据、网络与电量。</td></tr>
+			<tr><td><a href="/zh/jisuanji/technology-reference/#tech-cellular-iot" class="tech-link">蜂窝物联网</a></td><td>模块与运营商服务，接相应后台。</td><td>覆盖、制式、SIM、资费、功耗和适用要求。</td></tr></tbody></table></div></section><noscript>
+			<ul>
+			<li id="equipment-messages"><a href="/zh/jisuanji/reading-companion/#book-ref-equipment-messages">联网以后，用什么交接业务</a></li>
+			<li id="equipment-messages-title"><a href="/zh/jisuanji/reading-companion/#book-ref-equipment-messages-title">联网以后，用什么交接业务</a></li></ul></noscript>
+			<section id="equipment-identity" class="search-unit" data-title="设备身份、归属和网络安全怎样接起来" data-context="卷六">
+			<h3 id="equipment-identity-title">设备身份、归属和网络安全怎样接起来</h3>
+			<p>一台设备由谁持有、怎样首次绑定、借给别人或转让时怎样解除，需要业务流程。手机能连到设备，与有权读取云端历史分别判断。</p>
+			<p>设备凭据、通信保护与后台访问规则各有职责。限制每台设备能够发布或查询的范围，凭据丢失或设备转移时能更新和撤销。</p>
+			<p>把配网与业务账号分开，避免把Wi-Fi密码或高权限服务凭据暴露给不需要的一端。<a href="/zh/jisuanji/technology-reference/#tech-firmware" class="tech-link">固件</a>、本地接口和日志也在资料路径里。</p>
+			<p>断网先保留允许的记录，恢复后查询并补传。重复、缺口、时钟变化与写满都要可解释，别只显示一个“已连接”。</p></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-equipment-connect">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。案例用于建立判断，真实程序、设备和产品需在目标条件验证。具体版本、型号、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://docs.micropython.org/en/latest/library/machine.I2C.html" target="_blank" rel="noopener noreferrer">MicroPython：I2C接口</a>：两线协议、硬件软件实现及平台约束，供概念解释。</li>
+			<li><a href="https://docs.micropython.org/en/latest/library/machine.SPI.html" target="_blank" rel="noopener noreferrer">MicroPython：SPI接口</a>：同步串行、时钟和片选等职责，具体电气与速率按器件。</li>
+			<li><a href="https://docs.micropython.org/en/latest/library/machine.UART.html" target="_blank" rel="noopener noreferrer">MicroPython：UART接口</a>：异步串行通信与相应参数，支持按板卡核对。</li>
+			<li><a href="https://www.usb.org/usb-type-cr-cable-and-connector-specification" target="_blank" rel="noopener noreferrer">USB-IF：Type-C连接器</a>：连接器生态与相应规范，形状、数据能力和供电分别核对。</li>
+			<li><a href="https://www.usb.org/usb-charger-pd" target="_blank" rel="noopener noreferrer">USB-IF：USB Power Delivery</a>：供电协商、线材和设备条件，不能仅凭接口形状判断。</li>
+			<li><a href="https://www.bluetooth.com/learn-about-bluetooth/tech-overview/" target="_blank" rel="noopener noreferrer">Bluetooth SIG：技术概览</a>：Classic与LE、连接拓扑和不同用途，具体设备支持另核对。</li>
+			<li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/wifi-driver/index.html" target="_blank" rel="noopener noreferrer">Espressif：Wi-Fi驱动入口</a>：Wi-Fi设备接入与驱动配套，模式和能力以相应目标说明为准。</li>
+			<li><a href="https://www.nordicsemi.com/Products/nRF9160" target="_blank" rel="noopener noreferrer">Nordic：蜂窝物联网器件示例</a>：LTE-M、NB-IoT、SIM与更新的代表组合；本卡不推荐该型号，新设计按当前产品资料选。</li>
+			<li><a href="https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html" target="_blank" rel="noopener noreferrer">OASIS：MQTT 5.0标准</a>：2019年3月标准节点，发布订阅、消息传递与QoS；业务完成另行检查。</li>
+			<li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html" target="_blank" rel="noopener noreferrer">Espressif：OTA更新</a>：接收、校验、切换与回退条件，不同分区断电风险不同。</li></ul></details>
+			<nav class="chapter-nav"><a href="#equipment-software">← 上一篇</a><a href="#equipment-physical">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="equipment-physical" class="chapter" data-reader>
+			<p class="kicker">卷六　桌面软件、智能硬件与嵌入式</p>
+			<h2 id="equipment-physical-title">第七章 · 供电、外壳与环境，怎样改变技术选择</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">古籍室的监测器可能长时间放在同一位置。供电要撑得住持续运行，外壳也要让传感器能接触到想测的空气。量温度时，还要避开会自己发热的部件。</p>
+			<section id="equipment-power-cycle" class="search-unit" data-title="续航先看整机做了多久什么工作" data-context="卷六">
+			<h3 id="equipment-power-cycle-title">续航先看整机做了多久什么工作</h3>
+			<p>一次周期可能包括唤醒、测量、保存、连接、发送和休眠。显示、指示灯、<a href="/zh/jisuanji/technology-reference/#tech-sensor" class="tech-link">传感器</a>、通信与电源本身都有负担，平均能量来自完整周期。</p>
+			<p>芯片休眠数据只说明相应条件。实际续航还取决于外围、工作频率、电池可用容量和环境，拿目标设备持续测量再估算。</p>
+			<p>减少通信或集中上传可能节省部分工作，也会改变远程数据及时性。采样频率和上传频率可以分开选择。</p>
+			<p>持续供电减少更换电池工作，同时要考虑供电稳定、断电与用户安装条件。电池则增加充电、更换、寿命与相应保护责任。</p></section>
+			<section id="equipment-power-failure" class="search-unit" data-title="电源与程序一起面对异常" data-context="卷六">
+			<h3 id="equipment-power-failure-title">电源与程序一起面对异常</h3>
+			<p>设备发送或启动时的瞬时需求，可能与休眠状态差别很大。电源、板卡和线路需要满足相应条件，不能只比较平均功耗。</p>
+			<p>断电时如果正在写记录或更新程序，要有相应一致性和恢复策略。重开后检查有效版本与未完成状态，再继续工作。</p>
+			<p>低电量提示、停止非关键工作与保留必要数据，可以组成产品策略。具体电路、充电和电池保护按器件及产品做专业设计验证。</p>
+			<p>软件升级改变无线频率、唤醒或处理量后，也应重新检查供电和续航。硬件与程序不是两张互不影响的清单。</p></section><noscript>
+			<ul>
+			<li id="equipment-enclosure"><a href="/zh/jisuanji/reading-companion/#book-ref-equipment-enclosure">尺寸、散热、防护与测量位置一起看</a></li>
+			<li id="equipment-enclosure-title"><a href="/zh/jisuanji/reading-companion/#book-ref-equipment-enclosure-title">尺寸、散热、防护与测量位置一起看</a></li></ul></noscript>
+			<section id="equipment-tradeoffs" class="search-unit" data-title="用需求变化观察方案怎样改变" data-context="卷六">
+			<h3 id="equipment-tradeoffs-title">用需求变化观察方案怎样改变</h3>
+			<p>假设监测器每隔五分钟测一次。测量可以按这个间隔执行，上传则可以合成一批；一旦超出提醒条件，也要决定是否马上上报。改变读取或上传间隔以后，再看电池和提醒时间能不能满足馆方的要求。</p></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-equipment-physical">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。案例用于建立判断，真实程序、设备和产品需在目标条件验证。具体版本、型号、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/sleep_modes.html" target="_blank" rel="noopener noreferrer">Espressif：休眠模式</a>：运行、休眠、唤醒与通信状态的取舍。</li>
+			<li><a href="https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html" target="_blank" rel="noopener noreferrer">Espressif：硬件方案检查</a>：供电、复位、存储和外围配套条件；不能照搬到所有芯片。</li>
+			<li><a href="https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/pcb-layout-design.html" target="_blank" rel="noopener noreferrer">Espressif：PCB布局</a>：电路板、模块、天线和外壳影响，最终产品需验证。</li>
+			<li><a href="https://sensirion.com/products/catalog/SHT40" target="_blank" rel="noopener noreferrer">Sensirion：温湿度传感器资料示例</a>：测量范围、精度、响应与接口分别核对；示例不作为采购推荐。</li>
+			<li><a href="https://www.usb.org/usb-charger-pd" target="_blank" rel="noopener noreferrer">USB-IF：USB Power Delivery</a>：供电协商、线材和设备条件，不能仅凭接口形状判断。</li>
+			<li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/" target="_blank" rel="noopener noreferrer">Espressif：ESP32与ESP-IDF</a>：芯片、<a href="/zh/jisuanji/technology-reference/#tech-development-board" class="tech-link">开发板</a>、工具链及<a href="/zh/jisuanji/technology-reference/#tech-firmware" class="tech-link">固件</a>分工；系列内具体能力各异。</li></ul></details>
+			<nav class="chapter-nav"><a href="#equipment-connect">← 上一篇</a><a href="#equipment-product">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="equipment-product" class="chapter" data-reader>
+			<p class="kicker">卷六　桌面软件、智能硬件与嵌入式</p>
+			<h2 id="equipment-product-title">第八章 · 从原型到长期使用，还差哪些工作</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">开发板在桌上读出一次温度，只能说明这次试验跑通了。馆里真正用起来，还要看装进外壳、放到指定位置后能否长期测量，出了故障谁能发现和处理。</p>
+			<p class="reading-prerequisites">相关基础：<a href="/zh/jisuanji/technology-reference/#tech-development-board">开发板</a></p>
+			<section id="equipment-prototype" class="search-unit" data-title="原型要证明哪件事，先把范围说清" data-context="卷六">
+			<h3 id="equipment-prototype-title">原型要证明哪件事，先把范围说清</h3>
+			<p>先验证装到古籍室后的两个结果：读数对不对，断网时能否保留数据。桌面接线、外接电源和开发者手工重启只证明一次试验跑通，交给馆员以前要在安装位置再试。</p>
+			<figure class="diagram">
+			<ol class="flow">
+			<li><strong>任务原型</strong>验证测量、记录与取回</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>工程样机</strong>接好电路、结构和供电</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>小批验证</strong>观察一致性、测试与使用</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>产品交付</strong>身份、资料、生产与支持</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>长期维护</strong>升级、维修、供货和退出</li></ol><figcaption>阶段名称可因团队而异，关键是每一步取得了什么证据，还有什么未验证。</figcaption></figure></section><noscript>
+			<ul>
+			<li id="equipment-pcb-bom"><a href="/zh/jisuanji/reading-companion/#book-ref-equipment-pcb-bom">何时考虑定制电路板与物料清单</a></li>
+			<li id="equipment-pcb-bom-title"><a href="/zh/jisuanji/reading-companion/#book-ref-equipment-pcb-bom-title">何时考虑定制电路板与物料清单</a></li></ul></noscript><noscript>
+			<ul>
+			<li id="equipment-production"><a href="/zh/jisuanji/reading-companion/#book-ref-equipment-production">一致性、供货和适用要求，影响能否交付</a></li>
+			<li id="equipment-production-title"><a href="/zh/jisuanji/reading-companion/#book-ref-equipment-production-title">一致性、供货和适用要求，影响能否交付</a></li></ul></noscript><noscript>
+			<ul>
+			<li id="equipment-update"><a href="/zh/jisuanji/reading-companion/#book-ref-equipment-update">OTA：接收新包，只是更新的一部分</a></li>
+			<li id="equipment-update-title"><a href="/zh/jisuanji/reading-companion/#book-ref-equipment-update-title">OTA：接收新包，只是更新的一部分</a></li></ul></noscript>
+			<section id="equipment-lifecycle" class="search-unit" data-title="维修、服务依赖和停止运营，提前留出口" data-context="卷六">
+			<h3 id="equipment-lifecycle-title">维修、服务依赖和停止运营，提前留出口</h3>
+			<p>设备离开云服务后还能测量、显示、导出多少，应该明确。账号、网络、后台或订阅失效时，用户能否继续取得自己的数据？</p>
+			<p>维修要考虑可拆装、替换件、故障记录与费用；供应变化时，保留新旧硬件与程序的兼容和支持范围。</p>
+			<p>停止云服务或产品支持时，通知、导出、升级或本地使用安排都要能落实。设备仍在用户手中，维护承诺会影响长期价值。</p>
+			<p>比较自研、现成模块与购买成熟系统时，看完整开发、生产和维护责任。少造一部分并不等于少考虑它，但可能减少实际工作。</p></section>
+			<section id="pattern-device" class="pattern-card search-unit" data-title="设备长期使用：绑定、撤销、OTA、断网和退役" data-context="卷六 · 设备做法回看">
+<h3 id="pattern-device-title">14．设备：交付之后，还要能更新、恢复和退出</h3>
+			<p class="coach-start">联网或手机连接设备长期交付后，会遇到换账号、断网和升级失败。把控制权、用户数据与恢复一起设计。</p>
+
+<p>设备可能使用多年，手机、云服务和团队会变化。明确谁能控制、数据更新到何时、升级失败怎样恢复，以及停服后还能做什么。</p>
+<p>安排设备身份、绑定和撤销，定义离线保存与补传，显示最后测量或同步时间。升级核对来源和完整性，配置并验证失败恢复，包括底层双版本等机制的适用条件。</p>
+
+
+<p class="source-note">参考资料：<a href="https://csrc.nist.gov/pubs/ir/8259/a/final" target="_blank" rel="noopener noreferrer">NIST IoT 设备能力基线</a>、<a href="https://csrc.nist.gov/pubs/sp/800/193/final" target="_blank" rel="noopener noreferrer">固件韧性指导</a>、<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html" target="_blank" rel="noopener noreferrer">ESP-IDF OTA</a>。应用例子见<a href="/zh/jisuanji/reading-companion/#book-ref-hardware-failure-paths">联网设备异常分支</a>。</p>
+<details class="misconceptions"><summary>设备长期支持要安排什么？</summary>
+			<p>试断网、重复上传、换账号、转让和升级中断。设备本地复位与后台解除绑定分别核对，确认远端权限也按规则变化。</p>
+			<p>按实际设备设计升级、恢复、支持期限与导出或本地读取路径，再核对产品和地区条件。认证资料、器件供应和维修也属于交付计划。</p></details></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-equipment-product">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。案例用于建立判断，真实程序、设备和产品需在目标条件验证。具体版本、型号、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://docs.arduino.cc/hardware/uno-rev3/" target="_blank" rel="noopener noreferrer">Arduino：UNO Rev3</a>：一块具体开发板及其芯片、端口和存储，代表实例不推导全部<a href="/zh/jisuanji/technology-reference/#tech-arduino" class="tech-link">Arduino</a>。</li>
+			<li><a href="https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html" target="_blank" rel="noopener noreferrer">Espressif：硬件方案检查</a>：供电、复位、存储和外围配套条件；不能照搬到所有芯片。</li>
+			<li><a href="https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/pcb-layout-design.html" target="_blank" rel="noopener noreferrer">Espressif：PCB布局</a>：电路板、模块、天线和外壳影响，最终产品需验证。</li>
+			<li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html" target="_blank" rel="noopener noreferrer">Espressif：OTA更新</a>：接收、校验、切换与回退条件，不同分区断电风险不同。</li>
+			<li><a href="https://europa.eu/youreurope/business/product-rules-compliance/general-product-compliance/ce-marking/index_en.htm" target="_blank" rel="noopener noreferrer">欧盟：产品合规与CE标记</a>：仅为区域示例：按产品确定适用要求、责任和证据，不作全球统一认证清单。</li>
+			<li><a href="https://sensirion.com/products/catalog/SHT40" target="_blank" rel="noopener noreferrer">Sensirion：温湿度传感器资料示例</a>：测量范围、精度、响应与接口分别核对；示例不作为采购推荐。</li>
+			<li><a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html" target="_blank" rel="noopener noreferrer">Raspberry Pi：硬件系列</a>：计算板、Compute Module及Pico的差别；计算板与微控制器板分别认识。</li></ul></details>
+			<nav class="chapter-nav"><a href="#equipment-physical">← 上一篇</a><a href="#device-synthesis">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="device-synthesis" class="chapter" data-reader>
+			<p class="kicker">卷六　桌面软件、智能硬件与嵌入式</p>
+			<h2 id="device-synthesis-title">把软件与硬件放进同一份完整方案</h2>
+			<p class="book-length" data-noindex="true">正文约 2 分钟</p>
+			<p class="deck">借还机与古籍室监测可以共用部分后台，但故障时的处理不同。借还机要让读者知道这次有没有办成；监测设备则应设法在断网期间先把记录留在本机。</p>
+			<section id="device-full-plan" class="search-unit" data-title="三条链同时画，工具才有明确职责" data-context="卷六">
+			<h3 id="device-full-plan-title">三条链同时画，工具才有明确职责</h3>
+			<p>自助借还适合从「现场扫码、后台确认、重开仍查得到结果」来画分工。监测适合从「定时读数、本地留存、恢复后补传、馆员收到提示」来画分工。两条路线先分别跑通，再决定共用哪部分后台。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>链条</th><th>要说明什么</th></tr></thead><tbody>
+			<tr><td>用户与数据</td><td>入口、账号、权限、记录、导出与同步。</td></tr>
+			<tr><td>设备与动作</td><td>测量、处理、存储、连接、执行和失败状态。</td></tr>
+			<tr><td>交付与维护</td><td>构建、型号、供电、结构、更新、生产与退出。</td></tr></tbody></table></div></section><noscript>
+			<ul>
+			<li id="device-ai-questions"><a href="/zh/jisuanji/reading-companion/#book-ref-device-ai-questions">让AI把方案回答到可以判断</a></li>
+			<li id="device-ai-questions-title"><a href="/zh/jisuanji/reading-companion/#book-ref-device-ai-questions-title">让AI把方案回答到可以判断</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-device-synthesis">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。案例用于建立判断，真实程序、设备和产品需在目标条件验证。具体版本、型号、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://www.electronjs.org/docs/latest/tutorial/process-model" target="_blank" rel="noopener noreferrer">Electron：进程模型</a>：Chromium多进程、主进程与渲染进程的职责；结合<a href="/zh/jisuanji/technology-reference/#tech-nodejs" class="tech-link">Node.js</a>等能力组织桌面应用。</li>
+			<li><a href="https://v2.tauri.app/concept/architecture/" target="_blank" rel="noopener noreferrer">Tauri：架构</a>：系统WebView与<a href="/zh/jisuanji/technology-reference/#tech-rust" class="tech-link">Rust</a>等本机部分通过消息协作，具体支持按目标核对。</li>
+			<li><a href="https://doc.qt.io/qt-6/qt-intro.html" target="_blank" rel="noopener noreferrer">Qt：介绍</a>：跨平台应用框架，<a href="/zh/jisuanji/technology-reference/#tech-qt" class="tech-link">Qt</a> Quick、Widgets与不同开发语言绑定的关系。</li>
+			<li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/" target="_blank" rel="noopener noreferrer">Espressif：ESP32与ESP-IDF</a>：芯片、<a href="/zh/jisuanji/technology-reference/#tech-development-board" class="tech-link">开发板</a>、工具链及固件分工；系列内具体能力各异。</li>
+			<li><a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html" target="_blank" rel="noopener noreferrer">Raspberry Pi：硬件系列</a>：计算板、Compute Module及Pico的差别；计算板与微控制器板分别认识。</li>
+			<li><a href="https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/pcb-layout-design.html" target="_blank" rel="noopener noreferrer">Espressif：PCB布局</a>：电路板、模块、天线和外壳影响，最终产品需验证。</li>
+			<li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html" target="_blank" rel="noopener noreferrer">Espressif：OTA更新</a>：接收、校验、切换与回退条件，不同分区断电风险不同。</li>
+			<li><a href="https://europa.eu/youreurope/business/product-rules-compliance/general-product-compliance/ce-marking/index_en.htm" target="_blank" rel="noopener noreferrer">欧盟：产品合规与CE标记</a>：仅为区域示例：按产品确定适用要求、责任和证据，不作全球统一认证清单。</li></ul></details>
+			<nav class="chapter-nav"><a href="#equipment-product">← 上一篇</a><a href="#hardware-case">下一篇</a><a href="#top">本卷入口</a></nav>
+			<nav class="chapter-nav"><a href="/zh/jisuanji/computing-and-product-engineering/">继续卷七：计算基础与产品工程理念</a></nav></article>
+			<article id="hardware-case" class="chapter" data-reader data-title="实践三：古籍室的温湿度怎样测量、保存和上报？">
+<p class="kicker">实践三　硬件、设备程序、手机与后台怎样协作</p>
+<h2 id="hardware-title">实践三：古籍室的温湿度怎样测量、保存和上报？</h2>
+			<p class="book-length" data-noindex="true">正文约 7 分钟</p>
+			<p class="deck">馆员需要在办公室查看古籍室的温湿度。网络正常时能读到最新记录；网络恢复后，也要能查到断网那一段。这里用一次测量和一次补传来检查整套方案。</p>
+
+<section id="hardware-needs" class="search-unit" data-title="古籍室先要确定哪些监测目标？" data-context="联网硬件">
+<h3 id="hardware-needs-title">古籍室先要确定哪些监测目标？</h3>
+			<p>先跟馆员约定读数多久来一次、允许超出什么范围、由谁接提醒。为了发现设备停了，还要能知道最近一次收到记录是什么时候。断网期间保存多久，则根据能接受的中断时间来试。</p>
+
+
+
+</section>
+<section id="hardware-chain" class="search-unit" data-title="硬件完整链条：传感器、固件、通信与历史记录" data-context="联网硬件">
+<h3 id="hardware-chain-title">先画职责，再挑具体器件</h3>
+			<p>传感器读环境，控制芯片决定什么时候读取，存储留下记录，通信把记录传给馆里，供电要支持这些工作。显示几位小数，只是呈现方式的一部分。</p>
+
+
+
+
+<figure class="diagram book-figure" id="book-fig-27"><svg viewbox="0 0 344 270" role="img" aria-labelledby="book-fig-27-title" aria-describedby="book-fig-27-desc" focusable="false"><title id="book-fig-27-title">古籍室监测器怎样留下读数</title><defs><marker id="book-fig-27-a" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"></path></marker></defs><rect x="26" y="4" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="31.5" text-anchor="middle" font-size="15" fill="#231815">传感器测温湿度</text><line x1="172" y1="50" x2="172" y2="70" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-27-a)"></line><rect x="26" y="74" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="101.5" text-anchor="middle" font-size="15" fill="#231815">主控按时读数</text><line x1="172" y1="120" x2="172" y2="140" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-27-a)"></line><rect x="26" y="144" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="171.5" text-anchor="middle" font-size="15" fill="#231815">先在本机保留</text><line x1="172" y1="190" x2="172" y2="210" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-27-a)"></line><rect x="26" y="214" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="241.5" text-anchor="middle" font-size="15" fill="#231815">联网后发给馆里</text></svg><figcaption id="book-fig-27-desc"><strong>古籍室监测器怎样留下读数</strong>　古籍室的设备先测量并留存读数，联网后再把尚未确认的记录补传。馆员需要分清待补传与没测到。</figcaption></figure></section>
+<noscript>
+			<ul>
+			<li id="hardware-brain"><a href="/zh/jisuanji/reading-companion/#book-ref-hardware-brain">ESP32、STM32、树莓派：芯片和板卡分别是什么</a></li>
+			<li id="hardware-brain-title"><a href="/zh/jisuanji/reading-companion/#book-ref-hardware-brain-title">ESP32、STM32、树莓派：芯片和板卡分别是什么</a></li></ul></noscript>
+<noscript>
+			<ul>
+			<li id="hardware-firmware"><a href="/zh/jisuanji/reading-companion/#book-ref-hardware-firmware">固件、Arduino、MicroPython、SDK、RTOS 与 Linux 怎样分层</a></li>
+			<li id="hardware-firmware-title"><a href="/zh/jisuanji/reading-companion/#book-ref-hardware-firmware-title">固件、Arduino、MicroPython、SDK、RTOS 与 Linux 怎样分层</a></li></ul></noscript>
+<section id="hardware-connect" class="search-unit" data-title="蓝牙、Wi-Fi、HTTP、MQTT 不能放在同一层比较" data-context="设备连接">
+<h3 id="hardware-connect-title">把设备内、无线和网络消息分层认识</h3>
+			<p class="coach-start">连接分三层：传感器与芯片交换信息，看 I²C、SPI、UART 等器件间约定；设备连接手机或网络，看蓝牙、Wi-Fi 等；网络上怎样交换数据，再看 HTTP、MQTT 等协议。</p>
+
+<p>BLE 是低功耗蓝牙，可连接附近手机；Wi-Fi 可把合适的设备接入对应网络。MQTT 则规定消息怎样发布和订阅：设备发布温度，接收方登记订阅，由中介服务转发。无线连接与消息协议分别选择。</p>
+<div class="table-wrap">
+			<table><caption>三条路线的远程能力不同。增加远程查看这一需求，会改变必须承担的工作。</caption><thead>
+			<tr><th>路线</th><th>数据怎样取回</th><th>主要取舍</th></tr></thead><tbody>
+<tr><td>A．本地记录</td><td>通过合适的本地连接或存储方式读取。</td><td>可少依赖网络和后台；远处不能自然获得最新数据，需要设计读取流程。</td></tr>
+<tr><td>B．通过手机读取</td><td>设备经 BLE 等方式把数据交给手机，手机按需展示或上传。</td><td>手机可承担部分界面与联网工作；需验证距离、连接、权限和手机是否在场。</td></tr>
+<tr><td>C．设备直接联网</td><td>设备通过 Wi-Fi 等网络向后台发送记录。</td><td>可支持远程查看；需处理配网、断网、认证、费用、功耗和后台维护。</td></tr>
+</tbody></table></div>
+
+<p>用小程序连接设备时，核对宿主提供的接口与设备能力；需要持续后台连接时，再核对手机 App 的系统条件。设备连接和软件入口需要一起决定。</p>
+<details class="misconceptions"><summary>怎样理解续航算式？</summary>
+			<p>手机中转要看手机是否在场；直接联网也会遇到失败。设备可以先存后传、批量补传，并分别记录测量时间与后台接收时间。</p></details></section>
+<noscript>
+			<ul>
+			<li id="hardware-power"><a href="/zh/jisuanji/reading-companion/#book-ref-hardware-power">续航：为什么不能拿芯片休眠电流算整机</a></li>
+			<li id="hardware-power-title"><a href="/zh/jisuanji/reading-companion/#book-ref-hardware-power-title">续航：为什么不能拿芯片休眠电流算整机</a></li></ul></noscript>
+<section id="hardware-storage" class="search-unit" data-title="断网、时间、身份与设备数据归属" data-context="联网硬件">
+<h3 id="hardware-storage-title">数据记录要对“没有网络”作出回答</h3>
+			<p>断网时，设备把时间、读数和记录编号先留在本机。恢复连接后，设备把尚未确认的记录分批补传，后台按编号核对，已经收到的那条只记一次。</p>
+			<p>馆员看曲线时，应能分清一段读数正在补传，还是设备根本没测到。给记录保留采集时间，迟到的数据也能放回正确的位置。</p>
+
+
+
+
+<details class="misconceptions"><summary>记录重复与控制权怎样处理？</summary>
+			<p>发送失败后，设备可能不知道后台是否收到。给记录设置可识别的标记，让重传时正确处理重复，这样一次测量仍对应正确的历史记录。</p>
+			<p>发现附近设备后，还要按规则绑定、认证、解绑和转让。安排凭据撤销，检查旧用户是否还能访问新用户数据，明确控制权怎样变化。</p>
+			<p>原型阶段先标出尚未解决的假设，判断哪些会影响正式使用，再按阶段完善。</p></details>
+			<details class="quiz"><summary>用一次断网检查馆内监测</summary>
+<p>先在断网前写下一次读数编号，再断网并等待几次采集。恢复以后，对照本机记录和后台收到的编号，核对这段是否补齐、有无重复，以及缺失的读数是否标为未知。</p></details></section>
+<section id="hardware-product" class="search-unit" data-title="开发板演示之后：打样、生产、OTA、维修与服务退出" data-context="原型与产品">
+<h3 id="hardware-product-title">从“演示成功”到“能够长期交付”</h3>
+			<p class="coach-start">开发板验证测量、通信和程序后，定制电路板再围绕尺寸、连接、供电与生产设计。接着检查批量一致性、升级和维修，逐步走向可长期交付的产品。</p>
+
+<div class="table-wrap">
+			<table><thead>
+			<tr><th>阶段</th><th>需要回答的问题</th><th>与写网页不同的地方</th></tr></thead><tbody>
+<tr><td>原型验证</td><td>关键能力能否配合，最不确定的条件是什么？</td><td>要接触真实器件与环境，不只验证屏幕结果。</td></tr>
+<tr><td>打样与结构</td><td>定制板、供电、外壳、传感位置和连接是否合适？</td><td>尺寸、供电或结构改动可能需要重新制作，预留时间再验证。</td></tr>
+<tr><td>小批测试与生产</td><td>怎样检查每台设备，器件变动后结果是否一致？</td><td>存在组装、测试、良率、供应和物料差异。</td></tr>
+<tr><td>交付与规则</td><td>目标地区和产品类别需要满足哪些发布与认证条件？</td><td>需要按实际产品核对官方要求，模块资料不能直接代替整机判断。</td></tr>
+<tr><td>使用与维护</td><td>程序怎样升级，故障怎样恢复，设备怎样维修和退出服务？</td><td>用户设备可能在远处，需兼顾旧版本与实际可更新条件。</td></tr>
+</tbody></table></div>
+<p><a href="/zh/jisuanji/reading-companion/#term-ota">OTA</a> 是通过通信连接升级固件。需要核对升级来源与内容完整性，处理失败，安排回到可运行版本，并实际测试升级中断。</p>
+
+
+<details class="misconceptions"><summary>长期费用与停服怎样安排？</summary>
+			<p>BOM 是器件与材料清单。完整费用还包括打样、结构、测试、组装、损耗、认证、物流、云服务和售后；原型、小批和较大批量分别估算。</p>
+			<p>预先约定云服务停止后怎样取回数据、解除绑定，以及哪些本地功能继续可用。纯本地路线也要管理导出、存储失效与软件兼容，把长期支持写进方案。</p></details>
+			<p class="small muted related-reading">相关说明：<a href="/zh/jisuanji/reading-companion/#term-bom">物料清单 BOM</a></p></section>
+<section id="hardware-decision" class="search-unit" data-title="硬件方案判断：什么时候选本地、手机中转或直连" data-context="联网硬件">
+<h3 id="hardware-decision-title">把整套方案说清楚，才算作出选择</h3>
+			<p>先试成品能否连续记录、导出数据并在超出范围时提醒。若无法接入馆内服务，再用原型实际测量、断网、恢复和补传各走一遍。把日后换电池、核对读数和响应告警的人都写进方案。</p>
+
+
+
+
+</section>
+<noscript>
+			<ul>
+			<li id="hardware-failure-paths"><a href="/zh/jisuanji/reading-companion/#book-ref-hardware-failure-paths">设备异常：数据过期、重复上传、转让与升级中断</a></li>
+			<li id="hardware-failure-paths-title"><a href="/zh/jisuanji/reading-companion/#book-ref-hardware-failure-paths-title">设备异常：数据过期、重复上传、转让与升级中断</a></li></ul></noscript>
+<div class="quiz"><strong>现在试着回答</strong>
+<details><summary>1．为什么“ESP32、Arduino、MicroPython、MQTT”不能作为同一排选项？</summary>
+			<p>这些名称分别属于芯片系列、开发生态、运行环境和消息协议。把它们放回职责链，可以看到哪些需要配合。</p></details>
+<details><summary>2．为什么手机不在场，会改变蓝牙中转方案的能力？</summary>
+			<p>手机作为中转时，离场就改变了上传条件；设备可继续本地记录，远程看到新数据的时间则随之变化。</p></details>
+<details><summary>3．为何芯片休眠电流不能直接算出产品续航？</summary>
+			<p>整机还有其他器件、无线、测量、显示和电源损耗，各状态所占时间也不同。用合适的整机测量与使用条件来估计续航。</p></details></div>
+<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-hardware-case">查本章的原例、技术对照和细节</a></p><aside class="book-judgment">
+			<h3>走到这里，可以先怎么做？</h3>
+			<p>古籍室可以先比较能连续记录、导出和提醒的成品。若成品接不上馆里已有系统，才值得试做原型。先拿参考温度核对读数，再试断网时能否继续记录、恢复后能否补传。</p>
+			<p>同一所图书馆用过网页报名、手机借书，也用设备记录古籍室的温湿度。下一卷回看它们共同用到的处理器、存储、网络和界面反馈。 <a href="/zh/jisuanji/computing-and-product-engineering/#foundations-intro">继续读卷七</a></p></aside>
+			<details class="sources"><summary>本章来源与教学案例边界</summary>
+			<p>新增资料核验：2026-11-16。需求、路线比较、算式假设与产品检查问题为本书教学组织；未购买器件、接线或实测续航，不承诺具体产品参数。认证仅说明核对方向，不提供跨地区的通用合格清单。</p>
+			<ol>
+<li>器件与运行位置：<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html" target="_blank" rel="noopener noreferrer">ESP32 与 ESP-IDF</a>；<a href="https://www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html" target="_blank" rel="noopener noreferrer">STM32 系列</a>；<a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html" target="_blank" rel="noopener noreferrer">树莓派电脑与 Pico 的类别区别</a>。</li>
+<li>开发生态与设备系统：<a href="https://www.arduino.cc/en/about" target="_blank" rel="noopener noreferrer">Arduino 官方介绍</a>；<a href="https://docs.micropython.org/en/latest/esp32/general.html" target="_blank" rel="noopener noreferrer">MicroPython 与 ESP32 板卡差异</a>；<a href="https://docs.zephyrproject.org/latest/introduction/index.html" target="_blank" rel="noopener noreferrer">Zephyr 嵌入式系统介绍</a>。</li>
+<li>测量器件示例：<a href="https://sensirion.com/products/catalog/SHT40" target="_blank" rel="noopener noreferrer">Sensirion 温湿度传感器</a>。本书没有指定采购此型号，也没有把器件指标当成整机实测。</li>
+<li>通信分层：<a href="https://www.bluetooth.com/learn-about-bluetooth/tech-overview/" target="_blank" rel="noopener noreferrer">Bluetooth SIG 技术概览</a>；<a href="https://mqtt.org/" target="_blank" rel="noopener noreferrer">MQTT 协议与消息架构</a>。</li>
+<li>节能与更新：<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/sleep_modes.html" target="_blank" rel="noopener noreferrer">ESP-IDF 睡眠模式</a>；<a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html" target="_blank" rel="noopener noreferrer">OTA 更新与恢复机制</a>。</li>
+<li>地区规则核对入口示例：<a href="https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red_en" target="_blank" rel="noopener noreferrer">欧盟无线电设备规则官方入口</a>。是否适用、怎样证明符合，必须结合实际产品与销售地区重新核对。</li>
+</ol></details>
+<nav class="chapter-nav" aria-label="相关专题与案例"><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#platform-choice">专题案例 · 平台选择</a><a href="/zh/jisuanji/computing-and-product-engineering/#linear-case">专题案例 · Linear 设计</a><a href="#top">本页入口</a></nav>
+<nav class="chapter-nav"><a href="#device-synthesis">← 上一篇</a><a href="/zh/jisuanji/#catalog">全书目录</a><a href="#top">本卷入口</a><a href="/zh/jisuanji/computing-and-product-engineering/">继续读卷七 · 计算基础与产品工程</a></nav></article></div>
+
+<book-slot name="footer"></book-slot>

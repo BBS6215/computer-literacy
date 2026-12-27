@@ -1,0 +1,435 @@
+<book-slot name="reading-controls"></book-slot>
+
+<book-slot name="search"></book-slot>
+
+<header id="top">
+			<p class="eyebrow">卷二 在线阅读</p>
+			<h1>程序与数据</h1>
+			<p class="lead">沿图书馆活动的报名名单，看看计算机怎样照规则办事，怎样整理、保存和找回信息。</p>
+			<nav class="chapter-route" aria-label="卷二阅读顺序"><a href="#program-intro">导读与时间线</a><a href="#program-language">1 语言与运行</a><a href="#program-algorithms">2 算法与结构</a><a href="#program-storage">3 存储与查询</a><a href="#program-datawork">4 数据处理</a><a href="#program-synthesis">综合串联</a></nav>
+			<p class="small muted">手机上查看较宽的表格或示例时，可以左右滑动对应区域。</p></header>
+
+<div class="reading">
+			<article id="program-intro" class="chapter" data-reader data-title="程序和数据是什么？">
+			<p class="kicker">卷二　程序与数据</p>
+			<h2 id="program-intro-title">程序和数据是什么？</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">上一卷的读者在网上报名参加周六的读书会。假如你是负责整理名单的馆员，打开表格发现两行都写着「陈敏」，活动日期一行写「周六」，另一行留空。你得弄清是同一位读者填了两遍，还是两位同名读者各报了一次；还得知道「周六」是哪一天。</p>
+			<p>软件整理名单也要作这些判断。姓名、日期和报名结果属于数据，也就是软件要处理的信息。程序照你规定的步骤接收、检查、保存和查找这些信息。</p>
+			<section id="program-history" class="search-unit" data-title="程序与数据的领域时间线" data-context="卷二">
+			<h3 id="program-history-title">程序与数据的领域时间线</h3>
+			<p>早期的程序已经要处理科学计算、商业记录等不同工作，语言便有了各自擅长的方向。等到很多相关记录需要放在一起查询时，关系模型提供了一种按表和关系组织数据的方法。后来，SQL 这类语言让程序能向数据库提出查询要求。</p>
+			<p class="related-reading"><a href="/zh/jisuanji/#history-c-development">C 语言的发展</a>　<a href="/zh/jisuanji/#event-11">关系模型论文</a>　<a href="/zh/jisuanji/#history-sql-sequel">SQL 的研究来路</a></p>
+			<details class="extend"><summary>查看本领域的时间线</summary>
+			<p>读这些年份时，看它标的是研究、命名还是可用版本。较新的语言与数据方式，通常补上某些能力，同时保留其他路线。</p>
+			<div class="table-wrap">
+			<table><caption>本表补充程序与数据领域，不改动总览已有事件。技术细节与出处可从本卷及档案回看。</caption><thead>
+			<tr><th>节点</th><th>发生了什么</th><th>留下什么位置</th></tr></thead><tbody>
+			<tr><td>1957／1959／1960</td><td>Fortran发布；COBOL形成设计计划；Lisp原始论文发表。</td><td>科学计算、商业数据和符号处理很早就推动了不同表达方式。</td></tr>
+			<tr><td>1969—1973</td><td><a href="/zh/jisuanji/technology-reference/#tech-c" class="tech-link">C</a> 与 Unix 的早期发展并行，1972年是重要发展期。</td><td>让系统程序能用较高层的语言表达。</td></tr>
+			<tr><td>1970</td><td>Codd 发表关系<a href="/zh/jisuanji/technology-reference/#tech-data-model" class="tech-link">数据模型</a>论文。</td><td>让数据关系与实际存放路径分开思考，后续产品逐渐实现。</td></tr>
+			<tr><td>1970年代</td><td>SEQUEL/<a href="/zh/jisuanji/technology-reference/#tech-sql" class="tech-link">SQL</a> 在相关数据库研究中发展。</td><td>用查询要求表达需要的数据。</td></tr>
+			<tr><td>1979／1983／1985</td><td>C with Classes 开始；<a href="/zh/jisuanji/technology-reference/#tech-cpp" class="tech-link">C++</a> 名称使用；商业实现发布。</td><td>在系统编程中扩展组织复杂程序的办法，C 与 C++继续并存。</td></tr>
+			<tr><td>1991年2月</td><td><a href="/zh/jisuanji/technology-reference/#tech-python" class="tech-link">Python</a> 首次公开。</td><td>为通用程序、工具与数据处理提供另一套表达和配套。</td></tr>
+			<tr><td>1995／1996</td><td><a href="/zh/jisuanji/technology-reference/#tech-java" class="tech-link">Java</a> 公开 alpha 与 JDK 1.0 发布是不同节点。</td><td>语言与运行平台配合，围绕可移植执行和库发展。</td></tr>
+			<tr><td>2005</td><td>RFC 4180 记录已有的 <a href="/zh/jisuanji/technology-reference/#tech-csv" class="tech-link">CSV</a> 常见用法。</td><td>这是文档化节点，CSV 的使用更早。</td></tr>
+			<tr><td>2008／2009</td><td><a href="/zh/jisuanji/technology-reference/#tech-pandas" class="tech-link">pandas</a> 开始开发、随后开源；<a href="/zh/jisuanji/technology-reference/#tech-go" class="tech-link">Go</a> 在2009年11月开源。</td><td>表格处理库与系统语言是不同层次，各解决相应问题。</td></tr>
+			<tr><td>2015年5月</td><td><a href="/zh/jisuanji/technology-reference/#tech-rust" class="tech-link">Rust</a> 1.0 发布。</td><td>稳定版本节点，继续探索性能控制与内存安全的组合。</td></tr>
+			<tr><td>2017</td><td>RFC 8259 发布。</td><td>整理 <a href="/zh/jisuanji/technology-reference/#tech-json" class="tech-link">JSON</a> 交换规则，JSON 的使用并非从这一年才开始。</td></tr></tbody></table></div></details></section>
+			<p class="reading-prerequisites">相关基础：<a href="/zh/jisuanji/web-apps-and-tech-choices/#intro">一次网上保存经过哪些部分</a></p>
+			<section id="pd-story" class="search-unit" data-title="一张报名表，怎样变成能查回的记录？" data-context="卷二">
+			<h3 id="pd-story-title">一张报名表，怎样变成能查回的记录？</h3>
+			<p>假设我们找到了原来的报名记录。陈敏当时登录后选中周六读书会，再按下提交。页面把活动交给后台，后台找到她的读者编号和活动编号，按规则处理，再留下带编号的报名记录。</p>
+			<p>陈敏过几天回来查，系统按读者编号和活动编号找回这条记录。姓名是给人看的，两个活跃账号可能显示相同的姓名，系统需要用各自的编号区分。</p>
+			<figure class="diagram">
+			<ol class="flow">
+			<li><strong>接收</strong>取得文字和账号信息</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>检查</strong>格式、归属与必要内容</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>组织</strong>给信息安排类型和结构</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>保存</strong>写入合适的存储</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>使用</strong>查询、排序、导出</li></ol><figcaption>这条链说明职责。哪段在浏览器、手机、设备或后台执行，要结合产品安排。</figcaption></figure></section>
+			<section id="pd-minimum" class="search-unit" data-title="先分清临时记住、长期保存和运行位置" data-context="卷二">
+			<h3 id="pd-minimum-title">先分清临时记住、长期保存和运行位置</h3>
+			<p>陈敏选中的活动可以暂时留在浏览器，拿来显示和提交。网页关闭以后还要查报名结果，系统就需要把已经办理的记录写入可以长期保留的地方，例如后台使用的数据库。</p>
+			<p>处理器按指令做事，内存暂放正在用的信息，存储留下以后还能取出的记录。浏览器和后台各有运行的位置。这卷先看它们怎样配合，卷七再解释设备本身。</p></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-program-intro">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据、核验日期与判断范围</summary>
+			<p>直接依据核验：2026-11-17。历史节点区分研究、公开与发布；概念不强行指定唯一诞生年。 下列资料支持对应事实；产品例子、比较顺序及采用建议为本书教学分析。</p>
+			<ul>
+			<li><a href="https://www.ibm.com/history/fortran" target="_blank" rel="noopener noreferrer">IBM：Fortran历史</a>：1957年面向科学计算的Fortran发布，属于早期高层语言代表。</li>
+			<li><a href="https://www.computerhistory.org/tdih/may/28/" target="_blank" rel="noopener noreferrer">Computer History Museum：COBOL设计委员会</a>：1959年组织委员会设计面向商业用途的语言，属于设计与研究节点。</li>
+			<li><a href="https://www-formal.stanford.edu/jmc/recursive.html" target="_blank" rel="noopener noreferrer">McCarthy：Lisp原始论文</a>：论文发表于1960年4月，讨论符号表达与计算，是论文节点而非首次想法日期。</li>
+			<li><a href="https://cm-bell-labs.github.io/who/dmr/chist.html" target="_blank" rel="noopener noreferrer">Ritchie：The Development of the C Language</a>：C在1969—1973年间形成，1972年是重要发展期；与Unix并行演进。</li>
+			<li><a href="https://www.ibm.com/history/relational-database" target="_blank" rel="noopener noreferrer">IBM：关系数据库历史</a>：Codd于1970年发表关系模型论文；理论与后续产品不同。</li>
+			<li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/History-of-SQL.html" target="_blank" rel="noopener noreferrer">Oracle：SQL历史</a>：SEQUEL与SQL的研究演进，避免混作数据库品牌。</li>
+			<li><a href="https://www.stroustrup.com/bs_faq.html" target="_blank" rel="noopener noreferrer">Stroustrup：C++历史与设计问答</a>：1979年开始C with Classes，1983年使用C++名称，1985年商业实现；多种编程思路。</li>
+			<li><a href="https://docs.python.org/3/faq/general.html" target="_blank" rel="noopener noreferrer">Python：通用问答与历史</a>：1989年开始尝试、1991年2月公开；通用语言与多种编程思路。</li>
+			<li><a href="https://ops.java/releases/" target="_blank" rel="noopener noreferrer">Java项目：JDK发布记录</a>：1995-05-23公开alpha与1996-01-23的1.0分开记。</li>
+			<li><a href="https://go.dev/blog/6years" target="_blank" rel="noopener noreferrer">Go：六周年回顾</a>：2009年11月10日作为开源项目发布。</li>
+			<li><a href="https://blog.rust-lang.org/2015/05/15/Rust-1.0/" target="_blank" rel="noopener noreferrer">Rust：1.0发布公告</a>：2015年5月15日1.0，指稳定发布节点。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc4180.html" target="_blank" rel="noopener noreferrer">RFC 4180：CSV常见格式</a>：2005年记录已有用法，信息性RFC；引号、逗号与换行。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc8259.html" target="_blank" rel="noopener noreferrer">RFC 8259：JSON</a>：2017年标准文档，独立于语言的数据交换格式。</li>
+			<li><a href="https://pandas.pydata.org/about/index.html" target="_blank" rel="noopener noreferrer">pandas：项目介绍与历史</a>：2008年起开发，2009年开源。</li></ul></details>
+			<nav class="chapter-nav"><a href="/zh/jisuanji/web-apps-and-tech-choices/#web-three-layers">← 首卷三层选择</a><a href="#program-language">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="program-language" class="chapter" data-reader data-title="第一章 · 你写的规则，计算机怎样执行？">
+			<p class="kicker">卷二　程序与数据</p>
+			<h2 id="program-language-title">第一章 · 你写的规则，计算机怎样执行？</h2>
+			<p class="book-length" data-noindex="true">正文约 6 分钟</p>
+			<p class="deck">假如读者在报名页漏选了活动。你希望他看见一句提示，补齐后再提交。开发者可以用编程语言写下这条规则，随后交给相应的工具，让计算机照着执行。</p>
+			<section id="pd-code" class="search-unit" data-title="一张报名表的规则，怎样写进程序？" data-context="卷二">
+			<h3 id="pd-code-title">一张报名表的规则，怎样写进程序？</h3>
+			<p>先用人能看懂的话写规则：没有选活动就提示补选；选好了就检查活动是不是仍开放；满足条件才继续办理。每个选择后面要接着一条明确的操作。</p>
+			<p>程序里可以先把读者选的活动编号放在一个有名字的位置里，这叫变量。用条件判断决定是否继续。如果要一条条检查旧名单，可以反复执行同一套步骤，这叫循环。一组经常一起执行的步骤也能取个名字，别处需要时直接使用，这叫函数。</p>
+			<p class="related-reading"><a href="/zh/jisuanji/reading-companion/#book-final-source-pd-code">换用「周末整理照片」这条笔记再看一次</a></p>
+
+
+</section>
+			<section id="pd-execution" class="search-unit" data-title="代码交给谁，才能真正运行？" data-context="卷二">
+			<h3 id="pd-execution-title">代码交给谁，才能真正运行？</h3>
+			<p>源码写完以后，要有人把它交给计算机执行。有的工具先把代码转换成另一种形式，这一步叫<a href="/zh/jisuanji/technology-reference/#tech-compilation" class="tech-link">编译</a>。转换后的结果可以是机器能执行的程序，也可以是一份还要由运行环境接手的代码。</p>
+			<p>程序运行时，也可以由工具读取代码并安排执行，这通常叫解释。一个工具可以先做转换，再执行转换后的结果；也可能在运行时继续转换一部分常用代码。</p>
+			<p>C 或 C++ 常用的做法，是先把代码编译、连接起来，得到在目标电脑上运行的程序。Java 常先生成供 Java 运行环境处理的字节码，也就是一份中间代码。</p>
+			<p>常见的 Python 实现 CPython 也会先把源码处理成中间代码，再由 Python 运行环境执行。网页项目中的 TypeScript 则通常先交给工具生成 JavaScript，之后由浏览器里的 JavaScript 环境运行。</p>
+			<p>因此看到“编译型、解释型”时，继续问正在说语言特点、某个实现，还是某次发布流程。TypeScript 转成 JavaScript 也是转换；Java、Python 的例子也有提前处理。各阶段可以配合。</p>
+			<p>准备运行还包括库和配置。像“读取文件”这样的能力来自语言环境或库，程序要在允许访问的路径与权限下使用它。运行文件存在，只说明拿到了一个交付物。</p>
+			<figure class="diagram book-figure" id="book-fig-7"><svg viewbox="0 0 344 128" role="img" aria-labelledby="book-fig-7-title" aria-describedby="book-fig-7-desc" focusable="false"><title id="book-fig-7-title">源码怎样交给计算机执行</title><defs><marker id="book-fig-7-a" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"></path></marker></defs><rect x="88" y="4" width="168" height="38" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="28.0" text-anchor="middle" font-size="15" fill="#231815">你写好的源码</text><line x1="146" y1="44" x2="86" y2="69" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-7-a)"></line><line x1="198" y1="44" x2="258" y2="69" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-7-a)"></line><rect x="8" y="73" width="155" height="51" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="85.5" y="94.0" text-anchor="middle" font-size="15" fill="#231815">先转换</text><text x="85.5" y="113.0" text-anchor="middle" font-size="15" fill="#231815">再执行生成的代码</text><rect x="181" y="73" width="155" height="51" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="258.5" y="94.0" text-anchor="middle" font-size="15" fill="#231815">由运行工具读取</text><text x="258.5" y="113.0" text-anchor="middle" font-size="15" fill="#231815">组织执行</text></svg><figcaption id="book-fig-7-desc"><strong>源码怎样交给计算机执行</strong>　常见工具可以把转换和执行组合在一起，例如先生成中间代码，再由运行环境执行。</figcaption></figure></section>
+			<section id="pd-runtime" class="search-unit" data-title="语言、运行环境、库和框架，各省哪部分工作" data-context="卷二">
+			<h3 id="pd-runtime-title">语言、运行环境、库和框架，各省哪部分工作</h3>
+			<p>用旧报名表做一个例子。Python 是写整理规则的语言，电脑上的 Python 运行环境负责执行规则。读表格时，可以直接调用别人写好的代码，这类代码叫库，例如用 pandas 帮助处理表格。</p>
+			<p>如果这项工作变成面向读者长期开放的报名网站，可以再比较 Django、Flask 或 FastAPI 等框架。框架提供组织网站和处理请求的办法。语言、运行环境、库和框架分别解决不同的工作。</p>
+			<p>偶尔整理一份文件，可以写一个按需运行的小程序，常叫脚本。一直等着读者来报名，还得安排在哪台机器运行、怎样接收请求、出错谁管。换机器之前，最好记下环境、所用的库和需要的权限。</p>
+			<figure class="diagram book-figure" id="book-fig-8"><svg viewbox="0 0 344 186" role="img" aria-labelledby="book-fig-8-title" aria-describedby="book-fig-8-desc" focusable="false"><title id="book-fig-8-title">写程序时四种东西各帮什么</title><rect x="26" y="4" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="31.5" text-anchor="middle" font-size="15" fill="#231815">语言　写清规则</text><rect x="26" y="53" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="80.5" text-anchor="middle" font-size="15" fill="#231815">运行环境　执行规则</text><rect x="26" y="102" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="129.5" text-anchor="middle" font-size="15" fill="#231815">库　提供现成操作</text><rect x="26" y="151" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="178.5" text-anchor="middle" font-size="15" fill="#231815">框架　安排项目结构</text></svg><figcaption id="book-fig-8-desc"><strong>写程序时四种东西各帮什么</strong>　例子是一本报名册：可以用语言写检查规则，用库读取名单，再按框架安排网页和后台。</figcaption></figure></section><noscript>
+			<ul>
+			<li id="pd-language-history"><a href="/zh/jisuanji/reading-companion/#book-ref-pd-language-history">为什么会有这么多语言</a></li>
+			<li id="pd-language-history-title"><a href="/zh/jisuanji/reading-companion/#book-ref-pd-language-history-title">为什么会有这么多语言</a></li></ul></noscript><noscript>
+			<ul>
+			<li id="pd-language-compare"><a href="/zh/jisuanji/reading-companion/#book-ref-pd-language-compare">把代表语言放回工作条件比较</a></li>
+			<li id="pd-language-compare-title"><a href="/zh/jisuanji/reading-companion/#book-ref-pd-language-compare-title">把代表语言放回工作条件比较</a></li>
+			<li id="pd-project-language"><a href="/zh/jisuanji/reading-companion/#book-ref-pd-project-language">把代表语言放回工作条件比较</a></li></ul></noscript>
+			<section id="pd-paradigms" class="search-unit" data-title="同一件事，可以怎样组织规则" data-context="卷二">
+			<h3 id="pd-paradigms-title">同一件事，可以怎样组织规则</h3>
+			<p>同样是导入报名表，可以按「读一行、查必填项、决定去向」写成步骤；也可以把一条报名和有关操作放在一起，再由导入程序调用它。这样组织规则的思路叫编程范式。一个项目可以配合使用不同做法。</p>
+			<p>项目变大以后，先把会一起变化的规则放在能找到的位置。比如活动资格改了，维护者应知道要去哪里更新，哪些页面和测试需要一并检查。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>思路</th><th>用笔记任务理解</th><th>价值与代价</th></tr></thead><tbody>
+			<tr><td>过程式</td><td>按“检查 → 生成编号 → 保存 → 返回”组织步骤。</td><td>顺序直观；重复和分支多后要适当拆分。</td></tr>
+			<tr><td>面向对象</td><td>把一条笔记的数据及修改它的行为组织成对象。</td><td>便于围绕业务对象分工；对象之间关系与变化要设计。</td></tr>
+			<tr><td>函数式</td><td>把原始记录转换为格式统一的记录，重视清楚的输入输出。</td><td>便于组合与测试转换；数据库写入等外部变化仍需管理。</td></tr>
+			<tr><td>声明式</td><td>描述“需要当前账号最近十条笔记”，执行系统选择取数办法。</td><td>把部分执行细节交给工具；仍需理解查询、权限和实际代价。</td></tr></tbody></table></div></section>
+			<section class="quiz">
+			<h3>试着用自己的话解释</h3>
+			<details><summary>AI说用了Python，再用了pandas和Django，是选了三门语言吗？</summary>
+			<p>Python 是语言；pandas 是处理数据的库；Django 是组织后台的框架。它们可以配合，按任务决定是否需要。</p></details>
+			<details><summary>为什么“解释型语言完全不编译”说不清实际运行？</summary>
+			<p>一些实现先把源码转换为字节码或其他表示，再执行；即时编译也可能发生在运行中。要看实现和阶段。</p></details>
+			<details><summary>把后台改成另一门语言，哪些可能保留，哪些要重做？</summary>
+			<p>保持接口和数据约定时可以保留相应客户端调用；后台规则、库、运行与发布需迁移，并重验权限、错误与恢复。</p></details></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-program-language">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据、核验日期与判断范围</summary>
+			<p>直接依据核验：2026-11-17。历史节点区分研究、公开与发布；概念不强行指定唯一诞生年。 下列资料支持对应事实；产品例子、比较顺序及采用建议为本书教学分析。</p>
+			<ul>
+			<li><a href="https://www.ibm.com/history/fortran" target="_blank" rel="noopener noreferrer">IBM：Fortran历史</a>：1957年面向科学计算的Fortran发布，属于早期高层语言代表。</li>
+			<li><a href="https://www.computerhistory.org/tdih/may/28/" target="_blank" rel="noopener noreferrer">Computer History Museum：COBOL设计委员会</a>：1959年组织委员会设计面向商业用途的语言，属于设计与研究节点。</li>
+			<li><a href="https://www-formal.stanford.edu/jmc/recursive.html" target="_blank" rel="noopener noreferrer">McCarthy：Lisp原始论文</a>：论文发表于1960年4月，讨论符号表达与计算，是论文节点而非首次想法日期。</li>
+			<li><a href="https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html" target="_blank" rel="noopener noreferrer">GCC：编译各阶段</a>：预处理、编译、汇编、链接；具体输出与目标环境。</li>
+			<li><a href="https://gcc.gnu.org/onlinedocs/gcc/Standards.html" target="_blank" rel="noopener noreferrer">GCC：语言标准支持</a>：语言规范与工具实现分别存在；C/C++各有标准演进。</li>
+			<li><a href="https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-1.html" target="_blank" rel="noopener noreferrer">Java虚拟机规范：介绍</a>：Java平台、class文件与虚拟机；不限定单一执行实现技术。</li>
+			<li><a href="https://docs.python.org/3/glossary.html" target="_blank" rel="noopener noreferrer">Python：术语表</a>：字节码、解释器与相关基础词义。</li>
+			<li><a href="https://docs.python.org/3/reference/executionmodel.html" target="_blank" rel="noopener noreferrer">Python：执行模型</a>：程序块、函数与执行环境。</li>
+			<li><a href="https://cm-bell-labs.github.io/who/dmr/chist.html" target="_blank" rel="noopener noreferrer">Ritchie：The Development of the C Language</a>：C在1969—1973年间形成，1972年是重要发展期；与Unix并行演进。</li>
+			<li><a href="https://www.stroustrup.com/bs_faq.html" target="_blank" rel="noopener noreferrer">Stroustrup：C++历史与设计问答</a>：1979年开始C with Classes，1983年使用C++名称，1985年商业实现；多种编程思路。</li>
+			<li><a href="https://docs.python.org/3/faq/general.html" target="_blank" rel="noopener noreferrer">Python：通用问答与历史</a>：1989年开始尝试、1991年2月公开；通用语言与多种编程思路。</li>
+			<li><a href="https://go.dev/blog/6years" target="_blank" rel="noopener noreferrer">Go：六周年回顾</a>：2009年11月10日作为开源项目发布。</li>
+			<li><a href="https://go.dev/doc/faq" target="_blank" rel="noopener noreferrer">Go：官方问答</a>：起源、编译、并发、内存与工具设计。</li>
+			<li><a href="https://blog.rust-lang.org/2015/05/15/Rust-1.0/" target="_blank" rel="noopener noreferrer">Rust：1.0发布公告</a>：2015年5月15日1.0，指稳定发布节点。</li>
+			<li><a href="https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html" target="_blank" rel="noopener noreferrer">Rust：所有权</a>：编译器检查所有权规则，管理内存；学习成本。</li>
+			<li><a href="https://docs.python.org/3/howto/functional.html" target="_blank" rel="noopener noreferrer">Python：函数式思路</a>：过程式、声明式、面向对象、函数式及多范式。</li>
+			<li><a href="https://docs.python.org/3/tutorial/classes.html" target="_blank" rel="noopener noreferrer">Python：类</a>：把数据与相关功能组织起来。</li></ul></details>
+			<nav class="chapter-nav"><a href="#program-intro">← 上一篇</a><a href="#program-algorithms">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="program-algorithms" class="chapter" data-reader>
+			<p class="kicker">卷二　程序与数据</p>
+			<h2 id="program-algorithms-title">第二章 · 步骤和信息怎样组织，才更容易处理</h2>
+			<p class="book-length" data-noindex="true">正文约 5 分钟</p>
+			<p class="deck">假如晚上要查一位读者的报名。名单只有十行时，从头看很快；名单累积了几年，每次仍从头查，就会越等越久。可以怎么查，取决于你手上有读者编号、姓名，还是只知道他大概哪天报名。</p>
+			<p class="reading-prerequisites">相关基础：<a href="/zh/jisuanji/technology-reference/#tech-algorithm">算法</a> · <a href="/zh/jisuanji/technology-reference/#tech-list">列表</a> · <a href="/zh/jisuanji/technology-reference/#tech-map">映射</a> · <a href="/zh/jisuanji/technology-reference/#tech-set">集合</a> · <a href="/zh/jisuanji/technology-reference/#tech-queue">队列</a></p>
+			<section id="pd-steps" class="search-unit" data-title="算法先是一份能执行的步骤" data-context="卷二">
+			<h3 id="pd-steps-title">算法先是一份能执行的步骤</h3>
+			<p>你知道读者编号时，可以设定「从第一行检查，遇到编号相同就记下；查看完毕后返回所有匹配行」。这是一个算法，也就是用来解决某类问题的一组可执行步骤。</p>
+			<p>写步骤前先说清想得到什么。找「这位读者的全部报名」要继续找完整份名单；找「这位读者在这个活动上的唯一有效报名」时，系统可以利用事先约好的判断规则。</p>
+			<figure class="diagram">
+			<ol class="flow">
+			<li><strong>输入</strong>待导入的一条记录</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>判断</strong>必要字段是否齐全</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>分支</strong>通过或送待确认区</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>结果</strong>可保存记录与处理说明</li></ol><figcaption>这是教学流程。实际业务还需按权限与规则验证，不能仅凭文件里的账号字段决定归属。</figcaption></figure></section>
+			<section id="pd-structures" class="search-unit" data-title="数据结构：为了处理方便，怎样摆信息" data-context="卷二">
+			<h3 id="pd-structures-title">数据结构：为了处理方便，怎样摆信息</h3>
+			<p>如果每次要按到达顺序处理一批资料，可以先把报名记录放进一个有先后顺序的列表。如果经常拿报名编号来找某条记录，可以用编号直接对应记录，像拿寄存号码找到对应的柜子。</p>
+			<p>这些组织信息的方法叫数据结构。改变摆放方式会影响找、加、删各要做多少工作。能按编号直取的结构，用前要先确定每个编号会对应什么；想按报名时间读完整名单，还需要保留时间并安排排序。</p>
+			<div class="table-wrap">
+			<table><caption>这些是组织与操作的概念，具体语言实现会影响性能、内存和顺序细节。</caption><thead>
+			<tr><th>组织办法</th><th>一个具体样例</th><th>常见用途与代价</th></tr></thead><tbody>
+			<tr><td>列表 / List</td><td>第1条：42；第2条：17；第3条：99。</td><td>保留位置与重复，适合按顺序处理。查某个编号可能要逐项找。</td></tr>
+			<tr><td>映射 / Map，也叫字典</td><td>编号42 → 这条笔记；编号17 → 另一条。</td><td>按键找值方便。要定义键；重复键怎样处理与实现有关。</td></tr>
+			<tr><td>集合 / Set</td><td>标签：学习、生活，每个标签只出现一次。</td><td>适合判断是否存在与去重；需要的展示顺序另行定义。</td></tr>
+			<tr><td>队列 / Queue</td><td>待处理：先来的导入任务在前。</td><td>基本队列按先入先出组织；实际服务还要处理失败和积压。</td></tr></tbody></table></div></section>
+			<section id="pd-search-steps" class="search-unit" data-title="顺着找、先排序再找，省在哪又花在哪" data-context="卷二">
+			<h3 id="pd-search-steps-title">顺着找、先排序再找，省在哪又花在哪</h3>
+			<p>名单很短时，从头逐条找往往已经够用。有一份按读者编号排好序的长名单时，可以先看中间，确定目标落在哪一半，再反复缩小范围。这个办法叫二分查找，前提是按你正在查的字段排好序。</p>
+			<p>活动一直收新报名，顺序也要随数据变化维护。还要看查询频繁到什么程度：一次性校对一份旧表和每天处理许多查询，值得投入的整理工作可能不同。</p>
+			<figure class="diagram">
+			<ol class="flow">
+			<li><strong>看4</strong>7更大，保留后半部</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>看6</strong>7更大，继续缩小</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>看7</strong>找到目标</li></ol><figcaption>二分思路用“已有顺序”缩小范围。这一组比较数是教学示例，不是实际软件速度测试。</figcaption></figure></section>
+			<section id="pd-cost" class="search-unit" data-title="时间和空间的取舍，先看数据增长会怎样" data-context="卷二">
+			<h3 id="pd-cost-title">时间和空间的取舍，先看数据增长会怎样</h3>
+			<p>时间代价看要做多少工作，空间代价看临时或长期多占多少位置。为反复查询建一份索引，可以少做一些查找，同时要多存和维护一份结构。<a href="/zh/jisuanji/technology-reference/#tech-cache" class="tech-link">缓存</a>计算结果也是类似交换。</p>
+			<p>有人用“时间复杂度、空间复杂度”描述代价随数据规模增长的方式。理解时可以先问：数据翻很多倍后，工作量怎样变？是不是先做一次准备，以后查询省事？公式在需要深入算法时再学。</p>
+			<p>页面变慢时，可以先用同一组数据测三段用时：浏览器自己算了多久，数据库多久返回，还有没有等外部服务。找到哪一步耗时，再判断要改步骤、调整数据组织，还是处理网络等待。</p></section><noscript>
+			<ul>
+			<li id="pd-choice"><a href="/zh/jisuanji/reading-companion/#book-ref-pd-choice">怎样审视AI给出的算法和结构</a></li>
+			<li id="pd-choice-title"><a href="/zh/jisuanji/reading-companion/#book-ref-pd-choice-title">怎样审视AI给出的算法和结构</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-program-algorithms">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据、核验日期与判断范围</summary>
+			<p>直接依据核验：2026-11-17。历史节点区分研究、公开与发布；概念不强行指定唯一诞生年。 下列资料支持对应事实；产品例子、比较顺序及采用建议为本书教学分析。</p>
+			<ul>
+			<li><a href="https://xlinux.nist.gov/dads/HTML/algorithm.html" target="_blank" rel="noopener noreferrer">NIST：算法</a>：为得到结果而可计算执行的一组步骤。</li>
+			<li><a href="https://xlinux.nist.gov/dads/HTML/dataStructure.html" target="_blank" rel="noopener noreferrer">NIST：数据结构</a>：按访问与处理目的组织信息。</li>
+			<li><a href="https://xlinux.nist.gov/dads/HTML/list.html" target="_blank" rel="noopener noreferrer">NIST：列表</a>：有顺序的项目与不同实现。</li>
+			<li><a href="https://xlinux.nist.gov/dads/HTML/dictionary.html" target="_blank" rel="noopener noreferrer">NIST：映射/字典</a>：用键访问值，存在不同实现。</li>
+			<li><a href="https://xlinux.nist.gov/dads/HTML/set.html" target="_blank" rel="noopener noreferrer">NIST：集合</a>：成员唯一，集合概念本身不提供业务排序。</li>
+			<li><a href="https://xlinux.nist.gov/dads/HTML/queue.html" target="_blank" rel="noopener noreferrer">NIST：队列</a>：基本先进先出抽象，与消息服务的完整能力分开。</li>
+			<li><a href="https://docs.python.org/3/tutorial/datastructures.html" target="_blank" rel="noopener noreferrer">Python：数据结构教程</a>：列表、集合、字典及组合用途；实现示例不是所有语言保证。</li>
+			<li><a href="https://docs.python.org/3/library/stdtypes.html" target="_blank" rel="noopener noreferrer">Python：内置类型</a>：序列、映射、集合及基本操作。</li>
+			<li><a href="https://docs.python.org/3/library/bisect.html" target="_blank" rel="noopener noreferrer">Python：二分查找相关工具</a>：已排序序列的二分思路；查找与插入维护的代价不同。</li></ul></details>
+			<nav class="chapter-nav"><a href="#program-language">← 上一篇</a><a href="#program-storage">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="program-storage" class="chapter" data-reader>
+			<p class="kicker">卷二　程序与数据</p>
+			<h2 id="program-storage-title">第三章 · 数据怎样长期保存、查询和保持一致</h2>
+			<p class="book-length" data-noindex="true">正文约 11 分钟</p>
+			<p class="deck">假如读者关掉网页，过几天还要查报名结果。图书馆要保存三类信息：谁报名、报哪个活动、结果怎样。数据库能把这些记录长期留下，并按条件找回。写入时怎样避免多算一个名额，也靠事先定好的规则。</p>
+			<p class="reading-prerequisites">相关基础：<a href="/zh/jisuanji/technology-reference/#tech-sql">SQL</a> · <a href="/zh/jisuanji/technology-reference/#tech-cache">缓存</a> · <a href="#pd-model">怎样组织数据</a></p>
+			<section id="pd-types" class="search-unit" data-title="没测到温度，为什么不能填 0？" data-context="卷二">
+			<h3 id="pd-types-title">没测到温度，为什么不能填 0？</h3>
+			<p>报名表有一个很直观的例子：空白的活动日期需要核对。让我们和古籍室的一条温度记录对照，看为什么缺了的值要单独表示。</p>
+			<p>一条报名记录可以有活动编号、报名时间和当前状态，每一项叫字段。时间要交代时区；编号即使全是数字，通常也是用来识别一条记录的。</p>
+			<p>设备没读到温度时，填 0 会让人以为测到了零度。旧名单里日期不明时，也可以先保留未知状态，再让人核对。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>哪项信息</th><th>怎样记录</th><th>用这项信息时要留意什么</th></tr></thead><tbody>
+			<tr><td>note_id</td><td>为每条笔记保留一个可以识别它的编号。</td><td>把笔记搬到新工具后，仍能查出它是不是先前导入过的那条。</td></tr>
+			<tr><td>owner_id</td><td>根据已确认的账号，记录笔记属于谁。</td><td>旧文件里的账号编号需要核对，再与新账号对应起来。 <a href="/zh/jisuanji/technology-reference/#tech-map" class="tech-link">映射</a></td></tr>
+			<tr><td>created_at</td><td>记录写下笔记的时刻，并说明采用哪个时区。</td><td>今天导入的笔记也可能是去年写的。两次发生的时间要分开存。</td></tr>
+			<tr><td>title</td><td>用文字保存标题。先约定标题能不能空着。</td><td>搜索或导出时，要分得清没填标题，还是系统补写了「无标题」。</td></tr></tbody></table></div>
+			<figure class="diagram book-figure" id="book-fig-9"><svg viewbox="0 0 344 186" role="img" aria-labelledby="book-fig-9-title" aria-describedby="book-fig-9-desc" focusable="false"><title id="book-fig-9-title">一份报名记录有哪些字段</title><rect x="26" y="4" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="31.5" text-anchor="middle" font-size="15" fill="#231815">活动编号　报哪一场</text><rect x="26" y="53" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="80.5" text-anchor="middle" font-size="15" fill="#231815">读者编号　是谁报名</text><rect x="26" y="102" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="129.5" text-anchor="middle" font-size="15" fill="#231815">报名时间　何时填报</text><rect x="26" y="151" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="178.5" text-anchor="middle" font-size="15" fill="#231815">状态　当前结果</text></svg><figcaption id="book-fig-9-desc"><strong>一份报名记录有哪些字段</strong>　字段就是每条记录里的各项信息。时间要说明时区，没取得的值要留作未知。</figcaption></figure></section>
+			<section id="pd-model" class="search-unit" data-title="读者、活动与报名记录，怎样连在一起？" data-context="卷二">
+			<h3 id="pd-model-title">读者、活动与报名记录，怎样连在一起？</h3>
+			<p>读者表里有读者编号和姓名，活动表里有活动编号、时间和容量。报名表用两个编号指向对应的读者和活动，再记报名时间与结果。一位读者可以报多个活动，一个活动也可以有多位读者。</p>
+			<p>活动时间改了，馆员可以修改活动表。已经报名的记录仍指向这个活动。若馆规是一个账号在同一场活动只保留一条有效报名，检查的是「读者编号＋活动编号」以及有效状态。两个同名读者的编号不同，两条有效报名都可能成立。</p>
+			<p>例如活动编号是 H08，两行都写着陈敏，但一行的读者编号是 R17，另一行是 R42。它们是两个账号的报名。反过来，若两行都写 R17 和 H08，可以继续核对是不是重导了一次，或者一行实际是在取消前一条报名。</p>
+			<figure class="diagram book-figure" id="book-fig-10"><svg viewbox="0 0 344 200" role="img" aria-labelledby="book-fig-10-title" aria-describedby="book-fig-10-desc" focusable="false"><title id="book-fig-10-title">读者和活动怎样连起来</title><defs><marker id="book-fig-10-a" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"></path></marker></defs><rect x="26" y="4" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="22.0" text-anchor="middle" font-size="15" fill="#231815">一个读者</text><text x="172.0" y="41.0" text-anchor="middle" font-size="15" fill="#231815">可对应多份报名</text><line x1="172" y1="50" x2="172" y2="70" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-10-a)"></line><rect x="26" y="74" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="92.0" text-anchor="middle" font-size="15" fill="#231815">一份报名</text><text x="172.0" y="111.0" text-anchor="middle" font-size="15" fill="#231815">记下读者号和活动号</text><line x1="172" y1="120" x2="172" y2="140" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-10-a)"></line><rect x="26" y="144" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="162.0" text-anchor="middle" font-size="15" fill="#231815">一场活动</text><text x="172.0" y="181.0" text-anchor="middle" font-size="15" fill="#231815">也可对应多份报名</text></svg><figcaption id="book-fig-10-desc"><strong>读者和活动怎样连起来</strong>　一份报名对应一位读者和一场活动。按读者或活动编号，都能从报名里找出有关记录。</figcaption></figure></section>
+			<section id="pd-sql" class="search-unit" data-title="SQL说的是操作要求，数据库产品负责执行" data-context="卷二">
+			<h3 id="pd-sql-title">SQL说的是操作要求，数据库产品负责执行</h3>
+			<p>假如馆员要查「周六读书会已经确认的报名名单」，可以告诉数据库：按活动编号和确认状态从报名表筛选；需要显示姓名时，再按读者编号找到读者表的姓名。SQL 就是向这类数据库描述查询或修改要求的语言。</p>
+			<p>知道用 SQL 查询，只说清了如何表达要求。数据库还要决定怎样找这些记录，程序也要先核对当前账号有没有看名单的权限。</p></section>
+			<section id="pd-index" class="search-unit" data-title="索引像目录：帮助定位，同时要维护" data-context="卷二">
+			<h3 id="pd-index-title">索引像目录：帮助定位，同时要维护</h3>
+			<p>馆员常常按活动编号查名单，数据库可以给这个字段做索引。它像书后的目录，让数据库先找到可能符合条件的那部分记录。查的条件换成报名结果或读者编号时，还要看原有索引能否帮上忙。</p>
+			<p>每来一条报名，数据库除了写记录，还要维护相关索引。数据量小时可以先保持简单；查询变慢时，先查经常用的条件，再根据实际数据检查。</p>
+			<figure class="diagram book-figure" id="book-fig-11"><svg viewbox="0 0 344 132" role="img" aria-labelledby="book-fig-11-title" aria-describedby="book-fig-11-desc" focusable="false"><title id="book-fig-11-title">怎样找同一场活动的报名</title><rect x="8" y="6" width="155" height="39" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="85.5" y="30.5" text-anchor="middle" font-size="15" fill="#231815">逐条查</text><rect x="181" y="6" width="155" height="39" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="258.5" y="30.5" text-anchor="middle" font-size="15" fill="#231815">通过索引查</text><text x="85" y="76" text-anchor="middle" font-size="15" fill="#231815">从头逐条比对</text><text x="85" y="95" text-anchor="middle" font-size="15" fill="#231815">直至找完</text><text x="259" y="76" text-anchor="middle" font-size="15" fill="#231815">先定位活动编号</text><text x="259" y="95" text-anchor="middle" font-size="15" fill="#231815">再取匹配记录</text></svg><figcaption id="book-fig-11-desc"><strong>怎样找同一场活动的报名</strong>　索引像一份另外维护的位置目录，查找可能省时间，写入时要更新它。</figcaption></figure></section>
+			<section id="pd-transactions" class="search-unit" data-title="事务：把相关数据库步骤作为一件事完成" data-context="卷二">
+			<h3 id="pd-transactions-title">事务：把相关数据库步骤作为一件事完成</h3>
+			<p>接收一条报名涉及两件相连的工作：确认并占用一个名额，保存成功记录。事务让数据库把这几步一起确认；中途有一步失败，可以撤销这次成组的改动。</p>
+			<p>同时有人来报最后一个名额时，还要约束两次操作怎样碰到同一个名额。例如，在数据库里只允许「当前仍有位置」时完成占位，并检查这一步是否成功。下一卷会走一遍两个人同时提交的过程。</p>
+			<p>如果随后还要发邮件，应让通知依据已经确认的报名去处理。事务能管理它所包含的数据库改动；邮件寄出后的结果需要另外记录和处理。</p>
+			<p class="related-reading"><a href="/zh/jisuanji/backend-and-ops/#ops-backend-verify">看两位读者争报最后一个名额</a></p>
+			<figure class="diagram book-figure" id="book-fig-12"><svg viewbox="0 0 344 128" role="img" aria-labelledby="book-fig-12-title" aria-describedby="book-fig-12-desc" focusable="false"><title id="book-fig-12-title">报名与占位一起处理</title><defs><marker id="book-fig-12-a" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"></path></marker></defs><rect x="88" y="4" width="168" height="38" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="28.0" text-anchor="middle" font-size="15" fill="#231815">写报名并占名额</text><line x1="146" y1="44" x2="86" y2="69" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-12-a)"></line><line x1="198" y1="44" x2="258" y2="69" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-12-a)"></line><rect x="8" y="73" width="155" height="51" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="85.5" y="94.0" text-anchor="middle" font-size="15" fill="#231815">两项成功</text><text x="85.5" y="113.0" text-anchor="middle" font-size="15" fill="#231815">一起保存</text><rect x="181" y="73" width="155" height="51" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="258.5" y="94.0" text-anchor="middle" font-size="15" fill="#231815">处理中失败</text><text x="258.5" y="113.0" text-anchor="middle" font-size="15" fill="#231815">一起撤销</text></svg><figcaption id="book-fig-12-desc"><strong>报名与占位一起处理</strong>　这里两项数据库修改在同一个事务中。确认邮件属于外部动作，需要另外安排。</figcaption></figure></section>
+			<section id="pd-cache" class="search-unit" data-title="缓存：留下可复用结果，安排它何时过期" data-context="卷二">
+			<h3 id="pd-cache-title">缓存：留下可复用结果，安排它何时过期</h3>
+			<p>用户经常看同一份统计，每次重新查询和计算会重复做工。可以暂存结果，下次先复用，这叫缓存。缓存可能在程序内，也可能由 <a href="/zh/jisuanji/technology-reference/#tech-redis" class="tech-link">Redis</a> 等服务承担。</p>
+			<figure class="diagram">
+			<ol class="flow">
+			<li><strong>请求统计</strong>先检查是否有可用副本</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>命中或重算</strong>有则复用；没有则取原数据</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>保留结果</strong>按规则更新或失效</li></ol><figcaption>命中指找到了合用的缓存。这里按通用思路讲解，产品的具体一致性机制需另核对。</figcaption></figure>
+			<p>笔记变化后，统计副本也要更新、删除或等到约定期限失效。允许延迟几秒还是必须立刻一致，是业务条件。副本失效、服务不可用时怎样回到原数据，也要安排。</p>
+			<p>私人结果按身份和数据范围组织缓存，并在访问时检查权限。源数据、可重建副本和必须保留的状态分别定义；选择 Redis 之后，也要检查持久化、恢复及许可等实际条件。</p>
+			<p>数据少且查询已足够时，可以先保持直接。出现重复访问证据后，再衡量省下的工作能否覆盖空间、同步和运行维护。</p></section>
+			<section id="pd-text-search" class="search-unit" data-title="找正文：精确匹配、全文与语义各做什么" data-context="卷二">
+			<h3 id="pd-text-search-title">找正文：精确匹配、全文与语义各做什么</h3>
+			<p>查报名一般从编号和活动等明确条件入手。换成笔记的正文，读者常常只记得几个词，需要另一种找法。</p>
+			<p>知道编号是 42，就让数据库精确查那一条。记得正文里出现过「旅行计划」时，要按词查标题或正文；只记得它是在讲行程时，可能还要按意思接近的方式找。先说明你是哪一种情况，才能评估采用哪套搜索。 <a href="/zh/jisuanji/technology-reference/#tech-fulltext" class="tech-link">全文搜索</a></p>
+			<p>全文搜索会把文本按语言与规则处理成可检索内容，结合索引找匹配并可排序。实际要验证中文分词、大小写等处理、词形、排序与更新；需要什么能力由自己的查询样例决定。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>要找什么</th><th>先比较什么</th><th>核对什么</th></tr></thead><tbody>
+			<tr><td>明确编号或时间范围</td><td>字段查询及合适索引</td><td>值是否准确，权限和边界如何处理。</td></tr>
+			<tr><td>正文里的词与组合</td><td>数据库全文能力或专用搜索</td><td>语言处理、相关性、过滤、同步和维护。</td></tr>
+			<tr><td>表达不同但意思相近</td><td>语义或向量检索的适用性</td><td>需要模型与额外表示，效果仍要验证；精确筛选继续保留。</td></tr></tbody></table></div>
+			<p>先准备“输入什么，应找到什么”的样例集。数据库已有能力够用时，先复用；专用搜索增加另一份索引，同步、重建、费用与故障也进计划。AI 检索的进一步组合见后续卷五，现有提醒见<a href="/zh/jisuanji/reading-companion/#pattern-search">搜索做法</a>。</p>
+			<p>搜索同样遵守账号权限。删笔记或改变归属后，结果和摘要要跟上，避免把不允许访问的内容重新暴露出来。</p></section>
+			<section id="pd-database-choice" class="search-unit" data-title="把数据库、缓存和访问工具放回完整方案" data-context="卷二">
+			<h3 id="pd-database-choice-title">把数据库、缓存和访问工具放回完整方案</h3>
+			<p>图书馆的报名需要多个入口共同查询。下面再看个人笔记和订单，让我们比较不同使用方式对存储的要求。</p>
+			<p>同一台设备上的笔记，可以先试 SQLite。多项任务集中写入时，要实际看排队和等待，再比较独立运行的数据库。已有 MySQL 或 PostgreSQL 能满足规则、权限和恢复时，迁移要有一个说得清的收益。</p>
+			<div class="table-wrap">
+			<table><caption>这几行谈不同条件，不是一排只能选一个。数据库与缓存常配合，运行责任另作选择。</caption><thead>
+			<tr><th>条件</th><th>可先比较的路线</th><th>为什么与代价</th></tr></thead><tbody>
+			<tr><td>本机离线、单个应用管理记录</td><td>SQLite等应用内数据库</td><td>部署较直接；同时写入、文件与备份按条件处理。</td></tr>
+			<tr><td>多客户端共享业务数据</td><td>PostgreSQL、MySQL及相应托管或自管</td><td>关系、查询与运行责任都要安排。</td></tr>
+			<tr><td>常把相关字段整份读取、结构会演进</td><td>文档模型及<a href="/zh/jisuanji/technology-reference/#tech-mongodb" class="tech-link">MongoDB</a>等实现</td><td>灵活组织后仍需约束、关联和更新设计。</td></tr>
+			<tr><td>重复查询或计算已有证据</td><td>适合的缓存，必要时Redis等</td><td>少重复做工，同时维护副本与恢复。</td></tr></tbody></table></div>
+			<p>数据库里已经有订单记录，要让应用读到它，可以直接写查询，也可以用驱动、框架或 ORM 这类数据访问工具。本节看它们各省哪部分工作，先用现有工具完成任务，再按缺口增加配套。</p>
+			<p class="reading-prerequisites">相关基础：<a href="/zh/jisuanji/web-apps-and-tech-choices/#layer-data">数据访问层</a></p>
+			<p>先用两个账号各写一条笔记，再分别查询。最后从备份恢复，查看正文和附件是否都能打开。索引与缓存是为了查得方便，备份和恢复则用来应对资料丢失，这几种安排都要看各自的验证结果。</p>
+			<details class="reading-detail search-unit" id="pd-project-services" data-title="真实项目旁注：Supabase与数据访问依赖" data-context="卷二 · 项目证据"><summary>回看你的项目：服务名和数据库是什么关系？</summary>
+			<p>本次根依赖文件中，Weekly_Planner、MindTypo、OneKnowledgeBase-V2声明了<a href="/zh/jisuanji/technology-reference/#tech-supabase" class="tech-link">Supabase</a>客户端相关依赖，Mr.Six声明了<a href="/zh/jisuanji/technology-reference/#tech-drizzle" class="tech-link">Drizzle ORM</a>。这是服务接入与数据访问层的线索，不能单凭它断定线上数据库、实际支付通道或启用配置。</p>
+			<p>另一层已核验的平台事实：<a href="https://supabase.com/docs/guides/database/overview" target="_blank" rel="noopener noreferrer">Supabase官方说明</a>其项目提供完整Postgres数据库。这解释服务与数据库的分工，仍不证明某个项目当前在使用哪一套线上资源。</p>
+			<p>教学迁移：先画出客户端、后台、访问层、数据库和文件各自的位置，再让AI依据源码、部署和实际配置分别核实。</p>
+			<p class="small muted" data-verified="2026-11-17" data-months="6">本机证据：四个根 package.json，仅依赖声明；平台资料实际核验：2026-11-17。不推断历史采用理由。</p></details></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-program-storage">查本章的原例、技术对照和细节</a></p>
+			<details class="quiz"><summary>读完试着回答三道题</summary>
+			<p><strong>两行同名能合并吗？</strong> 先核对读者编号是否相同，再看是不是同一场活动、同一次有效报名。</p>
+			<p><strong>日期写着「周六」，能直接补上日期吗？</strong> 从原通知或活动记录确认后再补。查不到就留待核对。</p>
+			<p><strong>写报名成功时为什么还要占用名额？</strong> 需要让两项改动一起完成；同时报名时还要在写入时检查是否真有名额。</p></details>
+			<details class="sources"><summary>本章依据、核验日期与判断范围</summary>
+			<p>直接依据核验：2026-11-17。历史节点区分研究、公开与发布；概念不强行指定唯一诞生年。 下列资料支持对应事实；产品例子、比较顺序及采用建议为本书教学分析。</p>
+			<ul>
+			<li><a href="https://www.ibm.com/history/relational-database" target="_blank" rel="noopener noreferrer">IBM：关系数据库历史</a>：Codd于1970年发表关系模型论文；理论与后续产品不同。</li>
+			<li><a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/History-of-SQL.html" target="_blank" rel="noopener noreferrer">Oracle：SQL历史</a>：SEQUEL与SQL的研究演进，避免混作数据库品牌。</li>
+			<li><a href="https://www.postgresql.org/docs/current/tutorial-sql.html" target="_blank" rel="noopener noreferrer">PostgreSQL：SQL入门</a>：查询、关联、汇总与更新的职责。</li>
+			<li><a href="https://www.postgresql.org/docs/current/ddl.html" target="_blank" rel="noopener noreferrer">PostgreSQL：定义数据</a>：表、列、键及结构定义。</li>
+			<li><a href="https://www.postgresql.org/docs/current/ddl-constraints.html" target="_blank" rel="noopener noreferrer">PostgreSQL：约束</a>：类型之外的非空、唯一、关联与取值规则。</li>
+			<li><a href="https://docs.python.org/3/reference/datamodel.html" target="_blank" rel="noopener noreferrer">Python：数据模型</a>：对象、值与类型及可支持的操作。</li>
+			<li><a href="https://www.mongodb.com/docs/manual/data-modeling/" target="_blank" rel="noopener noreferrer">MongoDB：数据建模</a>：按访问方式组织文档、嵌入与引用，仍可约束。</li>
+			<li><a href="https://www.postgresql.org/docs/current/indexes-intro.html" target="_blank" rel="noopener noreferrer">PostgreSQL：索引</a>：加速定位及空间、写入维护代价。</li>
+			<li><a href="https://www.postgresql.org/docs/current/tutorial-transactions.html" target="_blank" rel="noopener noreferrer">PostgreSQL：事务</a>：把步骤组成整体操作，提交与取消。</li>
+			<li><a href="https://redis.io/docs/latest/develop/clients/client-side-caching/" target="_blank" rel="noopener noreferrer">Redis：客户端缓存介绍</a>：复用副本与数据变化后的失效/更新；具体机制为产品示例。</li>
+			<li><a href="https://redis.io/docs/latest/develop/reference/client-side-caching/" target="_blank" rel="noopener noreferrer">Redis：缓存失效与连接条件</a>：缓存一致性与失败处理的具体案例。</li>
+			<li><a href="https://www.postgresql.org/docs/current/textsearch-intro.html" target="_blank" rel="noopener noreferrer">PostgreSQL：全文搜索</a>：自然语言检索、词项处理、配置及相关性。</li>
+			<li><a href="https://www.postgresql.org/docs/current/datatype-datetime.html" target="_blank" rel="noopener noreferrer">PostgreSQL：日期与时间</a>：日期、时间、时区与表示的区别。</li>
+			<li><a href="https://www.sqlite.org/whentouse.html" target="_blank" rel="noopener noreferrer">SQLite：适用条件</a>：应用内本地与服务型数据库的访问模型区别。</li></ul>
+			<p>本次正文复核（2026-11-19） · <a href="https://www.postgresql.org/docs/current/tutorial-transactions.html">PostgreSQL：事务与成组提交</a></p></details>
+			<nav class="chapter-nav"><a href="#program-algorithms">← 上一篇</a><a href="#program-datawork">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="program-datawork" class="chapter" data-reader>
+			<p class="kicker">卷二　程序与数据</p>
+			<h2 id="program-datawork-title">第四章 · 杂乱记录怎样变成可使用的数据</h2>
+			<p class="book-length" data-noindex="true">正文约 5 分钟</p>
+			<p class="deck">假如馆员把几年的报名表合到一起。有的日期写得完整，有的只写「周六」，同一份表也可能被发过两次。先弄清每列和每行表示什么，才能判断哪些可自动整理、哪些需找原记录核对。</p>
+			<section id="pd-files" class="search-unit" data-title="文件、表格、CSV与JSON：交换数据先约定格式" data-context="卷二">
+			<h3 id="pd-files-title">文件、表格、CSV与JSON：交换数据先约定格式</h3>
+			<p>馆员可以把报名表导成文件交给另一套系统。常见的 CSV 把每条记录放在一行，再约定各列之间怎样分开。姓名或备注里如果出现逗号、引号，必须按约定处理，才能读成同一列内容。</p>
+			<p>JSON 也能交换数据，常用带名字的字段表达一条报名，也能带上一组记录。两种格式都要核对实际带出了哪些字段，例如读者编号、活动编号和记录状态。文件能打开以后，还要查数据是否足以接上原来的工作。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>形式</th><th>怎样理解</th><th>适合比较的任务</th></tr></thead><tbody>
+			<tr><td><a href="/zh/jisuanji/technology-reference/#tech-csv" class="tech-link">CSV</a></td><td>用文本按行列交换数据，需约定分隔、引号、表头与编码。</td><td>规则较平的批量记录，便于多种工具接续。</td></tr>
+			<tr><td><a href="/zh/jisuanji/technology-reference/#tech-json" class="tech-link">JSON</a></td><td>用对象、数组和值表达结构化数据。</td><td>接口交换或有嵌套关系的记录。</td></tr>
+			<tr><td>电子表格文件</td><td>可保存单元格、工作表及相关格式或公式等。</td><td>人工检查与分析；导出到别的格式时核对保留范围。</td></tr></tbody></table></div>
+			<div class="pd-code">
+			<p>自拟示例：同一笔记的两种表示，注意字段范围有差异。</p><pre>CSV：
+id,title
+42,"计划,复盘"
+
+JSON：
+{"id":42,"title":"计划,复盘","tags":["学习","计划"]}</pre></div></section>
+			<section id="pd-encoding" class="search-unit" data-title="文字、日期与单位，为什么会看起来对却读错" data-context="卷二">
+			<h3 id="pd-encoding-title">文字、日期与单位，为什么会看起来对却读错</h3>
+			<p>在另一台电脑打开一份报名表时，中文显示成乱码，可以先看写文件的一方和读文件的一方是否用了相同的编码。Unicode 给文字共同的标识，UTF-8 约定这些标识怎样写进文件。写入和读取要用相容的规则。</p>
+			<p>日期还要说明它对应什么事。比如「11/12」可能有两种读法，填表时间和举办日期也不能混用。表里的活动日期只有「周六」时，应先找到活动通知再补完整日期。</p></section>
+			<section id="pd-cleaning" class="search-unit" data-title="清洗：先写规则，再处理缺失、重复和异常" data-context="卷二">
+			<h3 id="pd-cleaning-title">清洗：先写规则，再处理缺失、重复和异常</h3>
+			<p>先保留原表，再另做一份用于导入。活动日期写成完整年月日的，可以转换成统一格式；只有「周六」的，先结合活动或原通知查日期。查不到就保留待核对，避免系统自己猜一个日期。</p>
+			<p>疑似重复可以先用读者编号和活动编号找。还要沿原记录看这是一条确认、一条取消，还是同一行被导了两遍。两位同名读者应分别保留；只有名字时，可以列出来让馆员核对。</p>
+			<p>换一份笔记导出表再练一次。下面的对照表展示同样的检查方法怎样用在另一种产品上。</p>
+			<div class="table-wrap">
+			<table><caption>这四行是虚构数据，不会读取或修改你的真实文件。</caption><thead>
+			<tr><th>来源／源编号</th><th>标题／时间</th><th>按本例规则怎样处理</th></tr></thead><tbody>
+			<tr><td>旧应用X／42</td><td>计划,复盘；2026-11-15T09:00:00+08:00</td><td>可导入，保留来源及源编号。</td></tr>
+			<tr><td>旧应用X／42</td><td>与上一条完全相同</td><td>识别重传，按同一来源记录去重。</td></tr>
+			<tr><td>旧应用Y／42</td><td>读书摘记；2026-11-16T20:00:00+08:00</td><td>另一来源的记录，不能只凭编号相同丢弃。</td></tr>
+			<tr><td>旧应用X／43</td><td>标题缺失；11/12/2026</td><td>待确认，保存原文与问题，补足后再决定。</td></tr></tbody></table></div></section>
+			<section id="pd-batch" class="search-unit" data-title="导入一批旧报名记录，中途失败怎么办？" data-context="卷二">
+			<h3 id="pd-batch-title">导入一批旧报名记录，中途失败怎么办？</h3>
+			<p>导入几年的旧报名可以分批。程序记住每批用了哪份文件、完成到哪里、哪些行未通过检查。确认数据已经安全保存以后，再把这一批标成完成。</p>
+			<p>如果导到一半断了，要知道哪些批已经写入。重试时可以用原文件和记录的稳定标记识别同一次导入，避免把完成部分再做一遍。比对总行数、有效行数和待核对行数，就容易核对资料到了哪里。</p>
+			<figure class="diagram">
+			<ol class="flow">
+			<li><strong>保留原始材料</strong>记录来源与权限</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>解析和检查</strong>按格式、字段与规则</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>分类处理</strong>通过／重复／待确认／失败</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>写入与报告</strong>明确每类数量和去向</li></ol><figcaption>处理步骤是教学归纳。按任务选择全部一起完成或分批完成，并说明中断后的接续。</figcaption></figure></section><noscript>
+			<ul>
+			<li id="pd-tools"><a href="/zh/jisuanji/reading-companion/#book-ref-pd-tools">人工表格、SQL、脚本与pandas怎样选择</a></li>
+			<li id="pd-tools-title"><a href="/zh/jisuanji/reading-companion/#book-ref-pd-tools-title">人工表格、SQL、脚本与pandas怎样选择</a></li></ul></noscript><noscript>
+			<ul>
+			<li id="pd-analysis"><a href="/zh/jisuanji/reading-companion/#book-ref-pd-analysis">分析与可视化：先说明问题、口径和不确定处</a></li>
+			<li id="pd-analysis-title"><a href="/zh/jisuanji/reading-companion/#book-ref-pd-analysis-title">分析与可视化：先说明问题、口径和不确定处</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-program-datawork">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据、核验日期与判断范围</summary>
+			<p>直接依据核验：2026-11-17。历史节点区分研究、公开与发布；概念不强行指定唯一诞生年。 下列资料支持对应事实；产品例子、比较顺序及采用建议为本书教学分析。</p>
+			<ul>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc4180.html" target="_blank" rel="noopener noreferrer">RFC 4180：CSV常见格式</a>：2005年记录已有用法，信息性RFC；引号、逗号与换行。</li>
+			<li><a href="https://www.rfc-editor.org/rfc/rfc8259.html" target="_blank" rel="noopener noreferrer">RFC 8259：JSON</a>：2017年标准文档，独立于语言的数据交换格式。</li>
+			<li><a href="https://www.unicode.org/faq/utf_bom.html" target="_blank" rel="noopener noreferrer">Unicode：UTF与编码</a>：字符、编码形式与字节表示；不按一个字符固定字节数理解。</li>
+			<li><a href="https://www.postgresql.org/docs/current/datatype-datetime.html" target="_blank" rel="noopener noreferrer">PostgreSQL：日期与时间</a>：日期、时间、时区与表示的区别。</li>
+			<li><a href="https://www.postgresql.org/docs/current/ddl-constraints.html" target="_blank" rel="noopener noreferrer">PostgreSQL：约束</a>：类型之外的非空、唯一、关联与取值规则。</li>
+			<li><a href="https://pandas.pydata.org/about/index.html" target="_blank" rel="noopener noreferrer">pandas：项目介绍与历史</a>：2008年起开发，2009年开源。</li>
+			<li><a href="https://pandas.pydata.org/docs/getting_started/intro_tutorials/02_read_write.html" target="_blank" rel="noopener noreferrer">pandas：表格数据读写</a>：文件读写与表格处理入口。</li>
+			<li><a href="https://pandas.pydata.org/docs/user_guide/missing_data.html" target="_blank" rel="noopener noreferrer">pandas：缺失数据</a>：缺失值依数据类型处理，缺失不等于零。</li>
+			<li><a href="https://pandas.pydata.org/docs/user_guide/visualization.html" target="_blank" rel="noopener noreferrer">pandas：图表</a>：数据图表用途；本书图例自行设计。</li>
+			<li><a href="https://www.postgresql.org/docs/current/tutorial-transactions.html" target="_blank" rel="noopener noreferrer">PostgreSQL：事务</a>：把步骤组成整体操作，提交与取消。</li></ul></details>
+			<nav class="chapter-nav"><a href="#program-storage">← 上一篇</a><a href="#program-synthesis">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="program-synthesis" class="chapter" data-reader>
+			<p class="kicker">卷二　程序与数据</p>
+			<h2 id="program-synthesis-title">把整卷变成一份能和AI讨论的方案</h2>
+			<p class="book-length" data-noindex="true">正文约 2 分钟</p>
+			<p class="deck">如果要请 AI 帮你把旧报名表搬进新系统，先给它几条能代表实际情况的记录。最好有一条正常报名、两条疑似重复、两个同名读者和一条日期不全的记录。约定这些记录分别该怎样处理，再检查搬完以后怎样查回来。</p>
+			<section id="pd-complete-case" class="search-unit" data-title="从旧名单到可查询的报名记录，怎样接起各层？" data-context="卷二">
+			<h3 id="pd-complete-case-title">从旧名单到可查询的报名记录，怎样接起各层？</h3>
+			<p>请 AI 先复述旧表每列的含义，列出需要向馆员确认的条目。接着约定怎样找到同一个读者、怎样找出重复、怎样保存暂不确定的日期。再用前面的几条样本试着导入和查询。</p>
+			<p>最后把同一份样本重导一次，确认原来写入的记录没有再多一份。让馆员按活动查询，实际核对正常报名、同名读者和待核对记录分别显示在哪里。</p>
+			<figure class="diagram">
+			<ol class="flow">
+			<li><strong>表达与环境</strong>用合适语言、库和运行地点</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>步骤与结构</strong>检查、分类，按访问组织记录</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>存储与访问</strong>模型、权限、事务和查询</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>验证与退出</strong>复核结果，导出与恢复</li></ol><figcaption>同一条任务把语言、<a href="/zh/jisuanji/technology-reference/#tech-algorithm" class="tech-link">算法</a>、结构、数据库和数据处理连接起来。它们回答不同问题。</figcaption></figure></section><noscript>
+			<ul>
+			<li id="pd-ask-ai"><a href="/zh/jisuanji/reading-companion/#book-ref-pd-ask-ai">可以直接拿来讨论的八个问题</a></li>
+			<li id="pd-ask-ai-title"><a href="/zh/jisuanji/reading-companion/#book-ref-pd-ask-ai-title">可以直接拿来讨论的八个问题</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-program-synthesis">查本章的原例、技术对照和细节</a></p><aside class="book-judgment">
+			<h3>走到这里，可以先怎么做？</h3>
+			<p>先看数据库跟着谁运行。如果只是馆员在一台设备录入并核对，SQLite 可以先试。不同应用要共同访问，或者要承受集中写入时，再评估由服务统一读写的数据库。两种方案都先跑一次重复提交和备份恢复。</p>
+			<p>名单的规则已经写清，报名开放的第一分钟却来了很多人。下一卷要看多人同时提交和网站临时坏掉时，谁来处理。</p>
+			<p><a href="/zh/jisuanji/backend-and-ops/#ops-intro">继续读卷三</a></p></aside>
+			<details class="sources"><summary>本章依据、核验日期与判断范围</summary>
+			<p>直接依据核验：2026-11-17。历史节点区分研究、公开与发布；概念不强行指定唯一诞生年。 下列资料支持对应事实；产品例子、比较顺序及采用建议为本书教学分析。</p>
+			<ul>
+			<li><a href="https://xlinux.nist.gov/dads/HTML/algorithm.html" target="_blank" rel="noopener noreferrer">NIST：算法</a>：为得到结果而可计算执行的一组步骤。</li>
+			<li><a href="https://www.postgresql.org/docs/current/ddl.html" target="_blank" rel="noopener noreferrer">PostgreSQL：定义数据</a>：表、列、键及结构定义。</li>
+			<li><a href="https://www.postgresql.org/docs/current/tutorial-transactions.html" target="_blank" rel="noopener noreferrer">PostgreSQL：事务</a>：把步骤组成整体操作，提交与取消。</li>
+			<li><a href="https://pandas.pydata.org/docs/getting_started/intro_tutorials/02_read_write.html" target="_blank" rel="noopener noreferrer">pandas：表格数据读写</a>：文件读写与表格处理入口。</li></ul></details>
+			<nav class="chapter-nav"><a href="#program-datawork">← 上一篇</a><a href="/zh/jisuanji/#catalog">完整目录</a><a href="#top">本卷入口</a></nav>
+			<nav class="chapter-nav"><a href="/zh/jisuanji/backend-and-ops/">继续卷三：后台、上线与长期运行</a></nav></article></div>
+
+<book-slot name="footer"></book-slot>

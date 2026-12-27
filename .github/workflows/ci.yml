@@ -1,0 +1,27 @@
+name: Book checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: python -m pip install -r requirements.txt
+      - run: python -B scripts/book_cli.py build
+      - run: python -B scripts/book_cli.py check
+      - run: python -B tests/check_license.py
+      - run: npm install --no-save --ignore-scripts playwright-core@1.66.0
+      - run: node tests/check_experience.cjs dist/web
+      - run: node tests/check_experience.cjs dist/offline
+      - run: node tests/check_reader.cjs dist/offline
+      - run: python -B tests/check_web_reader.py

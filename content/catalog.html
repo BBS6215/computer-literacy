@@ -1,0 +1,1134 @@
+<header id="top" class="home-intro">
+			<p class="eyebrow">给零基础产品创造者的中文读物</p>
+			<h1>计算机技术通识</h1>
+			<p class="lead">看懂技术负责什么，再判断怎样把它们组合成产品。</p>
+			<p>想做产品、又想看懂 AI 给的方案，可以跟着图书馆的七个需求读。遇到一个名词或具体问题时，也可以直接去查。</p>
+			<ul class="book-route-list">
+			<li><a href="/zh/jisuanji/web-apps-and-tech-choices/#intro">顺读全书</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/">查技术</a></li>
+			<li><a href="/zh/jisuanji/reading-companion/#glossary">查名词</a></li>
+			<li><a href="/zh/jisuanji/reading-companion/#practice-patterns">查做法</a></li></ul>
+			<details id="intro-route"><summary>约两小时的入门路线</summary>
+			<p>读完 28 篇选读，跟着图书馆从做网站走到设计产品。可以分几次读，随时回到这里继续。</p>
+			<ol>
+			<li><strong>卷一 · 网站与 Web</strong>　<a href="/zh/jisuanji/web-apps-and-tech-choices/#intro">网站是什么？</a>　<a href="/zh/jisuanji/web-apps-and-tech-choices/#web-workings">为什么能在手机上看到图书馆的通知？</a>　<a href="/zh/jisuanji/web-apps-and-tech-choices/#web-interaction">填完报名表，信息去了哪里？</a>　<a href="/zh/jisuanji/web-apps-and-tech-choices/#web-build-or-buy">现成系统、低代码与自行开发，怎样决定</a></li>
+			<li><strong>卷二 · 程序与数据</strong>　<a href="/zh/jisuanji/programs-and-data/#program-intro">程序和数据是什么？</a>　<a href="/zh/jisuanji/programs-and-data/#program-language">第一章 · 你写的规则，计算机怎样执行？</a>　<a href="/zh/jisuanji/programs-and-data/#program-algorithms">第二章 · 步骤和信息怎样组织，才更容易处理</a>　<a href="/zh/jisuanji/programs-and-data/#program-storage">第三章 · 数据怎样长期保存、查询和保持一致</a>　<a href="/zh/jisuanji/programs-and-data/#program-datawork">第四章 · 杂乱记录怎样变成可使用的数据</a></li>
+			<li><strong>卷三 · 后台与长期运行</strong>　<a href="/zh/jisuanji/backend-and-ops/#ops-intro">后台是什么？为什么产品上线以后还要维护？</a>　<a href="/zh/jisuanji/backend-and-ops/#ops-backend">第一章 · 后台与接口怎样组成可靠的处理流程</a>　<a href="/zh/jisuanji/backend-and-ops/#ops-hosting">第二章 · 托管与自管，谁替你承担什么</a>　<a href="/zh/jisuanji/backend-and-ops/#ops-deploy">第三章 · 从本机到云端，一条发布链怎样接好</a>　<a href="/zh/jisuanji/backend-and-ops/#ops-security">第六章 · 安全、隐私与恢复，怎样变成日常工作</a></li>
+			<li><strong>卷四 · 小程序与手机 App</strong>　<a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-intro">手机网页、小程序和手机 App，分别是什么？</a>　<a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-mini-runtime">第一章 · 微信小程序在哪里运行，扫码借书经过哪里？</a>　<a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-common">把离线、通知和设备连接接成完整体验</a></li>
+			<li><strong>卷五 · AI 与数据应用</strong>　<a href="/zh/jisuanji/ai-applications/#ai-intro">AI 放进产品以后，究竟在做什么？</a>　<a href="/zh/jisuanji/ai-applications/#ai-models">第二章 · 大模型怎样处理文字，上下文又是什么</a>　<a href="/zh/jisuanji/ai-applications/#ai-retrieval">第四章 · 怎样用馆藏资料回答读者的问题？</a>　<a href="/zh/jisuanji/ai-applications/#ai-evaluation">第六章 · 怎样判断效果，怎样保护资料与动作</a></li>
+			<li><strong>卷六 · 桌面与硬件</strong>　<a href="/zh/jisuanji/desktop-and-embedded/#device-intro">桌面软件和智能硬件，分别在哪里工作？</a>　<a href="/zh/jisuanji/desktop-and-embedded/#equipment-core">第四章 · 一个温度记录仪里有哪些部件？</a>　<a href="/zh/jisuanji/desktop-and-embedded/#hardware-case">实践三：古籍室的温湿度怎样测量、保存和上报？</a></li>
+			<li><strong>卷七 · 计算基础与设计</strong>　<a href="/zh/jisuanji/computing-and-product-engineering/#foundations-intro">手机和电脑靠什么运行程序、保存内容和通信？</a>　<a href="/zh/jisuanji/computing-and-product-engineering/#foundations-network">第四章 · 互联网如何把请求送到服务</a>　<a href="/zh/jisuanji/computing-and-product-engineering/#foundations-interaction">第五章 · 界面怎样让人完成任务</a>　<a href="/zh/jisuanji/computing-and-product-engineering/#foundations-finish">从一个想法走到可以维护的产品</a></li></ol></details>
+			<p class="small">本在线版基于《计算机技术通识》v9.9.1 阅读校订版整理。</p></header>
+
+<book-slot name="reading-controls"></book-slot>
+
+<book-slot name="search"></book-slot>
+
+<section id="book-overview" class="book-overview" aria-labelledby="book-overview-title">
+<h2 id="book-overview-title">全书全景</h2>
+<p class="book-overview-intro">从你想弄懂的问题进入。每卷都可以独立阅读，遇到陌生技术时可回查档案。</p>
+<ul class="book-volumes">
+			<li><a href="/zh/jisuanji/web-apps-and-tech-choices/"><span class="vol-number">卷一</span><strong>网站与 Web 应用</strong><span class="vol-question">网页怎样显示？做一个网站时，各层的技术怎样搭配？</span></a>
+			<details class="home-volume-chapters"><summary aria-label="网站与 Web 应用 的章节">章节</summary>
+			<ul>
+			<li><a href="/zh/jisuanji/web-apps-and-tech-choices/#intro">网站是什么？</a></li>
+			<li><a href="/zh/jisuanji/web-apps-and-tech-choices/#web-workings">为什么能在手机上看到图书馆的通知？</a></li>
+			<li><a href="/zh/jisuanji/web-apps-and-tech-choices/#web-interaction">填完报名表，信息去了哪里？</a></li>
+			<li><a href="/zh/jisuanji/web-apps-and-tech-choices/#web-evolution">Web 应用怎样演变</a></li>
+			<li><a href="/zh/jisuanji/web-apps-and-tech-choices/#web-stacks">同一个网站，两套技术栈怎样比较</a></li>
+			<li><a href="/zh/jisuanji/web-apps-and-tech-choices/#web-three-layers">外观、交互构件和数据访问，分别怎样选择</a></li>
+			<li><a href="/zh/jisuanji/web-apps-and-tech-choices/#web-build-or-buy">现成系统、低代码与自行开发，怎样决定</a></li>
+			<li><a href="/zh/jisuanji/web-apps-and-tech-choices/#web-ui-choice">界面工具怎样选，原生网页与组件路线</a></li>
+			<li><a href="/zh/jisuanji/web-apps-and-tech-choices/#web-framework-choice">应用框架怎样选，Next.js、Nuxt 与 Astro</a></li></ul></details></li>
+			<li><a href="/zh/jisuanji/programs-and-data/"><span class="vol-number">卷二</span><strong>程序与数据</strong><span class="vol-question">一条记录怎样被程序处理、保存和找回？</span></a>
+			<details class="home-volume-chapters"><summary aria-label="程序与数据 的章节">章节</summary>
+			<ul>
+			<li><a href="/zh/jisuanji/programs-and-data/#program-intro">程序和数据是什么？</a></li>
+			<li><a href="/zh/jisuanji/programs-and-data/#program-language">第一章 · 你写的规则，计算机怎样执行？</a></li>
+			<li><a href="/zh/jisuanji/programs-and-data/#program-algorithms">第二章 · 步骤和信息怎样组织，才更容易处理</a></li>
+			<li><a href="/zh/jisuanji/programs-and-data/#program-storage">第三章 · 数据怎样长期保存、查询和保持一致</a></li>
+			<li><a href="/zh/jisuanji/programs-and-data/#program-datawork">第四章 · 杂乱记录怎样变成可使用的数据</a></li>
+			<li><a href="/zh/jisuanji/programs-and-data/#program-synthesis">把整卷变成一份能和AI讨论的方案</a></li></ul></details></li>
+			<li><a href="/zh/jisuanji/backend-and-ops/"><span class="vol-number">卷三</span><strong>后台、上线与长期运行</strong><span class="vol-question">怎样让别人用得上产品，并在更新或故障后继续用？</span></a>
+			<details class="home-volume-chapters"><summary aria-label="后台、上线与长期运行 的章节">章节</summary>
+			<ul>
+			<li><a href="/zh/jisuanji/backend-and-ops/#ops-intro">后台是什么？为什么产品上线以后还要维护？</a></li>
+			<li><a href="/zh/jisuanji/backend-and-ops/#ops-backend">第一章 · 后台与接口怎样组成可靠的处理流程</a></li>
+			<li><a href="/zh/jisuanji/backend-and-ops/#ops-hosting">第二章 · 托管与自管，谁替你承担什么</a></li>
+			<li><a href="/zh/jisuanji/backend-and-ops/#ops-deploy">第三章 · 从本机到云端，一条发布链怎样接好</a></li>
+			<li><a href="/zh/jisuanji/backend-and-ops/#ops-architecture">第四章 · 什么时候需要把一个程序拆开？</a></li>
+			<li><a href="/zh/jisuanji/backend-and-ops/#ops-delivery">第五章 · 团队怎样持续改软件，怎样放心交付</a></li>
+			<li><a href="/zh/jisuanji/backend-and-ops/#ops-security">第六章 · 安全、隐私与恢复，怎样变成日常工作</a></li>
+			<li><a href="/zh/jisuanji/backend-and-ops/#ops-synthesis">把“上线方案”说成一套可以检查的安排</a></li>
+			<li><a href="/zh/jisuanji/backend-and-ops/#ops-patterns">五组后台运行做法：从问题回到完整安排</a></li>
+			<li><a href="/zh/jisuanji/backend-and-ops/#payment-case">收费与对账</a></li>
+			<li><a href="/zh/jisuanji/backend-and-ops/#retirement-case">迁移与停服</a></li></ul></details></li>
+			<li><a href="/zh/jisuanji/mini-programs-and-mobile-apps/"><span class="vol-number">卷四</span><strong>小程序与手机 App</strong><span class="vol-question">同一项功能做成小程序、iOS 或安卓 App，取舍在哪里？</span></a>
+			<details class="home-volume-chapters"><summary aria-label="小程序与手机 App 的章节">章节</summary>
+			<ul>
+			<li><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-intro">手机网页、小程序和手机 App，分别是什么？</a></li>
+			<li><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-mini-runtime">第一章 · 微信小程序在哪里运行，扫码借书经过哪里？</a></li>
+			<li><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-mini-routes">第二章 · 原生小程序、Taro、uni-app，分别省了什么</a></li>
+			<li><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-mini-release">第三章 · 小程序怎样从本机进入用户手机，并长期维护</a></li>
+			<li><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-ios">第四章 · 怎样把一个功能做成 iPhone App？</a></li>
+			<li><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-android">第五章 · 怎样让一个安卓 App 在不同手机上都能用？</a></li>
+			<li><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-cross">第六章 · 跨平台究竟共享什么，Flutter、React Native和KMP怎样比较</a></li>
+			<li><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-common">把离线、通知和设备连接接成完整体验</a></li>
+			<li><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-synthesis">为同一个产品选择客户端，写成一套完整方案</a></li>
+			<li><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#platform-choice">同一个笔记产品，应该做在哪些平台</a></li></ul></details></li>
+			<li><a href="/zh/jisuanji/ai-applications/"><span class="vol-number">卷五</span><strong>AI 与数据应用</strong><span class="vol-question">怎样加上摘要或资料问答，并判断 AI 答得对不对？</span></a>
+			<details class="home-volume-chapters"><summary aria-label="AI 与数据应用 的章节">章节</summary>
+			<ul>
+			<li><a href="/zh/jisuanji/ai-applications/#ai-intro">AI 放进产品以后，究竟在做什么？</a></li>
+			<li><a href="/zh/jisuanji/ai-applications/#ai-learning">第一章 · 从写规则到从样例学习，程序发生了什么变化</a></li>
+			<li><a href="/zh/jisuanji/ai-applications/#ai-models">第二章 · 大模型怎样处理文字，上下文又是什么</a></li>
+			<li><a href="/zh/jisuanji/ai-applications/#ai-product">第三章 · 怎样把书目摘要接进产品？</a></li>
+			<li><a href="/zh/jisuanji/ai-applications/#ai-retrieval">第四章 · 怎样用馆藏资料回答读者的问题？</a></li>
+			<li><a href="/zh/jisuanji/ai-applications/#ai-agents">第五章 · 从工具调用到智能体，谁决定、谁执行</a></li>
+			<li><a href="/zh/jisuanji/ai-applications/#ai-evaluation">第六章 · 怎样判断效果，怎样保护资料与动作</a></li>
+			<li><a href="/zh/jisuanji/ai-applications/#ai-runtime">第七章 · 设备端、云端与组合运行，怎样比较</a></li>
+			<li><a href="/zh/jisuanji/ai-applications/#ai-synthesis">把AI方案写成任务、证据与运行安排</a></li></ul></details></li>
+			<li><a href="/zh/jisuanji/desktop-and-embedded/"><span class="vol-number">卷六</span><strong>桌面软件与智能硬件</strong><span class="vol-question">桌面程序怎样操作本机？设备怎样感知、处理和联网？</span></a>
+			<details class="home-volume-chapters"><summary aria-label="桌面软件与智能硬件 的章节">章节</summary>
+			<ul>
+			<li><a href="/zh/jisuanji/desktop-and-embedded/#device-intro">桌面软件和智能硬件，分别在哪里工作？</a></li>
+			<li><a href="/zh/jisuanji/desktop-and-embedded/#desktop-native">第一章 · 桌面软件怎样接到本机系统</a></li>
+			<li><a href="/zh/jisuanji/desktop-and-embedded/#desktop-cross">第二章 · Electron、Tauri、Qt怎样组成完整桌面方案</a></li>
+			<li><a href="/zh/jisuanji/desktop-and-embedded/#desktop-automation">第三章 · 脚本、浏览器扩展和自动化，怎样选择入口</a></li>
+			<li><a href="/zh/jisuanji/desktop-and-embedded/#equipment-core">第四章 · 一个温度记录仪里有哪些部件？</a></li>
+			<li><a href="/zh/jisuanji/desktop-and-embedded/#equipment-software">第五章 · 设备上的程序怎样运行，怎样保留数据</a></li>
+			<li><a href="/zh/jisuanji/desktop-and-embedded/#equipment-connect">第六章 · 设备怎样连接世界，按层次比较接口与网络</a></li>
+			<li><a href="/zh/jisuanji/desktop-and-embedded/#equipment-physical">第七章 · 供电、外壳与环境，怎样改变技术选择</a></li>
+			<li><a href="/zh/jisuanji/desktop-and-embedded/#equipment-product">第八章 · 从原型到长期使用，还差哪些工作</a></li>
+			<li><a href="/zh/jisuanji/desktop-and-embedded/#device-synthesis">把软件与硬件放进同一份完整方案</a></li>
+			<li><a href="/zh/jisuanji/desktop-and-embedded/#hardware-case">实践三：古籍室的温湿度怎样测量、保存和上报？</a></li></ul></details></li>
+			<li><a href="/zh/jisuanji/computing-and-product-engineering/"><span class="vol-number">卷七</span><strong>计算基础与产品工程理念</strong><span class="vol-question">一次保存靠哪些计算和通信能力？怎样把产品做清楚、做可靠？</span></a>
+			<details class="home-volume-chapters"><summary aria-label="计算基础与产品工程理念 的章节">章节</summary>
+			<ul>
+			<li><a href="/zh/jisuanji/computing-and-product-engineering/#foundations-intro">手机和电脑靠什么运行程序、保存内容和通信？</a></li>
+			<li><a href="/zh/jisuanji/computing-and-product-engineering/#foundations-information">第一章 · 信息如何变成计算机能处理的内容</a></li>
+			<li><a href="/zh/jisuanji/computing-and-product-engineering/#foundations-resources">第二章 · 处理器、内存与存储怎样配合</a></li>
+			<li><a href="/zh/jisuanji/computing-and-product-engineering/#foundations-os">第三章 · 操作系统替程序管理什么</a></li>
+			<li><a href="/zh/jisuanji/computing-and-product-engineering/#foundations-network">第四章 · 互联网如何把请求送到服务</a></li>
+			<li><a href="/zh/jisuanji/computing-and-product-engineering/#foundations-interaction">第五章 · 界面怎样让人完成任务</a></li>
+			<li><a href="/zh/jisuanji/computing-and-product-engineering/#foundations-principles">第六章 · 一句「要简洁」，怎样变成能验证的做法？</a></li>
+			<li><a href="/zh/jisuanji/computing-and-product-engineering/#linear-case">理解 Linear：好体验背后的取舍</a></li>
+			<li><a href="/zh/jisuanji/computing-and-product-engineering/#foundations-finish">从一个想法走到可以维护的产品</a></li></ul></details></li></ul>
+<div class="book-route">
+			<h3>想做一个能跨设备使用、还能问答的笔记产品</h3>
+			<ol>
+			<li><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-intro">选入口和手机端形态</a></li>
+			<li><a href="/zh/jisuanji/backend-and-ops/#ops-intro">接上后台并上线</a></li>
+			<li><a href="/zh/jisuanji/ai-applications/#ai-rag-flow">让 AI 按笔记回答</a></li></ol></div>
+<details class="home-tool"><summary>按专题查完整目录</summary>
+			<section id="catalog" class="catalog">
+			<h2>按七卷查看完整目录</h2>
+			<p>七卷均可在线阅读。</p>
+			<section class="volume-directory">
+			<h3>卷1 · 网站与 Web 应用、技术栈比较</h3>
+			<p class="goal">读完能够：既看懂运行原理，也能比较具体工具和整套方案。</p>
+			<ul class="available-topics">
+			<li id="chapter-8" class="planned search-unit" data-title="网站怎样运转" data-context="章节" data-noindex="true"><a href="/zh/jisuanji/web-apps-and-tech-choices/#web-workings">为什么能在手机上看到图书馆的通知？</a>
+			<p><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-html">HTML</a>、<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-css">CSS</a>、<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-javascript">JavaScript</a>、前端、后端、API、登录与权限</p><span class="small muted">完整讲解</span></li>
+			<li id="chapter-9" class="planned search-unit" data-title="Web 应用怎样演变" data-context="章节" data-noindex="true"><a href="/zh/jisuanji/web-apps-and-tech-choices/#web-evolution">Web 应用怎样演变</a>
+			<p>静态与动态、Ajax、组件、<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-spa">SPA</a>、<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-csr">CSR</a>、<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-ssr">SSR</a>、<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-ssg">SSG</a></p><span class="small muted">完整讲解</span></li>
+			<li id="chapter-22" class="planned search-unit" data-title="同一个网站，两套技术栈" data-context="章节" data-noindex="true"><a href="/zh/jisuanji/web-apps-and-tech-choices/#web-stacks">同一个网站，两套技术栈</a>
+			<p><a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-nextjs">Next.js</a>＋<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-supabase">Supabase</a>＋<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-vercel">Vercel</a>；<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-vue">Vue</a>＋<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-django">Django</a>＋<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-postgresql">PostgreSQL</a>＋云服务器</p><span class="small muted">完整实践案例</span></li>
+			<li id="chapter-20" class="available-topic" data-title="界面工具怎样选" data-context="卷1" data-noindex="true"><a href="/zh/jisuanji/web-apps-and-tech-choices/#web-ui-choice">界面工具怎样选</a>
+			<p>原生网页、<span class="tech-link">React</span>、<span class="tech-link">Vue</span>、<span class="tech-link">Svelte</span>；复杂度与团队熟悉程度</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/reading-companion/#book-ref-stack-web-tools">阅读相关说明</a></li>
+			<li id="chapter-21" class="available-topic" data-title="应用框架怎样选" data-context="卷1" data-noindex="true"><a href="/zh/jisuanji/web-apps-and-tech-choices/#web-framework-choice">应用框架怎样选</a>
+			<p><span class="tech-link">Next.js</span>、<span class="tech-link">Nuxt</span>、<span class="tech-link">Astro</span>；公开内容、工作台与混合页面</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/reading-companion/#book-ref-stack-web-tools">阅读相关说明</a></li>
+			<li id="chapter-23" class="available-topic" data-title="现成系统、低代码与自行开发" data-context="卷1" data-noindex="true"><a href="/zh/jisuanji/web-apps-and-tech-choices/#web-build-or-buy">现成系统、低代码与自行开发</a>
+			<p>功能边界、扩展、费用、数据导出与后续维护</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/reading-companion/#method-judge">相关做法或阶段提醒</a></li></ul>
+			<p><a href="/zh/jisuanji/web-apps-and-tech-choices/">进入卷一</a></p></section>
+			<section class="volume-directory">
+			<h3>卷2 · 程序与数据</h3>
+			<p class="goal">读完能够：分清语言、工具和数据组织方式。</p>
+			<p class="small muted">本卷包括以下四个主题。</p>
+			<ul class="available-topics">
+			<li id="chapter-4" class="available-topic" data-title="语言、编程思路与运行环境" data-context="卷二" data-noindex="true"><a href="/zh/jisuanji/programs-and-data/#program-language">语言、编程思路与运行环境</a>
+			<p>C/C++、Java、Python、<span class="tech-link">JavaScript</span>、<span class="tech-link">TypeScript</span>、Go、Rust；库、框架、运行时</p><span class="small muted">重点章节</span></li>
+			<li id="chapter-5" class="available-topic" data-title="算法与数据结构的用途" data-context="卷二" data-noindex="true"><a href="/zh/jisuanji/programs-and-data/#program-algorithms">算法与数据结构的用途</a>
+			<p>步骤、查找、排序、列表与映射、时间与空间代价</p><span class="small muted">重点章节</span></li>
+			<li id="chapter-6" class="available-topic" data-title="数据库、缓存与搜索" data-context="卷二" data-noindex="true"><a href="/zh/jisuanji/programs-and-data/#program-storage">数据库、缓存与搜索</a>
+			<p><span class="tech-link">PostgreSQL</span>、<span class="tech-link">MySQL</span>、<span class="tech-link">SQLite</span>、<span class="tech-link">MongoDB</span>、<span class="tech-link">Redis</span>；事务、索引与数据模型</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/reading-companion/#pattern-search">相关做法或阶段提醒</a></li>
+			<li id="chapter-19" class="available-topic" data-title="数据怎样整理与分析" data-context="卷二" data-noindex="true"><a href="/zh/jisuanji/programs-and-data/#program-datawork">数据怎样整理与分析</a>
+			<p>文件、表格、数据清洗、批量处理、分析与可视化</p><span class="small muted">重点章节</span></li></ul>
+			<p><a href="/zh/jisuanji/programs-and-data/">从卷二导读开始</a></p></section>
+			<section class="volume-directory">
+			<h3>卷3 · 后台、上线与长期运行</h3>
+			<p class="goal">读完能够：理解“能运行”之后仍需承担的责任。</p>
+			<p class="small muted">本卷包括以下六个主题。</p>
+			<ul class="available-topics">
+			<li id="chapter-38" class="available-topic" data-title="后台框架与接口组合" data-context="卷三" data-noindex="true"><a href="/zh/jisuanji/backend-and-ops/#ops-backend">后台框架与接口组合</a>
+			<p><span class="tech-link">Node.js</span> 生态、<span class="tech-link">Django</span>、<span class="tech-link">Flask</span>、<span class="tech-link">FastAPI</span>；其他重要后台生态</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/reading-companion/#book-ref-stack-backend">阅读相关说明</a></li>
+			<li id="chapter-39" class="available-topic" data-title="托管后台与自管服务" data-context="卷三" data-noindex="true"><a href="/zh/jisuanji/backend-and-ops/#ops-hosting">托管后台与自管服务</a>
+			<p><span class="tech-link">Supabase</span>、<span class="tech-link">Firebase</span>、身份、权限、文件、数据库与迁移</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/web-apps-and-tech-choices/#stack-data">阅读相关说明</a> · <a class="small" href="/zh/jisuanji/backend-and-ops/#pattern-data">相关做法或阶段提醒</a></li>
+			<li id="chapter-11" class="available-topic" data-title="从本机到云端" data-context="卷三" data-noindex="true"><a href="/zh/jisuanji/backend-and-ops/#ops-deploy">从本机到云端</a>
+			<p>构建、部署、<span class="tech-link">静态托管</span>、<span class="tech-link">Serverless</span>、云服务器、CDN、容器</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/backend-and-ops/#pattern-release">相关做法或阶段提醒</a></li>
+			<li id="chapter-12" class="available-topic" data-title="架构怎样随需求变化" data-context="卷三" data-noindex="true"><a href="/zh/jisuanji/backend-and-ops/#ops-architecture">架构怎样随需求变化</a>
+			<p>模块、单体、微服务、分布式、队列与容器编排</p><span class="small muted">重点章节</span></li>
+			<li id="chapter-13" class="available-topic" data-title="团队怎样持续改软件" data-context="卷三" data-noindex="true"><a href="/zh/jisuanji/backend-and-ops/#ops-delivery">团队怎样持续改软件</a>
+			<p>Git、测试、持续集成与交付、日志、监控、敏捷与版本兼容</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/backend-and-ops/#pattern-release">相关做法或阶段提醒</a></li>
+			<li id="chapter-14" class="available-topic" data-title="安全、隐私与恢复" data-context="卷三" data-noindex="true"><a href="/zh/jisuanji/backend-and-ops/#ops-security">安全、隐私与恢复</a>
+			<p>身份认证、授权、密钥、漏洞、数据隔离、备份与恢复</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/backend-and-ops/#pattern-identity">相关做法或阶段提醒</a></li></ul>
+			<p><a href="/zh/jisuanji/backend-and-ops/">从卷三导读开始</a></p></section>
+			<section class="volume-directory">
+			<h3>卷4 · 小程序与手机 App</h3>
+			<p class="goal">读完能够：理解宿主平台、原生路线与多端工具的取舍。</p>
+			<p class="goal">读完能够：iOS、安卓和共享代码路线分别理解。</p>
+			<ul class="available-topics">
+			<li id="chapter-10" class="planned search-unit" data-title="同一个笔记产品，应该做在哪些平台" data-context="章节" data-noindex="true"><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#platform-choice">同一个笔记产品，应该做在哪些平台</a>
+			<p>网站、小程序、iOS、安卓、桌面；离线、通知、录音与设备连接</p><span class="small muted">完整实践案例</span></li>
+			<li id="chapter-24" class="available-topic" data-title="微信小程序在哪里运行" data-context="卷四" data-noindex="true"><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-mini-runtime">微信小程序在哪里运行</a>
+			<p>宿主、页面结构、平台 API、身份映射、权限与数据</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/mini-programs-and-mobile-apps/#platform-mini">阅读相关说明</a></li>
+			<li id="chapter-25" class="available-topic" data-title="原生小程序与多端工具" data-context="卷四" data-noindex="true"><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-mini-routes">原生小程序与多端工具</a>
+			<p>原生方式、Taro、uni-app；复用范围、差异与调试</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/mini-programs-and-mobile-apps/#platform-mini">阅读相关说明</a></li>
+			<li id="chapter-26" class="available-topic" data-title="小程序如何发布与维护" data-context="卷四" data-noindex="true"><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-mini-release">小程序如何发布与维护</a>
+			<p>真机测试、平台要求、隐私声明、版本发布与接口兼容</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/reading-companion/#stage-app">相关做法或阶段提醒</a></li>
+			<li id="chapter-27" class="available-topic" data-title="iOS 原生路线" data-context="卷四" data-noindex="true"><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-ios">iOS 原生路线</a>
+			<p>Swift、Objective-C；SwiftUI、UIKit；Xcode、系统能力与分发</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/mini-programs-and-mobile-apps/#platform-ios">阅读相关说明</a> · <a class="small" href="/zh/jisuanji/reading-companion/#book-ref-platform-failure-paths">相关做法或阶段提醒</a></li>
+			<li id="chapter-28" class="available-topic" data-title="安卓原生路线" data-context="卷四" data-noindex="true"><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-android">安卓原生路线</a>
+			<p>Kotlin、Java；Compose、Views；设备差异、权限与后台任务</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/mini-programs-and-mobile-apps/#platform-android">阅读相关说明</a> · <a class="small" href="/zh/jisuanji/reading-companion/#book-ref-platform-failure-paths">相关做法或阶段提醒</a></li>
+			<li id="chapter-29" class="available-topic" data-title="跨平台移动路线" data-context="卷四" data-noindex="true"><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-cross">跨平台移动路线</a>
+			<p>Flutter、React Native、Kotlin Multiplatform；共享逻辑、共享界面和适配</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/mini-programs-and-mobile-apps/#platform-cross">阅读相关说明</a></li></ul>
+			<p><a href="/zh/jisuanji/mini-programs-and-mobile-apps/">从卷四导读开始</a></p></section>
+			<section class="volume-directory">
+			<h3>卷5 · AI 与数据应用</h3>
+			<p class="goal">读完能够：分清模型、应用和围绕模型的工程。</p>
+			<p class="small muted">本卷包括以下三个主题。</p>
+			<ul class="available-topics">
+			<li id="chapter-15" class="available-topic" data-title="从规则到学习" data-context="卷五" data-noindex="true"><a href="/zh/jisuanji/ai-applications/#ai-learning">从规则到学习</a>
+			<p>机器学习、神经网络、训练、推理、Transformer、大模型</p><span class="small muted">重点章节</span></li>
+			<li id="chapter-16" class="available-topic" data-title="把 AI 放进产品" data-context="卷五" data-noindex="true"><a href="/zh/jisuanji/ai-applications/#ai-product">把 AI 放进产品</a>
+			<p>提示、上下文、检索增强、向量检索、工具调用、智能体与评估</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/ai-applications/#pattern-ai">相关做法或阶段提醒</a></li>
+			<li id="chapter-40" class="available-topic" data-title="设备端与云端 AI" data-context="卷五" data-noindex="true"><a href="/zh/jisuanji/ai-applications/#ai-runtime">设备端与云端 AI</a>
+			<p>模型大小、响应、联网、隐私、功耗与更新</p><span class="small muted">重点章节</span></li></ul>
+			<p><a href="/zh/jisuanji/ai-applications/">从卷五导读开始</a></p></section>
+			<section class="volume-directory">
+			<h3>卷6 · 桌面软件、智能硬件与嵌入式</h3>
+			<p class="goal">读完能够：认识系统集成、跨平台桌面和轻量工具的边界。</p>
+			<p class="goal">读完能够：能判断方案，先不要求接线或绘制电路。</p>
+			<ul class="available-topics">
+			<li id="chapter-37" class="planned search-unit" data-title="联网温湿度记录设备怎样组成" data-context="章节" data-noindex="true"><a href="/zh/jisuanji/desktop-and-embedded/#hardware-case">实践三：古籍室的温湿度怎样测量、保存和上报？</a>
+			<p>本地记录、手机读取、直接联网；软硬件协作与取舍</p><span class="small muted">完整实践案例</span></li>
+			<li id="chapter-30" class="available-topic" data-title="桌面软件怎样选路线" data-context="卷六" data-noindex="true"><a href="/zh/jisuanji/desktop-and-embedded/#desktop-native">桌面软件怎样选路线</a>
+			<p>Windows、macOS、Linux；系统原生、Electron、Tauri、Qt</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/reading-companion/#book-ref-platform-desktop">阅读相关说明</a></li>
+			<li id="chapter-31" class="available-topic" data-title="脚本、浏览器扩展与自动化" data-context="卷六" data-noindex="true"><a href="/zh/jisuanji/desktop-and-embedded/#desktop-automation">脚本、浏览器扩展与自动化</a>
+			<p>重复任务、本机权限、扩展 API、分发与更新</p><span class="small muted">重点章节</span></li>
+			<li id="chapter-32" class="available-topic" data-title="从传感器到处理芯片" data-context="卷六" data-noindex="true"><a href="/zh/jisuanji/desktop-and-embedded/#equipment-core">从传感器到处理芯片</a>
+			<p>感知、执行、MCU、SoC、模块、开发板；ESP32、STM32、树莓派</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/reading-companion/#book-ref-hardware-brain">阅读相关说明</a></li>
+			<li id="chapter-33" class="available-topic" data-title="设备上的程序怎样运行" data-context="卷六" data-noindex="true"><a href="/zh/jisuanji/desktop-and-embedded/#equipment-software">设备上的程序怎样运行</a>
+			<p>固件、裸机、RTOS、嵌入式 Linux；Arduino、MicroPython、厂家 SDK</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/reading-companion/#book-ref-hardware-firmware">阅读相关说明</a></li>
+			<li id="chapter-34" class="available-topic" data-title="设备怎样连接世界" data-context="卷六" data-noindex="true"><a href="/zh/jisuanji/desktop-and-embedded/#equipment-connect">设备怎样连接世界</a>
+			<p>设备内部总线、蓝牙、Wi-Fi、蜂窝网络、HTTP、MQTT</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/desktop-and-embedded/#hardware-connect">阅读相关说明</a></li>
+			<li id="chapter-35" class="available-topic" data-title="供电、结构与使用环境" data-context="卷六" data-noindex="true"><a href="/zh/jisuanji/desktop-and-embedded/#equipment-physical">供电、结构与使用环境</a>
+			<p>功耗、续航、电池、尺寸、外壳、散热与测量位置</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/reading-companion/#book-ref-hardware-power">阅读相关说明</a></li>
+			<li id="chapter-36" class="available-topic" data-title="从原型到长期使用" data-context="卷六" data-noindex="true"><a href="/zh/jisuanji/desktop-and-embedded/#equipment-product">从原型到长期使用</a>
+			<p>电路板、打样、测试、生产、供货、认证、OTA、维修与停止服务</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/desktop-and-embedded/#hardware-product">阅读相关说明</a> · <a class="small" href="/zh/jisuanji/desktop-and-embedded/#pattern-device">相关做法或阶段提醒</a></li></ul>
+			<p><a href="/zh/jisuanji/desktop-and-embedded/">从卷六导读开始</a></p></section>
+			<section class="volume-directory">
+			<h3>卷7 · 计算与通信基础、设计产品工程理念</h3>
+			<p class="goal">读完能够：看懂程序运行的物理和系统基础。</p>
+			<p class="goal">读完能够：学会结合用户、任务和成本理解一种做法。</p>
+			<ul class="available-topics">
+			<li id="chapter-18" class="planned search-unit" data-title="设计、产品与工程的取舍" data-context="已有理念案例" data-noindex="true"><a href="/zh/jisuanji/computing-and-product-engineering/#linear-case">设计、产品与工程的取舍</a> <span class="badge ">已有理念案例</span>
+			<p>用户需求、迭代、模块化、简洁、扩展；Linear 案例</p><span class="small muted">理念案例</span> · <a class="small" href="/zh/jisuanji/reading-companion/#mature-methods">相关做法或阶段提醒</a></li>
+			<li id="chapter-1" class="available-topic" data-title="信息与计算" data-context="卷7" data-noindex="true"><a href="/zh/jisuanji/computing-and-product-engineering/#foundations-information">信息与计算</a>
+			<p>二进制、位与字节、字符编码、程序与指令</p><span class="small muted">重点章节</span></li>
+			<li id="chapter-2" class="available-topic" data-title="处理器、内存与存储" data-context="卷7" data-noindex="true"><a href="/zh/jisuanji/computing-and-product-engineering/#foundations-resources">处理器、内存与存储</a>
+			<p>CPU、GPU、内存、SSD；速度、容量与成本</p><span class="small muted">重点章节</span></li>
+			<li id="chapter-3" class="available-topic" data-title="操作系统替你管什么" data-context="卷7" data-noindex="true"><a href="/zh/jisuanji/computing-and-product-engineering/#foundations-os">操作系统替你管什么</a>
+			<p>进程、文件、权限、操作系统、虚拟机</p><span class="small muted">重点章节</span></li>
+			<li id="chapter-7" class="available-topic" data-title="互联网怎样连接服务" data-context="卷7" data-noindex="true"><a href="/zh/jisuanji/computing-and-product-engineering/#foundations-network">互联网怎样连接服务</a>
+			<p>域名、IP、DNS、HTTP、HTTPS、TLS</p><span class="small muted">重点章节</span></li>
+			<li id="chapter-17" class="available-topic" data-title="界面与交互的基本功" data-context="卷7" data-noindex="true"><a href="/zh/jisuanji/computing-and-product-engineering/#foundations-interaction">界面与交互的基本功</a>
+			<p>信息层级、反馈、一致性、可访问性、设计系统</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/reading-companion/#pattern-ui">相关做法或阶段提醒</a></li>
+			<li id="chapter-41" class="available-topic" data-title="其他有影响力的原则与案例" data-context="卷7" data-noindex="true"><a href="/zh/jisuanji/computing-and-product-engineering/#foundations-principles">其他有影响力的原则与案例</a>
+			<p>Apple 人机交互规范、Material Design、工程与产品原则；观点边界</p><span class="small muted">重点章节</span> · <a class="small" href="/zh/jisuanji/reading-companion/#mature-methods">相关做法或阶段提醒</a></li></ul>
+			<p><a href="/zh/jisuanji/computing-and-product-engineering/">进入卷七</a></p></section>
+			<div class="related-links">
+			<p>阅读案例</p>
+			<ul class="related-link-list">
+			<li><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#platform-choice">跨平台选择（卷四，含桌面比较）</a></li>
+			<li><a href="/zh/jisuanji/desktop-and-embedded/#hardware-case">联网设备（卷六）</a></li>
+			<li><a href="/zh/jisuanji/computing-and-product-engineering/#linear-case">Linear（卷七）</a></li></ul></div>
+			<p class="small"><a href="/zh/jisuanji/technology-reference/#review-due">查看建议查证的技术</a></p>
+			<p class="small"><a href="/zh/jisuanji/backend-and-ops/#payment-case">收费与对账</a> · <a href="/zh/jisuanji/backend-and-ops/#retirement-case">迁移与停服</a></p></section></details>
+			<p><a href="/zh/jisuanji/reading-companion/#book-extensions">按卷查延伸资料</a></p>
+			<details id="book-reading-checks"><summary>沿三件事串读七卷</summary>
+			<h3>看通知，再报名</h3>
+			<p>读者先查周日开馆时间，再提交周六读书会的报名表。接着换到馆员这边整理名单，最后看后台怎样分配最后一个名额。</p>
+			<ol>
+			<li><a href="/zh/jisuanji/web-apps-and-tech-choices/#intro">从图书馆通知开始</a></li>
+			<li><a href="/zh/jisuanji/web-apps-and-tech-choices/#work-save">看报名表怎样提交并得到答复</a></li>
+			<li><a href="/zh/jisuanji/programs-and-data/#program-intro">整理报名名单</a></li>
+			<li><a href="/zh/jisuanji/backend-and-ops/#ops-backend-verify">办理最后一个名额</a></li></ol>
+			<h3>扫书码，再确认借阅</h3>
+			<p>读者识别一本书，提交借阅，在网络不稳时也能知道去哪里确认。随后回看手机和后台怎样配合。</p>
+			<ol>
+			<li><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-intro">从手机扫码开始</a></li>
+			<li><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-mini-save">向后台提交并确认</a></li>
+			<li><a href="/zh/jisuanji/computing-and-product-engineering/#network-diagnose">沿消息和答复排查</a></li></ol>
+			<h3>问馆藏，再看设备读数</h3>
+			<p>这条路线里有两个独立例子，都从手里的信息来判断能确认什么。知道馆里收藏了哪本书，还要查这本书现在能不能借。后台没收到设备读数，要分清是已经测到、等着补传，还是当时就没测到。</p>
+			<ol>
+			<li><a href="/zh/jisuanji/ai-applications/#ai-rag-flow">检查馆藏问答</a></li>
+			<li><a href="/zh/jisuanji/desktop-and-embedded/#hardware-storage">查一次断网和补传</a></li></ol></details></section>
+
+<section class="home-resources" aria-labelledby="resources-title">
+			<h2 id="resources-title">按任务查阅</h2>
+			<details class="home-tool"><summary>编年史</summary>
+			<p>沿着年代看技术为什么出现、怎样互相影响。</p>
+			<section id="overview" class="overview">
+			<h2>计算机技术编年史</h2>
+			<p class="history-note">深色粗体标出关键事件。可同时选择多个领域，相关节点会加入同一张年表。点事件名称可读说明、来源与技术档案。</p>
+			<section class="timeline-fields" id="timeline-fields">
+			<h3 id="timeline-fields-title">按领域查看</h3>
+			<div id="timeline-controls" hidden><fieldset><legend>叠加领域</legend>
+			<div class="timeline-options"><label data-domain="0"><input type="checkbox" value="0"><span class="domain-dot" aria-hidden="true"></span>计算设备</label><label data-domain="1"><input type="checkbox" value="1"><span class="domain-dot" aria-hidden="true"></span>系统与语言</label><label data-domain="2"><input type="checkbox" value="2"><span class="domain-dot" aria-hidden="true"></span>网络与 Web</label><label data-domain="3"><input type="checkbox" value="3"><span class="domain-dot" aria-hidden="true"></span>数据组织</label><label data-domain="4"><input type="checkbox" value="4"><span class="domain-dot" aria-hidden="true"></span>网页与应用</label><label data-domain="5"><input type="checkbox" value="5"><span class="domain-dot" aria-hidden="true"></span>交付与工程</label><label data-domain="6"><input type="checkbox" value="6"><span class="domain-dot" aria-hidden="true"></span>人工智能</label><label data-domain="7"><input type="checkbox" value="7"><span class="domain-dot" aria-hidden="true"></span>交互与理念</label></div></fieldset>
+			<div class="timeline-actions"><button type="button" data-timeline="all">显示全部</button><button type="button" data-timeline="key">仅看关键事件</button>
+			<p id="timeline-count" role="status"></p></div></div>
+			<div class="layered-timeline" id="layered-timeline">
+			<section class="timeline-era">
+			<h4>1940–1979</h4>
+			<details class="event search-unit layered-event" id="event-1" data-context="历史节点" data-title="ENIAC 公开亮相" data-level="major" data-year="1946" data-lane="计算设备" data-domain="0"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1946">1946</time><span class="event-name">ENIAC 公开亮相</span><small class="event-domain">关键事件</small></summary>
+			<p>事件：公开展示。电子计算把许多计算步骤交给机器执行；它并不是所有定义下的“第一台计算机”。<br><a href="https://www.computerhistory.org/timeline/1946/" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="#chapter-1">相关内容</a></p></details>
+			<details class="event search-unit layered-event" id="event-22" data-context="历史节点" data-title="达特茅斯研讨会" data-level="major" data-year="1956" data-lane="人工智能" data-domain="6"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1956">1956</time><span class="event-name">达特茅斯研讨会</span><small class="event-domain">关键事件</small></summary>
+			<p>事件：研究会议。人工智能成为研究领域的重要历史节点；不是当时已经实现了通用智能。<br><a href="https://ai.dartmouth.edu/our-story" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="#chapter-15">相关内容</a></p></details>
+			<details class="event search-unit layered-event" id="event-26" data-context="历史节点" data-title="Engelbart 演示" data-level="major" data-year="1968" data-lane="交互与理念" data-domain="7"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1968">1968</time><span class="event-name">Engelbart 演示</span><small class="event-domain">关键事件</small></summary>
+			<p>事件：公开演示。展示鼠标、链接与协作等交互可能性，体现用计算机扩展人的工作能力。<br><a href="https://dougengelbart.org/mousesite/1968Demo.html" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="#chapter-17">相关内容</a></p></details>
+			<details class="event search-unit layered-event" id="event-4" data-context="历史节点" data-title="UNIX 开始发展" data-level="major" data-year="1969" data-lane="系统与语言" data-domain="1"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1969">1969</time><span class="event-name">UNIX 开始发展</span><small class="event-domain">关键事件</small></summary>
+			<p>事件：早期开发。操作系统组织计算资源，让多个程序和使用者能够在约定下工作。<br><a href="https://www.nokia.com/bell-labs/about/history/innovation-stories/50-years-unix/" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="#chapter-3">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-operating-system">操作系统</a></p></details>
+			<details class="event search-unit layered-event" id="event-7" data-context="历史节点" data-title="ARPANET 初期联网" data-level="context" data-year="1969" data-lane="网络与 Web" data-domain="2"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1969">1969</time><span class="event-name">ARPANET 初期联网</span><small class="event-domain">网络与 Web</small></summary>
+			<p>事件：早期网络运行。不同地点的计算机开始连接；互联网和后来出现的 Web 不是同一件事。<br><a href="https://www.internetsociety.org/internet/history-internet/brief-history-internet/" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="#chapter-7">相关内容</a></p></details>
+			<details class="event search-unit layered-event" id="event-11" data-context="历史节点" data-title="关系模型论文" data-level="major" data-year="1970" data-lane="数据组织" data-domain="3"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1970">1970</time><span class="event-name">关系模型论文</span><small class="event-domain">关键事件</small></summary>
+			<p>事件：发表论文。Codd 提出关系模型，推动以数据之间的逻辑关系组织信息；论文出现不等于产品立刻成熟。<br><a href="https://www.ibm.com/history/relational-database" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="#chapter-6">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-data-model">数据模型</a></p></details>
+			<details class="event search-unit layered-event" id="event-2" data-context="历史节点" data-title="Intel 4004" data-level="major" data-year="1971" data-lane="计算设备" data-domain="0"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1971">1971</time><span class="event-name">Intel 4004</span><small class="event-domain">关键事件</small></summary>
+			<p>事件：微处理器发布。把处理器集中到芯片上，为更小的计算设备打开空间；并不表示大型机立即退出。<br><a href="https://www.computerhistory.org/timeline/1971/" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="#chapter-2">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-cpu">CPU</a></p></details>
+			<details id="history-c-development" class="event search-unit layered-event" data-context="历史节点" data-title="C 语言的重要发展阶段" data-alias="1972 c" data-verified="2026-11-18" data-level="context" data-year="1972" data-lane="系统与语言" data-domain="1"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1972">1972</time><span class="event-name">C 语言的重要发展阶段</span><small class="event-domain">系统与语言</small></summary>
+			<p><strong>发展阶段</strong>。C 与早期 Unix 一起演进，帮助人们用能移到不同机器上的方式写系统程序。这一年是发展过程中的一个节点。</p>
+			<p class="timeline-sources"><a href="https://cm-bell-labs.github.io/who/dmr/chist.html" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-c">C</a></p></details>
+			<details id="history-sql-sequel" class="event search-unit layered-event" data-context="历史节点" data-title="SEQUEL 研究论文" data-alias="1974 sql" data-verified="2026-11-18" data-level="choice" data-year="1974" data-lane="数据组织" data-domain="3"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1974">1974</time><span class="event-name">SEQUEL 研究论文</span><small class="event-domain">数据组织</small></summary>
+			<p><strong>论文发表</strong>。论文展示怎样用一种接近英语的语言查询关系数据库，是 SQL 发展的研究节点。</p>
+			<p class="timeline-sources"><a href="https://research.ibm.com/publications/sequel-a-struciured-english-query-language" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-sql">SQL</a></p></details></section>
+			<section class="timeline-era">
+			<h4>1980–1999</h4>
+			<details id="history-udp-rfc" class="event search-unit layered-event" data-context="历史节点" data-title="UDP 协议文档" data-alias="1980 udp" data-verified="2026-11-18" data-level="context" data-year="1980" data-lane="网络与 Web" data-domain="2"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1980">1980</time><span class="event-name">UDP 协议文档</span><small class="event-domain">网络与 Web</small></summary>
+			<p><strong>协议规范</strong>。提供传递一份网络消息的简单规则，是否重试和确认可交由上层安排。</p>
+			<p class="timeline-sources"><a href="https://www.rfc-editor.org/rfc/rfc768.html" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-udp">UDP</a></p></details>
+			<details class="event search-unit layered-event" id="event-3" data-context="历史节点" data-title="IBM PC" data-level="choice" data-year="1981" data-lane="计算设备" data-domain="0"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1981">1981</time><span class="event-name">IBM PC</span><small class="event-domain">计算设备</small></summary>
+			<p>事件：产品推出。个人计算机的发展使计算能力更接近个人；它不是第一台个人电脑。<br><a href="https://www.computerhistory.org/timeline/1981/" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="#chapter-2">相关内容</a></p></details>
+			<details class="event search-unit layered-event" id="event-8" data-context="历史节点" data-title="ARPANET 切换 TCP/IP" data-level="major" data-year="1983" data-lane="网络与 Web" data-domain="2"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1983">1983</time><span class="event-name">ARPANET 切换 TCP/IP</span><small class="event-domain">关键事件</small></summary>
+			<p>事件：协议切换。共同的通信规则帮助不同网络互联；此后 Web 才能在这类基础设施上发展。<br><a href="https://www.internetsociety.org/internet/history-internet/brief-history-internet/" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="#chapter-7">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-tcp">TCP</a>　<a href="/zh/jisuanji/technology-reference/#tech-ip">IP</a></p></details>
+			<details class="event search-unit layered-event" id="event-12" data-context="历史节点" data-title="IBM Db2" data-level="context" data-year="1983" data-lane="数据组织" data-domain="3"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1983">1983</time><span class="event-name">IBM Db2</span><small class="event-domain">数据组织</small></summary>
+			<p>事件：产品推出。关系数据库思想进入持续演进的商用产品；SQL 是查询语言，Db2 是数据库产品。<br><a href="https://www.ibm.com/think/topics/relational-databases" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="#chapter-6">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-sql">SQL</a></p></details>
+			<details class="event search-unit layered-event" id="event-27" data-context="历史节点" data-title="Macintosh 推出" data-level="context" data-year="1984" data-lane="交互与理念" data-domain="7"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1984">1984</time><span class="event-name">Macintosh 推出</span><small class="event-domain">交互与理念</small></summary>
+			<p>事件：产品推出。将图形界面带给更多个人用户；图形界面有此前的研究和产品基础。<br><a href="https://www-leland.stanford.edu/dept/SUL/sites/mac/primary/docs/pr1.html" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="#chapter-17">相关内容</a></p></details>
+			<details id="history-cpp-commercial" class="event search-unit layered-event" data-context="历史节点" data-title="C++ 早期商业版本" data-alias="1985 cpp" data-verified="2026-11-18" data-level="context" data-year="1985" data-lane="系统与语言" data-domain="1"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1985">1985</time><span class="event-name">C++ 早期商业版本</span><small class="event-domain">系统与语言</small></summary>
+			<p><strong>版本发布</strong>。在 C 的基础上增加组织大型程序的能力。这是商业版本节点，更早已有实验和设计。</p>
+			<p class="timeline-sources"><a href="https://www.stroustrup.com/bs_faq.html" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-cpp">C++</a></p></details>
+			<details id="history-dns-rfc" class="event search-unit layered-event" data-context="历史节点" data-title="DNS 概念与设施规范" data-alias="1987 dns" data-verified="2026-11-18" data-level="choice" data-year="1987" data-lane="网络与 Web" data-domain="2"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1987">1987</time><span class="event-name">DNS 概念与设施规范</span><small class="event-domain">网络与 Web</small></summary>
+			<p><strong>协议规范</strong>。整理域名如何与相关记录对应的设计，为浏览器等程序查找网络服务提供基础。</p>
+			<p class="timeline-sources"><a href="https://www.rfc-editor.org/rfc/rfc1034.html" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-dns">DNS</a></p></details>
+			<details class="event search-unit layered-event" id="event-9" data-context="历史节点" data-title="Web 提案" data-level="major" data-year="1989" data-lane="网络与 Web" data-domain="2"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1989">1989</time><span class="event-name">Web 提案</span><small class="event-domain">关键事件</small></summary>
+			<p>事件：提出方案。Tim Berners-Lee 在 CERN 提出以链接组织信息的设想；最初的浏览器和服务器在 1990 年实现。<br><a href="https://www.w3.org/about/history/" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="/zh/jisuanji/web-apps-and-tech-choices/#evo-origins">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-html">HTML</a>　<a href="/zh/jisuanji/technology-reference/#tech-http">HTTP</a></p></details>
+			<details class="event search-unit layered-event" id="event-5" data-context="历史节点" data-title="Python 首次公开发布" data-level="choice" data-year="1991" data-lane="系统与语言" data-domain="1"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1991">1991</time><span class="event-name">Python 首次公开发布</span><small class="event-domain">系统与语言</small></summary>
+			<p>事件：公开发布。强调可读性的语言成为编程选择之一；它没有全面取代 C、Java 等其他语言。<br><a href="https://docs.python.org/3/faq/general.html" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="#chapter-4">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-python">Python</a></p></details>
+			<details class="event search-unit layered-event" id="event-10" data-context="历史节点" data-title="CERN 开放 Web 软件" data-level="choice" data-year="1993" data-lane="网络与 Web" data-domain="2"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1993">1993</time><span class="event-name">CERN 开放 Web 软件</span><small class="event-domain">网络与 Web</small></summary>
+			<p>事件：开放授权。4 月 30 日 CERN 将 Web 软件置于公有领域，降低他人实现和使用的门槛。<br><a href="https://home.cern/science/computing/the-birth-of-the-web/" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="/zh/jisuanji/web-apps-and-tech-choices/#evo-origins">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-html">HTML</a></p></details>
+			<details id="history-qt-public" class="event search-unit layered-event" data-context="历史节点" data-title="Qt 首次公开版本" data-alias="1995 qt" data-verified="2026-11-18" data-level="choice" data-year="1995" data-lane="计算设备" data-domain="0"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1995">1995</time><span class="event-name">Qt 首次公开版本</span><small class="event-domain">计算设备</small></summary>
+			<p><strong>公开发布</strong>。为电脑上的图形程序提供一套可跨系统使用的工具。</p>
+			<p class="timeline-sources"><a href="https://wiki.qt.io/Qt_History" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-qt">Qt</a></p></details>
+			<details class="event search-unit layered-event" id="event-6" data-context="历史节点" data-title="JavaScript 出现" data-level="choice" data-year="1995" data-lane="系统与语言" data-domain="1"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1995">1995</time><span class="event-name">JavaScript 出现</span><small class="event-domain">系统与语言</small></summary>
+			<p>事件：语言诞生。网页开始拥有更丰富的程序行为；<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-javascript">JavaScript</a> 与 Java 是不同语言。<br><a href="https://hopl4.sigplan.org/details/hopl-4-papers/10/JavaScript-The-First-20-Years" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="/zh/jisuanji/web-apps-and-tech-choices/#evo-js">相关内容</a> · <a href="/zh/jisuanji/technology-reference/#tech-javascript">技术档案</a></p></details>
+			<details id="history-mysql-first" class="event search-unit layered-event" data-context="历史节点" data-title="MySQL 首版" data-alias="1995 mysql" data-verified="2026-11-18" data-level="choice" data-year="1995" data-lane="数据组织" data-domain="3"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1995">1995</time><span class="event-name">MySQL 首版</span><small class="event-domain">数据组织</small></summary>
+			<p><strong>版本发布</strong>。为软件项目提供一套可选的关系数据库，后来常用于网站后台。</p>
+			<p class="timeline-sources"><a href="https://www.mysql.com/news-and-events/events/mysql-30th/mysql_30_year_timeline_poster.pdf" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-mysql">MySQL</a></p></details>
+			<details id="history-html-form-rfc" class="event search-unit layered-event" data-context="历史节点" data-title="HTML 2.0 规范记录网页表单" data-level="choice" data-year="1995" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1995">1995</time><span class="event-name">HTML 2.0 规范记录网页表单</span><small class="event-domain">网页与应用</small></summary>
+			<p>HTML 2.0 规范的第八节记录了表单的填写和提交。网站可以让访客输入信息，再把结果交给后台处理。这里标的是 1995 年 11 月规范发布，相关做法在此前已经使用。</p>
+			<p class="timeline-sources"><a href="https://www.rfc-editor.org/rfc/rfc1866.html#section-8">RFC 1866 表单章节</a>　核验 2026-11-19</p>
+			<p class="timeline-related"><a href="/zh/jisuanji/web-apps-and-tech-choices/#intro-history">卷一的发展提要</a>　<a href="/zh/jisuanji/web-apps-and-tech-choices/#work-save">信息怎样交给网站</a>　<a href="/zh/jisuanji/technology-reference/#tech-html">HTML 技术档案</a></p></details>
+			<details class="event search-unit layered-event" id="event-14" data-context="历史节点" data-title="CSS1 成为推荐标准" data-level="major" data-year="1996" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1996">1996</time><span class="event-name">CSS1 成为推荐标准</span><small class="event-domain">关键事件</small></summary>
+			<p>事件：标准发布。把结构与外观分工进一步标准化；<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-css">CSS</a> 后续持续演进，CSS1 文档本身已被更新规范取代。<br><a href="https://www.w3.org/TR/REC-CSS1/" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="/zh/jisuanji/web-apps-and-tech-choices/#evo-js">相关内容</a> · <a href="/zh/jisuanji/technology-reference/#tech-css">技术档案</a></p></details>
+			<details id="history-java-1" class="event search-unit layered-event" data-context="历史节点" data-title="Java JDK 1.0" data-alias="1996 java" data-verified="2026-11-18" data-level="choice" data-year="1996" data-lane="系统与语言" data-domain="1"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1996">1996</time><span class="event-name">Java JDK 1.0</span><small class="event-domain">系统与语言</small></summary>
+			<p><strong>版本发布</strong>。开发工具包给出了编写和运行 Java 应用的一套配套。Java 在此前已公开展示。</p>
+			<p class="timeline-sources"><a href="https://ops.java/releases/" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-java">Java</a></p></details>
+			<details id="history-http10-rfc" class="event search-unit layered-event" data-context="历史节点" data-title="HTTP/1.0 公开文档" data-alias="1996 http" data-verified="2026-11-18" data-level="choice" data-year="1996" data-lane="网络与 Web" data-domain="2"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1996">1996</time><span class="event-name">HTTP/1.0 公开文档</span><small class="event-domain">网络与 Web</small></summary>
+			<p><strong>信息性文档</strong>。记录当时网页程序常用的请求和答复约定。Web 已在此前使用 HTTP。</p>
+			<p class="timeline-sources"><a href="https://www.rfc-editor.org/rfc/rfc1945.html" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-http">HTTP</a></p></details>
+			<details id="history-postgres-name" class="event search-unit layered-event" data-context="历史节点" data-title="PostgreSQL 名称启用" data-alias="1996 postgresql" data-verified="2026-11-18" data-level="choice" data-year="1996" data-lane="数据组织" data-domain="3"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="1996">1996</time><span class="event-name">PostgreSQL 名称启用</span><small class="event-domain">数据组织</small></summary>
+			<p><strong>项目更名</strong>。它承接 POSTGRES 和 Postgres95 的工作。更名明确了项目与 SQL 的关系。</p>
+			<p class="timeline-sources"><a href="https://www.postgresql.org/docs/current/history.html" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-postgresql">PostgreSQL</a></p></details></section>
+			<section class="timeline-era">
+			<h4>2000–2014</h4>
+			<details class="event search-unit layered-event" id="event-13" data-context="历史节点" data-title="SQLite 项目起步" data-level="choice" data-year="2000" data-lane="数据组织" data-domain="3"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2000">2000</time><span class="event-name">SQLite 项目起步</span><small class="event-domain">数据组织</small></summary>
+			<p>事件：早期代码。把数据库引擎嵌入应用，服务本地存储等需求；并不以取代所有服务器数据库为目标。<br><a href="https://github.com/sqlite/sqlite/blob/master/README.md" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="/zh/jisuanji/web-apps-and-tech-choices/#work-data">相关内容</a> · <a href="/zh/jisuanji/technology-reference/#tech-sqlite">技术档案</a></p></details>
+			<details class="event search-unit layered-event" id="event-28" data-context="历史节点" data-title="敏捷宣言" data-level="major" data-year="2001" data-lane="交互与理念" data-domain="7"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2001">2001</time><span class="event-name">敏捷宣言</span><small class="event-domain">关键事件</small></summary>
+			<p>事件：共同主张发表。强调人、可用成果和响应变化等价值；不等于取消计划和文档。<br><a href="https://agilemanifesto.org/history" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="#chapter-13">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-agile">敏捷与小步交付</a></p></details>
+			<details id="history-wordpress-first" class="event search-unit layered-event" data-context="历史节点" data-title="WordPress 首版" data-alias="2003 wordpress" data-verified="2026-11-18" data-level="choice" data-year="2003" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2003">2003</time><span class="event-name">WordPress 首版</span><small class="event-domain">网页与应用</small></summary>
+			<p><strong>版本发布</strong>。发布与管理网站内容有了一种现成系统可选。</p>
+			<p class="timeline-sources"><a href="https://wordpress.org/about/history/" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-wordpress">WordPress</a></p></details>
+			<details class="event search-unit layered-event" id="event-18" data-context="历史节点" data-title="Git 诞生" data-level="major" data-year="2005" data-lane="交付与工程" data-domain="5"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2005">2005</time><span class="event-name">Git 诞生</span><small class="event-domain">关键事件</small></summary>
+			<p>事件：工具开发。为记录代码变化和分布式协作提供方案；Git 与代码托管网站不是同一事物。<br><a href="https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="#chapter-13">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-git">Git</a></p></details>
+			<details id="history-arduino-start" class="event search-unit layered-event" data-context="历史节点" data-title="Arduino 平台起步" data-alias="2005 arduino" data-verified="2026-11-18" data-level="choice" data-year="2005" data-lane="计算设备" data-domain="0"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2005">2005</time><span class="event-name">Arduino 平台起步</span><small class="event-domain">计算设备</small></summary>
+			<p><strong>项目起步</strong>。将开发板、编程工具和学习配套组织在一起，降低制作交互电子原型的门槛。</p>
+			<p class="timeline-sources"><a href="https://docs.arduino.cc/learn/starting-guide/getting-started-arduino/" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-arduino">Arduino</a></p></details>
+			<details id="history-csv-rfc" class="event search-unit layered-event" data-context="历史节点" data-title="CSV 常见格式得到记录" data-alias="2005 csv" data-verified="2026-11-18" data-level="context" data-year="2005" data-lane="数据组织" data-domain="3"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2005">2005</time><span class="event-name">CSV 常见格式得到记录</span><small class="event-domain">数据组织</small></summary>
+			<p><strong>信息性文档</strong>。说明常见的逗号分隔表格怎样表示，方便不同程序交换数据。CSV 早于这一文档。</p>
+			<p class="timeline-sources"><a href="https://www.rfc-editor.org/rfc/rfc4180.html" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-csv">CSV</a></p></details>
+			<details id="history-django-public" class="event search-unit layered-event" data-context="历史节点" data-title="Django 公开发布" data-alias="2005 django" data-verified="2026-11-18" data-level="choice" data-year="2005" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2005">2005</time><span class="event-name">Django 公开发布</span><small class="event-domain">网页与应用</small></summary>
+			<p><strong>开源发布</strong>。把网站后台中重复的工作收进一套 Python 开发框架。</p>
+			<p class="timeline-sources"><a href="https://www.djangoproject.com/weblog/2025/jul/13/happy-20th-birthday-django/" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-django">Django</a></p></details>
+			<details class="event search-unit layered-event" id="event-15" data-context="历史节点" data-title="Ajax 获得名称" data-level="context" data-year="2005" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2005">2005</time><span class="event-name">Ajax 获得名称</span><small class="event-domain">网页与应用</small></summary>
+			<p>事件：命名与传播。给网页后台取数据、局部更新的组合做法命名，相关技术在此前已存在。<br><a href="https://www.oceanpark.com/webmuseum/2005/garrett_on_ajax.html" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="/zh/jisuanji/web-apps-and-tech-choices/#evo-ajax">相关内容</a></p></details>
+			<details id="history-jquery-1" class="event search-unit layered-event" data-context="历史节点" data-title="jQuery 1.0" data-alias="2006 jquery" data-verified="2026-11-18" data-level="context" data-year="2006" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2006">2006</time><span class="event-name">jQuery 1.0</span><small class="event-domain">网页与应用</small></summary>
+			<p><strong>版本发布</strong>。让网页开发者更容易写页面操作，并应对当时不同浏览器的差异。</p>
+			<p class="timeline-sources"><a href="https://blog.jquery.com/2006/08/26/jquery-10/" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-jquery">jQuery</a></p></details>
+			<details class="event search-unit layered-event" id="event-19" data-context="历史节点" data-title="Amazon S3 发布" data-level="context" data-year="2006" data-lane="交付与工程" data-domain="5"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2006">2006</time><span class="event-name">Amazon S3 发布</span><small class="event-domain">交付与工程</small></summary>
+			<p>事件：服务推出。存储等基础设施可以通过网络按服务使用；云计算有更早背景，也不限于一家厂商。<br><a href="https://aws.amazon.com/blogs/aws/amazon_s3/" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="#chapter-11">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-object-storage">对象存储</a></p></details>
+			<details class="event search-unit layered-event" id="event-16" data-context="历史节点" data-title="iPhone 发布" data-level="major" data-year="2007" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2007">2007</time><span class="event-name">iPhone 发布</span><small class="event-domain">关键事件</small></summary>
+			<p>事件：产品发布。触摸交互和移动上网成为更重要的产品条件；手机并未消除桌面软件的价值。<br><a href="https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="#chapter-10">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-ios">iOS</a></p></details>
+			<details class="event search-unit layered-event" id="event-34" data-context="历史节点" data-title="首款 Android 手机发布" data-level="choice" data-year="2008" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2008">2008</time><span class="event-name">首款 Android 手机发布</span><small class="event-domain">网页与应用</small></summary>
+			<p>事件：产品发布。G1 在 9 月公布，10 月开始交付。手机平台影响的不只是界面，还包括设备能力、系统规则与分发。<br><a href="https://googleblog.blogspot.com/2008/09/first-android-powered-phone.html" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="/zh/jisuanji/mini-programs-and-mobile-apps/#platform-android">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-android">Android</a></p></details>
+			<details id="history-app-store-open" class="event search-unit layered-event" data-context="历史节点" data-title="Apple App Store 开放" data-alias="2008 ios" data-verified="2026-11-18" data-level="choice" data-year="2008" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2008">2008</time><span class="event-name">Apple App Store 开放</span><small class="event-domain">网页与应用</small></summary>
+			<p><strong>平台上线</strong>。iPhone 用户获得集中查找和安装第三方应用的入口。手机硬件和应用商店是不同节点。</p>
+			<p class="timeline-sources"><a href="https://www.apple.com/newsroom/2008/07/14iPhone-App-Store-Downloads-Top-10-Million-in-First-Weekend/" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-ios">iOS</a></p></details>
+			<details id="history-go-open" class="event search-unit layered-event" data-context="历史节点" data-title="Go 作为开源项目发布" data-alias="2009 go" data-verified="2026-11-18" data-level="choice" data-year="2009" data-lane="系统与语言" data-domain="1"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2009">2009</time><span class="event-name">Go 作为开源项目发布</span><small class="event-domain">系统与语言</small></summary>
+			<p><strong>开源发布</strong>。让外部开发者能用这门语言编写程序。早期设计工作从 2007 年开始。</p>
+			<p class="timeline-sources"><a href="https://go.dev/blog/6years" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-go">Go</a></p></details>
+			<details id="history-node-start" class="event search-unit layered-event" data-context="历史节点" data-title="Node.js 项目启动" data-alias="2009 nodejs" data-verified="2026-11-18" data-level="choice" data-year="2009" data-lane="系统与语言" data-domain="1"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2009">2009</time><span class="event-name">Node.js 项目启动</span><small class="event-domain">系统与语言</small></summary>
+			<p><strong>项目起步</strong>。为在浏览器之外使用 JavaScript 提供一套运行环境，可写服务器程序或本机工具。</p>
+			<p class="timeline-sources"><a href="https://nodejs.org/en/blog/announcements/making-nodejs-downloads-reliable" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-nodejs">Node.js</a></p></details>
+			<details id="history-mongodb-first" class="event search-unit layered-event" data-context="历史节点" data-title="MongoDB 首版" data-alias="2009 mongodb" data-verified="2026-11-18" data-level="choice" data-year="2009" data-lane="数据组织" data-domain="3"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2009">2009</time><span class="event-name">MongoDB 首版</span><small class="event-domain">数据组织</small></summary>
+			<p><strong>版本发布</strong>。提供一种以成组文档组织数据的数据库路线。</p>
+			<p class="timeline-sources"><a href="https://www.mongodb.com/resources/products/mongodb-version-history" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-mongodb">MongoDB</a></p></details>
+			<details id="history-redis-created" class="event search-unit layered-event" data-context="历史节点" data-title="Redis 原型形成" data-alias="2009 redis" data-verified="2026-11-18" data-level="choice" data-year="2009" data-lane="数据组织" data-domain="3"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2009">2009</time><span class="event-name">Redis 原型形成</span><small class="event-domain">数据组织</small></summary>
+			<p><strong>项目起步</strong>。以容易快速读取的键和数据结构组织信息，后来被许多产品用来加快查询或保存短期状态。</p>
+			<p class="timeline-sources"><a href="https://redis.io/blog/redis-then-and-now-adapting-with-developers-through-every-era/" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-redis">Redis</a></p></details>
+			<details id="history-pandas-open" class="event search-unit layered-event" data-context="历史节点" data-title="pandas 开源" data-alias="2009 pandas" data-verified="2026-11-18" data-level="context" data-year="2009" data-lane="数据组织" data-domain="3"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2009">2009</time><span class="event-name">pandas 开源</span><small class="event-domain">数据组织</small></summary>
+			<p><strong>开源发布</strong>。把表格读取、整理和统计工作集中到 Python 数据处理工具中。</p>
+			<p class="timeline-sources"><a href="https://pandas.pydata.org/about/index.html" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-pandas">pandas</a></p></details>
+			<details id="history-flask-project" class="event search-unit layered-event" data-context="历史节点" data-title="Flask 项目形成" data-alias="2010 flask" data-verified="2026-11-18" data-level="context" data-year="2010" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2010">2010</time><span class="event-name">Flask 项目形成</span><small class="event-domain">网页与应用</small></summary>
+			<p><strong>项目起步</strong>。在 Python 生态中提供一种从少量配套开始做网站后台的路线。</p>
+			<p class="timeline-sources"><a href="https://palletsprojects.com/blog/hello" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-flask">Flask</a></p></details>
+			<details id="history-websocket-rfc" class="event search-unit layered-event" data-context="历史节点" data-title="WebSocket 协议规范" data-alias="2011 websocket" data-verified="2026-11-18" data-level="choice" data-year="2011" data-lane="网络与 Web" data-domain="2"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2011">2011</time><span class="event-name">WebSocket 协议规范</span><small class="event-domain">网络与 Web</small></summary>
+			<p><strong>协议规范</strong>。让网页和服务端能在一条保持开启的连接上彼此发送消息。</p>
+			<p class="timeline-sources"><a href="https://www.rfc-editor.org/rfc/rfc6455.html" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-websocket">WebSocket</a></p></details>
+			<details id="history-cookie-rfc" class="event search-unit layered-event" data-context="历史节点" data-title="Cookie 通信规则" data-alias="2011 session" data-verified="2026-11-18" data-level="context" data-year="2011" data-lane="网络与 Web" data-domain="2"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2011">2011</time><span class="event-name">Cookie 通信规则</span><small class="event-domain">网络与 Web</small></summary>
+			<p><strong>协议规范</strong>。说明网页怎样让浏览器保存和回传小段状态信息。登录会话是相关应用之一。</p>
+			<p class="timeline-sources"><a href="https://www.rfc-editor.org/rfc/rfc6265.html" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-session">会话　登录状态</a></p></details>
+			<details id="history-nist-cloud" class="event search-unit layered-event" data-context="历史节点" data-title="NIST 发布云计算定义" data-alias="2011 cloud-server paas" data-verified="2026-11-18" data-level="context" data-year="2011" data-lane="交付与工程" data-domain="5"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2011">2011</time><span class="event-name">NIST 发布云计算定义</span><small class="event-domain">交付与工程</small></summary>
+			<p><strong>定义文档</strong>。用一套共同术语区分云服务的形态及各方责任。云服务实践早于该文档。</p>
+			<p class="timeline-sources"><a href="https://csrc.nist.gov/pubs/sp/800/145/final" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-cloud-server">云服务器</a>　<a href="/zh/jisuanji/technology-reference/#tech-paas">PaaS　托管应用平台</a></p></details>
+			<details class="event search-unit layered-event" id="event-31" data-context="历史节点" data-title="树莓派首款电脑开售" data-level="choice" data-year="2012" data-lane="计算设备" data-domain="0"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2012">2012</time><span class="event-name">树莓派首款电脑开售</span><small class="event-domain">计算设备</small></summary>
+			<p>事件：产品开售。2 月 29 日首款树莓派电脑推出，降低探索软硬件结合的门槛。树莓派后来也有 MCU 板卡，不能一概理解为 Linux 电脑。<br><a href="https://www.raspberrypi.com/news/happy-birthday-2018/" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="/zh/jisuanji/reading-companion/#book-ref-hardware-brain">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-raspberry-pi">树莓派计算板</a></p></details>
+			<details id="history-typescript-public" class="event search-unit layered-event" data-context="历史节点" data-title="TypeScript 首次公开" data-alias="2012 typescript" data-verified="2026-11-18" data-level="choice" data-year="2012" data-lane="系统与语言" data-domain="1"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2012">2012</time><span class="event-name">TypeScript 首次公开</span><small class="event-domain">系统与语言</small></summary>
+			<p><strong>公开发布</strong>。让写 JavaScript 的人能在开发期间用数据说明发现一部分错误。</p>
+			<p class="timeline-sources"><a href="https://devblogs.microsoft.com/typescript/ten-years-of-typescript/" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-typescript">TypeScript</a></p></details>
+			<details id="history-firebase-launch" class="event search-unit layered-event" data-context="历史节点" data-title="Firebase 公开介绍早期服务" data-alias="2012 firebase" data-verified="2026-11-18" data-level="choice" data-year="2012" data-lane="交付与工程" data-domain="5"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2012">2012</time><span class="event-name">Firebase 公开介绍早期服务</span><small class="event-domain">交付与工程</small></summary>
+			<p><strong>公开介绍</strong>。为应用开发者提供由服务商承接部分数据和后台工作的一条路线；平台在 2013 年退出测试阶段。</p>
+			<p class="timeline-sources"><a href="https://firebase.blog/posts/2012/04/developers-meet-firebase/" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-firebase">Firebase</a></p></details>
+			<details id="history-bearer-rfc" class="event search-unit layered-event" data-context="历史节点" data-title="Bearer 令牌用法的 RFC" data-alias="2012 token" data-verified="2026-11-18" data-level="context" data-year="2012" data-lane="交付与工程" data-domain="5"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2012">2012</time><span class="event-name">Bearer 令牌用法的 RFC</span><small class="event-domain">交付与工程</small></summary>
+			<p><strong>协议规范</strong>。规定在 OAuth 2.0 中怎样用一类凭证访问受保护的资源。它只涉及特定用法。</p>
+			<p class="timeline-sources"><a href="https://www.rfc-editor.org/rfc/rfc6750.html" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-token">令牌　Token</a></p></details>
+			<details id="history-imagenet-paper" class="event search-unit layered-event" data-context="历史节点" data-title="ImageNet 卷积网络论文" data-alias="2012 deep-learning" data-verified="2026-11-18" data-level="choice" data-year="2012" data-lane="人工智能" data-domain="6"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2012">2012</time><span class="event-name">ImageNet 卷积网络论文</span><small class="event-domain">人工智能</small></summary>
+			<p><strong>论文发表</strong>。展示多层网络处理大规模图片分类的一项成果，带动了深度学习的实际应用。</p>
+			<p class="timeline-sources"><a href="https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-deep-learning">深度学习</a></p></details>
+			<details class="event search-unit layered-event" id="event-20" data-context="历史节点" data-title="Docker 公开演示" data-level="major" data-year="2013" data-lane="交付与工程" data-domain="5"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2013">2013</time><span class="event-name">Docker 公开演示</span><small class="event-domain">关键事件</small></summary>
+			<p>事件：公开演示。更方便地把应用与运行所需内容打包；容器不等同于一台完整虚拟机。<br><a href="https://www.docker.com/blog/docker-nine-years-young/" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="#chapter-11">相关内容</a> · <a href="/zh/jisuanji/technology-reference/#tech-docker">技术档案</a></p></details>
+			<details id="history-micropython-campaign" class="event search-unit layered-event" data-context="历史节点" data-title="MicroPython 众筹启动" data-alias="2013 micropython" data-verified="2026-11-18" data-level="context" data-year="2013" data-lane="计算设备" data-domain="0"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2013">2013</time><span class="event-name">MicroPython 众筹启动</span><small class="event-domain">计算设备</small></summary>
+			<p><strong>项目公开活动</strong>。探索让缩小的软件运行环境能在设备的控制芯片上执行 Python 程序。</p>
+			<p class="timeline-sources"><a href="https://micropython.org/resources/MicroPython10YearsPoster.pdf" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-micropython">MicroPython</a></p></details>
+			<details class="event search-unit layered-event" id="event-17" data-context="历史节点" data-title="React 开源" data-level="choice" data-year="2013" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2013">2013</time><span class="event-name">React 开源</span><small class="event-domain">网页与应用</small></summary>
+			<p>事件：开源发布。以组件组织界面的一种代表方案走向公众；组件化不是它独有，<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-html">HTML</a>、<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-css">CSS</a>、<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-javascript">JavaScript</a> 仍是基础。<br><a href="https://react.dev/versions" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="/zh/jisuanji/web-apps-and-tech-choices/#evo-components">相关内容</a> · <a href="/zh/jisuanji/technology-reference/#tech-react">技术档案</a></p></details>
+			<details id="history-continuous-delivery-note" class="event search-unit layered-event" data-context="历史节点" data-title="持续交付的实践说明" data-alias="2013 cicd" data-verified="2026-11-18" data-level="context" data-year="2013" data-lane="交付与工程" data-domain="5"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2013">2013</time><span class="event-name">持续交付的实践说明</span><small class="event-domain">交付与工程</small></summary>
+			<p><strong>实践文档</strong>。把交付理解为经过日常验证、随时能发出可用改动。这里记录实践文章的发表时间。</p>
+			<p class="timeline-sources"><a href="https://martinfowler.com/bliki/ContinuousDelivery.html" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-cicd">CI/CD</a></p></details>
+			<details class="event search-unit layered-event" id="event-33" data-context="历史节点" data-title="Swift 语言推出" data-level="choice" data-year="2014" data-lane="系统与语言" data-domain="1"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2014">2014</time><span class="event-name">Swift 语言推出</span><small class="event-domain">系统与语言</small></summary>
+			<p>事件：语言推出。之后可与已有 Objective-C 代码配合；语言与 SwiftUI、UIKit 等界面框架要分层理解。<br><a href="https://www.apple.com/newsroom/2015/12/03Apple-Releases-Swift-as-Open-Source/" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="/zh/jisuanji/mini-programs-and-mobile-apps/#platform-ios">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-swift">Swift</a></p></details>
+			<details id="history-vue-first" class="event search-unit layered-event" data-context="历史节点" data-title="Vue 首次公开" data-alias="2014 vue" data-verified="2026-11-18" data-level="choice" data-year="2014" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2014">2014</time><span class="event-name">Vue 首次公开</span><small class="event-domain">网页与应用</small></summary>
+			<p><strong>开源发布</strong>。网页可以先从小块界面开始采用 Vue，再根据需要引入更多配套。</p>
+			<p class="timeline-sources"><a href="https://vuejs.org/about/faq" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-vue">Vue</a></p></details>
+			<details class="event search-unit layered-event" id="event-21" data-context="历史节点" data-title="Kubernetes 项目公开" data-level="choice" data-year="2014" data-lane="交付与工程" data-domain="5"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2014">2014</time><span class="event-name">Kubernetes 项目公开</span><small class="event-domain">交付与工程</small></summary>
+			<p>事件：项目启动。组织大量容器的部署与运行；1.0 发布于 2015 年，小项目未必需要这种复杂度。<br><a href="https://kubernetes.io/blog/2024/06/06/10-years-of-kubernetes/" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="#chapter-12">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-kubernetes">Kubernetes</a></p></details>
+			<details class="event search-unit layered-event" id="event-29" data-context="历史节点" data-title="Material Design" data-level="choice" data-year="2014" data-lane="交互与理念" data-domain="7"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2014">2014</time><span class="event-name">Material Design</span><small class="event-domain">交互与理念</small></summary>
+			<p>事件：设计体系发布。用一套视觉与交互规则协调产品体验；不等于只使用阴影和卡片。<br><a href="https://developers.googleblog.com/en/this-is-material-design/" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="#chapter-17">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-design-system">设计系统</a></p></details></section>
+			<section class="timeline-era">
+			<h4>2015–2026</h4>
+			<details id="history-rust-1" class="event search-unit layered-event" data-context="历史节点" data-title="Rust 1.0" data-alias="2015 rust" data-verified="2026-11-18" data-level="choice" data-year="2015" data-lane="系统与语言" data-domain="1"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2015">2015</time><span class="event-name">Rust 1.0</span><small class="event-domain">系统与语言</small></summary>
+			<p><strong>稳定版发布</strong>。为采用 Rust 的项目提供稳定发布起点。语言在此前已有设计和试验版本。</p>
+			<p class="timeline-sources"><a href="https://blog.rust-lang.org/2015/05/15/Rust-1.0/" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-rust">Rust</a></p></details>
+			<details id="history-react-native-open" class="event search-unit layered-event" data-context="历史节点" data-title="React Native for iOS 开源" data-alias="2015 react-native" data-verified="2026-11-18" data-level="choice" data-year="2015" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2015">2015</time><span class="event-name">React Native for iOS 开源</span><small class="event-domain">网页与应用</small></summary>
+			<p><strong>开源发布</strong>。将 React 组织界面的方法带到手机应用。Android 版在同年也另行开源。</p>
+			<p class="timeline-sources"><a href="https://engineering.fb.com/2015/03/26/android/react-native-bringing-modern-web-techniques-to-mobile/" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-react-native">React Native</a></p></details>
+			<details id="history-jwt-rfc" class="event search-unit layered-event" data-context="历史节点" data-title="JWT 格式规范" data-alias="2015 jwt" data-verified="2026-11-18" data-level="context" data-year="2015" data-lane="交付与工程" data-domain="5"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2015">2015</time><span class="event-name">JWT 格式规范</span><small class="event-domain">交付与工程</small></summary>
+			<p><strong>格式规范</strong>。给程序交换一组声明提供通用格式。能否相信内容取决于场景和验证规则。</p>
+			<p class="timeline-sources"><a href="https://www.rfc-editor.org/rfc/rfc7519.html" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-jwt">JWT</a></p></details>
+			<details class="event search-unit layered-event" id="event-32" data-context="历史节点" data-title="ESP32 发布" data-level="choice" data-year="2016" data-lane="计算设备" data-domain="0"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2016">2016</time><span class="event-name">ESP32 发布</span><small class="event-domain">计算设备</small></summary>
+			<p>事件：产品发布。将无线连接和微控制能力结合的一种代表；不同 ESP32 型号的无线与外设能力需分别核对。<br><a href="https://www.espressif.com/en/media_overview/news/20160907-esp32briefing" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="/zh/jisuanji/reading-companion/#book-ref-hardware-brain">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-esp32">ESP32</a></p></details>
+			<details id="history-electron-1" class="event search-unit layered-event" data-context="历史节点" data-title="Electron 1.0" data-alias="2016 electron" data-verified="2026-11-18" data-level="choice" data-year="2016" data-lane="计算设备" data-domain="0"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2016">2016</time><span class="event-name">Electron 1.0</span><small class="event-domain">计算设备</small></summary>
+			<p><strong>稳定版发布</strong>。为用网页技术制作桌面软件提供较稳定的配套，便于把界面接到电脑上的能力。</p>
+			<p class="timeline-sources"><a href="https://www.electronjs.org/blog/electron-1-0" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-electron">Electron</a></p></details>
+			<details id="history-kotlin-1" class="event search-unit layered-event" data-context="历史节点" data-title="Kotlin 1.0" data-alias="2016 kotlin" data-verified="2026-11-18" data-level="choice" data-year="2016" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2016">2016</time><span class="event-name">Kotlin 1.0</span><small class="event-domain">网页与应用</small></summary>
+			<p><strong>稳定版发布</strong>。为开发者提供稳定语言版本；安卓官方后来进一步推广采用。</p>
+			<p class="timeline-sources"><a href="https://blog.jetbrains.com/kotlin/2016/02/kotlin-1-0-released-pragmatic-language-for-jvm-and-android/" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-kotlin">Kotlin</a></p></details>
+			<details id="history-nextjs-open" class="event search-unit layered-event" data-context="历史节点" data-title="Next.js 开源" data-alias="2016 nextjs" data-verified="2026-11-18" data-level="choice" data-year="2016" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2016">2016</time><span class="event-name">Next.js 开源</span><small class="event-domain">网页与应用</small></summary>
+			<p><strong>开源发布</strong>。围绕 React 增加页面组织与在服务器上生成内容的能力。</p>
+			<p class="timeline-sources"><a href="https://vercel.com/blog/next" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-nextjs">Next.js</a></p></details>
+			<details class="event search-unit layered-event" id="event-23" data-context="历史节点" data-title="Transformer 论文" data-level="major" data-year="2017" data-lane="人工智能" data-domain="6"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2017">2017</time><span class="event-name">Transformer 论文</span><small class="event-domain">关键事件</small></summary>
+			<p>事件：论文提出架构。注意力机制支持新的序列处理方案，成为许多后续大模型的重要基础。<br><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="#chapter-15">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-transformer">Transformer</a></p></details>
+			<details id="history-ipv6-rfc" class="event search-unit layered-event" data-context="历史节点" data-title="IPv6 核心规范 RFC 8200" data-alias="2017 ip" data-verified="2026-11-18" data-level="context" data-year="2017" data-lane="网络与 Web" data-domain="2"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2017">2017</time><span class="event-name">IPv6 核心规范 RFC 8200</span><small class="event-domain">网络与 Web</small></summary>
+			<p><strong>协议规范</strong>。这是较新的 IPv6 基础规范节点。IPv6 更早已开始发展，也一直与 IPv4 并用。</p>
+			<p class="timeline-sources"><a href="https://www.rfc-editor.org/rfc/rfc8200.html" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-ip">IP</a></p></details>
+			<details id="history-json-rfc" class="event search-unit layered-event" data-context="历史节点" data-title="JSON 规范 RFC 8259" data-alias="2017 json" data-verified="2026-11-18" data-level="context" data-year="2017" data-lane="数据组织" data-domain="3"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2017">2017</time><span class="event-name">JSON 规范 RFC 8259</span><small class="event-domain">数据组织</small></summary>
+			<p><strong>格式规范</strong>。整理不同程序交换结构化数据时的约定。JSON 在该文档之前就已使用。</p>
+			<p class="timeline-sources"><a href="https://www.rfc-editor.org/rfc/rfc8259.html" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-json">JSON</a></p></details>
+			<details id="history-wechat-mini-launch" class="event search-unit layered-event" data-context="历史节点" data-title="微信小程序上线" data-alias="2017 wechat-mini" data-verified="2026-11-18" data-level="choice" data-year="2017" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2017">2017</time><span class="event-name">微信小程序上线</span><small class="event-domain">网页与应用</small></summary>
+			<p><strong>平台上线</strong>。用户可以在微信中使用应用，为开发者增加一种浏览器网站和独立 App 之外的入口。</p>
+			<p class="timeline-sources"><a href="https://static.www.tencent.com/uploads/2019/12/18/775498e42e71f866396d99edfb77cbd9.pdf" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-wechat-mini">微信小程序</a></p></details>
+			<details id="history-tls13-rfc" class="event search-unit layered-event" data-context="历史节点" data-title="TLS 1.3 规范" data-alias="2018 tls" data-verified="2026-11-18" data-level="choice" data-year="2018" data-lane="网络与 Web" data-domain="2"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2018">2018</time><span class="event-name">TLS 1.3 规范</span><small class="event-domain">网络与 Web</small></summary>
+			<p><strong>协议规范</strong>。定义网络连接加密的一版规则。更早的系统已经使用其他版本的 TLS。</p>
+			<p class="timeline-sources"><a href="https://www.rfc-editor.org/rfc/rfc8446.html" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-tls">TLS　传输保护</a></p></details>
+			<details class="event search-unit layered-event" id="event-35" data-context="历史节点" data-title="Flutter 1.0" data-level="choice" data-year="2018" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2018">2018</time><span class="event-name">Flutter 1.0</span><small class="event-domain">网页与应用</small></summary>
+			<p>事件：首个稳定版本发布。以跨平台界面复用为目标的一种路线；平台权限、插件与发布仍需分别适配。<br><a href="https://developers.googleblog.com/en/flutter-10-googles-portable-ui-toolkit/" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="/zh/jisuanji/mini-programs-and-mobile-apps/#platform-cross">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-flutter">Flutter</a></p></details>
+			<details id="history-mqtt-5" class="event search-unit layered-event" data-context="历史节点" data-title="MQTT 5.0 标准" data-alias="2019 mqtt" data-verified="2026-11-18" data-level="choice" data-year="2019" data-lane="计算设备" data-domain="0"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2019">2019</time><span class="event-name">MQTT 5.0 标准</span><small class="event-domain">计算设备</small></summary>
+			<p><strong>协议规范</strong>。规定设备与服务之间怎样发布和接收消息，这是协议的一个后续版本。</p>
+			<p class="timeline-sources"><a href="https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-mqtt">MQTT</a></p></details>
+			<details id="history-svelte-3" class="event search-unit layered-event" data-context="历史节点" data-title="Svelte 3 发布" data-alias="2019 svelte" data-verified="2026-11-18" data-level="choice" data-year="2019" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2019">2019</time><span class="event-name">Svelte 3 发布</span><small class="event-domain">网页与应用</small></summary>
+			<p><strong>版本发布</strong>。展示了在开发时把界面写法转换成运行程序的一条路线。这里记录 3.0 所在时期。</p>
+			<p class="timeline-sources"><a href="https://svelte.dev/blog/svelte-3-rethinking-reactivity" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-svelte">Svelte</a></p></details>
+			<details id="history-tailwind-1" class="event search-unit layered-event" data-context="历史节点" data-title="Tailwind CSS 1.0" data-alias="2019 tailwind" data-verified="2026-11-18" data-level="choice" data-year="2019" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2019">2019</time><span class="event-name">Tailwind CSS 1.0</span><small class="event-domain">网页与应用</small></summary>
+			<p><strong>版本发布</strong>。让开发者用预先组织好的小样式规则组合页面。</p>
+			<p class="timeline-sources"><a href="https://github.com/tailwindlabs/tailwindcss/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-tailwind">Tailwind CSS</a></p></details>
+			<details id="history-swiftui-intro" class="event search-unit layered-event" data-context="历史节点" data-title="Apple 介绍 SwiftUI" data-alias="2019 swiftui" data-verified="2026-11-18" data-level="choice" data-year="2019" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2019">2019</time><span class="event-name">Apple 介绍 SwiftUI</span><small class="event-domain">网页与应用</small></summary>
+			<p><strong>公开介绍</strong>。给 Apple 平台开发者提供另一种描述界面以及界面怎样跟随数据变化的方式。</p>
+			<p class="timeline-sources"><a href="https://developer.apple.com/videos/play/wwdc2019/204/" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-swiftui">SwiftUI</a></p></details>
+			<details class="event search-unit layered-event" id="event-24" data-context="历史节点" data-title="RAG 代表论文" data-level="choice" data-year="2020" data-lane="人工智能" data-domain="6"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2020">2020</time><span class="event-name">RAG 代表论文</span><small class="event-domain">人工智能</small></summary>
+			<p>事件：发表研究。把检索到的外部资料与生成结合；查到资料不保证答案必然正确。<br><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="#chapter-16">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-rag">检索增强生成</a></p></details>
+			<details id="history-gpt3-paper" class="event search-unit layered-event" data-context="历史节点" data-title="GPT-3 论文公开" data-alias="2020 llm training-inference" data-verified="2026-11-18" data-level="choice" data-year="2020" data-lane="人工智能" data-domain="6"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2020">2020</time><span class="event-name">GPT-3 论文公开</span><small class="event-domain">人工智能</small></summary>
+			<p><strong>研究公开</strong>。展示大语言模型可以参考输入中的少量示例执行不同任务，模型参数可以保持不变。</p>
+			<p class="timeline-sources"><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-llm">大语言模型</a>　<a href="/zh/jisuanji/technology-reference/#tech-training-inference">训练与推理</a></p></details>
+			<details id="history-diffusion-paper" class="event search-unit layered-event" data-context="历史节点" data-title="去噪扩散模型论文公开" data-alias="2020 generative-ai" data-verified="2026-11-18" data-level="context" data-year="2020" data-lane="人工智能" data-domain="6"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2020">2020</time><span class="event-name">去噪扩散模型论文公开</span><small class="event-domain">人工智能</small></summary>
+			<p><strong>研究公开</strong>。展示用逐步减少噪声的方式生成图像的一项研究，是生成式 AI 中的一条发展线。</p>
+			<p class="timeline-sources"><a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-generative-ai">生成式AI</a></p></details>
+			<details id="history-quic-rfc" class="event search-unit layered-event" data-context="历史节点" data-title="QUIC 核心规范" data-alias="2021 quic" data-verified="2026-11-18" data-level="context" data-year="2021" data-lane="网络与 Web" data-domain="2"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2021">2021</time><span class="event-name">QUIC 核心规范</span><small class="event-domain">网络与 Web</small></summary>
+			<p><strong>协议规范</strong>。说明如何在一个连接中同时传送多路数据。后续 HTTP/3 使用它传输。</p>
+			<p class="timeline-sources"><a href="https://www.rfc-editor.org/rfc/rfc9000.html" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-quic">QUIC</a></p></details>
+			<details id="history-vite-2" class="event search-unit layered-event" data-context="历史节点" data-title="Vite 2.0" data-alias="2021 vite" data-verified="2026-11-18" data-level="choice" data-year="2021" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2021">2021</time><span class="event-name">Vite 2.0</span><small class="event-domain">网页与应用</small></summary>
+			<p><strong>版本发布</strong>。把网页开发时的本地运行和发布前的打包放进一套工具，供不同界面框架选用。</p>
+			<p class="timeline-sources"><a href="https://vite.dev/blog/announcing-vite2.html" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-vite">Vite</a></p></details>
+			<details id="history-compose-1" class="event search-unit layered-event" data-context="历史节点" data-title="Jetpack Compose 1.0" data-alias="2021 compose" data-verified="2026-11-18" data-level="choice" data-year="2021" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2021">2021</time><span class="event-name">Jetpack Compose 1.0</span><small class="event-domain">网页与应用</small></summary>
+			<p><strong>稳定版发布</strong>。为安卓应用提供一种按数据描述界面的路线，可以与旧的界面体系配合。</p>
+			<p class="timeline-sources"><a href="https://android-developers.googleblog.com/2021/07/jetpack-compose-announcement.html" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-compose">Jetpack Compose</a></p></details>
+			<details id="history-supabase-week" class="event search-unit layered-event" data-context="历史节点" data-title="Supabase 首次 Launch Week" data-alias="2021 supabase" data-verified="2026-11-18" data-level="context" data-year="2021" data-lane="交付与工程" data-domain="5"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2021">2021</time><span class="event-name">Supabase 首次 Launch Week</span><small class="event-domain">交付与工程</small></summary>
+			<p><strong>项目公开活动</strong>。官方集中介绍从早期测试到后台能力的进展。这是公开活动节点，项目此前已启动。</p>
+			<p class="timeline-sources"><a href="https://supabase.com/blog/launch-week" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-supabase">Supabase</a></p></details>
+			<details id="history-lora-paper" class="event search-unit layered-event" data-context="历史节点" data-title="LoRA 论文公开" data-alias="2021 lora" data-verified="2026-11-18" data-level="choice" data-year="2021" data-lane="人工智能" data-domain="6"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2021">2021</time><span class="event-name">LoRA 论文公开</span><small class="event-domain">人工智能</small></summary>
+			<p><strong>研究公开</strong>。展示怎样只训练规模较小的附加部分来适配大模型，减少需要修改的参数量。</p>
+			<p class="timeline-sources"><a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-lora">LoRA</a></p></details>
+			<details id="history-clip-paper" class="event search-unit layered-event" data-context="历史节点" data-title="CLIP 论文公开" data-alias="2021 multimodal" data-verified="2026-11-18" data-level="context" data-year="2021" data-lane="人工智能" data-domain="6"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2021">2021</time><span class="event-name">CLIP 论文公开</span><small class="event-domain">人工智能</small></summary>
+			<p><strong>研究公开</strong>。展示把图片与文字放到共同任务中学习的一项研究，是多模态发展的例子。</p>
+			<p class="timeline-sources"><a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-multimodal">多模态AI</a></p></details>
+			<details class="event search-unit layered-event" id="event-25" data-context="历史节点" data-title="ChatGPT 研究预览" data-level="major" data-year="2022" data-lane="人工智能" data-domain="6"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2022">2022</time><span class="event-name">ChatGPT 研究预览</span><small class="event-domain">关键事件</small></summary>
+			<p>事件：产品公开。11 月 30 日推出对话式产品预览；ChatGPT 是产品，大模型是其背后的技术类别。<br><a href="https://openai.com/index/chatgpt/" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="#chapter-16">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-llm">大语言模型</a>　<a href="/zh/jisuanji/technology-reference/#tech-generative-ai">生成式AI</a></p></details>
+			<details id="history-tauri-1" class="event search-unit layered-event" data-context="历史节点" data-title="Tauri 1.0" data-alias="2022 tauri" data-verified="2026-11-18" data-level="choice" data-year="2022" data-lane="计算设备" data-domain="0"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2022">2022</time><span class="event-name">Tauri 1.0</span><small class="event-domain">计算设备</small></summary>
+			<p><strong>稳定版发布</strong>。为网页界面配合系统提供的网页显示组件、制作桌面程序提供一种选择。</p>
+			<p class="timeline-sources"><a href="https://tauri.app/blog/2022/06/19/tauri-1-0/" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-tauri">Tauri</a></p></details>
+			<details id="history-astro-1" class="event search-unit layered-event" data-context="历史节点" data-title="Astro 1.0" data-alias="2022 astro" data-verified="2026-11-18" data-level="choice" data-year="2022" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2022">2022</time><span class="event-name">Astro 1.0</span><small class="event-domain">网页与应用</small></summary>
+			<p><strong>稳定版发布</strong>。为内容驱动的网站提供一条开发路线，需要交互的部分可单独安排。</p>
+			<p class="timeline-sources"><a href="https://astro.build/blog/astro-1/" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-astro">Astro</a></p></details>
+			<details id="history-nuxt-3" class="event search-unit layered-event" data-context="历史节点" data-title="Nuxt 3 稳定版" data-alias="2022 nuxt" data-verified="2026-11-18" data-level="choice" data-year="2022" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2022">2022</time><span class="event-name">Nuxt 3 稳定版</span><small class="event-domain">网页与应用</small></summary>
+			<p><strong>稳定版发布</strong>。围绕 Vue 提供网站的页面组织和运行配套。这里记录第 3 代的版本节点。</p>
+			<p class="timeline-sources"><a href="https://nuxt.com/docs/4.x/community/roadmap/" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-nuxt">Nuxt</a></p></details>
+			<details id="history-ssdf-guide" class="event search-unit layered-event" data-context="历史节点" data-title="NIST 安全开发框架 1.1" data-alias="2022 vulnerabilities" data-verified="2026-11-18" data-level="context" data-year="2022" data-lane="交付与工程" data-domain="5"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2022">2022</time><span class="event-name">NIST 安全开发框架 1.1</span><small class="event-domain">交付与工程</small></summary>
+			<p><strong>实践指南</strong>。说明怎样把降低漏洞风险的工作放进开发流程。这一年对应指南版本的发布。</p>
+			<p class="timeline-sources"><a href="https://csrc.nist.gov/pubs/sp/800/218/final" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-vulnerabilities">漏洞与依赖维护</a></p></details>
+			<details id="history-instruction-feedback" class="event search-unit layered-event" data-context="历史节点" data-title="指令跟随与人类反馈论文公开" data-alias="2022 fine-tuning" data-verified="2026-11-18" data-level="context" data-year="2022" data-lane="人工智能" data-domain="6"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2022">2022</time><span class="event-name">指令跟随与人类反馈论文公开</span><small class="event-domain">人工智能</small></summary>
+			<p><strong>研究公开</strong>。展示用示范和人类反馈进一步训练模型的一种组合。它是模型适配的代表做法之一。</p>
+			<p class="timeline-sources"><a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-fine-tuning">微调</a></p></details>
+			<details id="history-kmp-stable" class="event search-unit layered-event" data-context="历史节点" data-title="Kotlin Multiplatform 核心进入稳定阶段" data-alias="2023 kmp" data-verified="2026-11-18" data-level="choice" data-year="2023" data-lane="网页与应用" data-domain="4"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2023">2023</time><span class="event-name">Kotlin Multiplatform 核心进入稳定阶段</span><small class="event-domain">网页与应用</small></summary>
+			<p><strong>稳定版发布</strong>。让多个平台能共享部分功能代码。具体哪些界面与库能共用，取决于采用的配套。</p>
+			<p class="timeline-sources"><a href="https://blog.jetbrains.com/kotlin/2023/11/kotlin-multiplatform-stable/" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-kmp">Kotlin Multiplatform</a></p></details>
+			<details id="history-ai-agent-practice" class="event search-unit layered-event" data-context="历史节点" data-title="模型驱动流程的工程总结" data-alias="2024 ai-agent" data-verified="2026-11-18" data-level="context" data-year="2024" data-lane="人工智能" data-domain="6"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2024">2024</time><span class="event-name">模型驱动流程的工程总结</span><small class="event-domain">人工智能</small></summary>
+			<p><strong>实践文档</strong>。区分预定步骤与由模型决定下一步的系统。它是工程参考，智能体概念早于大模型。</p>
+			<p class="timeline-sources"><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-ai-agent">智能体</a></p></details>
+			<details class="event search-unit layered-event" id="event-30" data-context="历史节点" data-title="Linear 界面重设计" data-level="context" data-year="2024" data-lane="交互与理念" data-domain="7"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2024">2024</time><span class="event-name">Linear 界面重设计</span><small class="event-domain">交互与理念</small></summary>
+			<p>事件：案例文章。官方解释减少视觉噪声、改进层级等考虑；它是产品案例，不是“Linear 学派诞生年”。<br><a href="https://linear.app/now/how-we-redesigned-the-linear-ui" target="_blank" rel="noopener noreferrer">核对来源</a> · <a href="/zh/jisuanji/computing-and-product-engineering/#linear-case">相关内容</a></p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-design-system">设计系统</a></p></details>
+			<details id="history-context-engineering" class="event search-unit layered-event" data-context="历史节点" data-title="模型输入材料的工程总结" data-alias="2025 ai-context" data-verified="2026-11-18" data-level="context" data-year="2025" data-lane="人工智能" data-domain="6"><summary><span class="timeline-marker" aria-hidden="true"></span><time datetime="2025">2025</time><span class="event-name">模型输入材料的工程总结</span><small class="event-domain">人工智能</small></summary>
+			<p><strong>实践文档</strong>。总结怎样选择、组织和更新交给模型的资料。这一年对应文章发表。</p>
+			<p class="timeline-sources"><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">核对事件来源</a>　核验 2026-11-18</p>
+			<p class="timeline-related">技术档案　<a href="/zh/jisuanji/technology-reference/#tech-ai-context">上下文与记忆</a></p></details></section></div></section>
+			<details class="extend"><summary>再往前看：电子计算机并非从零出现</summary>
+			<p>在电子计算机之前，人已经使用算盘、机械计算工具和数学方法处理计算问题，也探索过自动执行计算步骤的机器。需要记住的是三种需求的延续：怎样表示信息、怎样自动处理信息、怎样让人更方便地使用结果。这部读物从电子计算时代展开主要节点，前史会在基础模块中简述。</p>
+			<p>历史延伸：<a href="https://www.computerhistory.org/timeline/" target="_blank" rel="noopener noreferrer">计算机历史博物馆时间线</a>。</p></details>
+			<p class="small"><a href="/zh/jisuanji/programs-and-data/#program-history">展开程序与数据的领域时间线</a></p>
+			<p class="small"><a href="/zh/jisuanji/backend-and-ops/#ops-history">展开后台与长期运行的领域时间线</a></p>
+			<p class="small"><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-history">展开移动与小程序的领域时间线</a></p>
+			<p class="small"><a href="/zh/jisuanji/ai-applications/#ai-history">展开AI与模型的领域时间线</a></p>
+			<p class="small"><a href="/zh/jisuanji/desktop-and-embedded/#device-history">展开桌面与设备的领域时间线</a></p>
+			<p class="small"><a href="/zh/jisuanji/computing-and-product-engineering/#foundations-history">展开计算与通信的领域时间线</a></p></section></details>
+			<details class="home-tool"><summary>产品与技术地图</summary>
+			<section id="product-map" class="product-map">
+<div class="eyebrow">第二幅地图　从想做的产品找到相关技术</div>
+<h2>产品有不同入口，技术有不同层次</h2>
+<p class="small muted">这张图说明各部分怎样配合。单机工具可以不接后台，联网设备也可以先只在本地记录。点击入口，进入相关正文或专题目录。</p>
+<div class="map-layer">
+<h3>① 用户从哪里使用？</h3>
+<div class="map-products">
+<a href="/zh/jisuanji/mini-programs-and-mobile-apps/#platform-web"><strong>网站</strong><span>在浏览器中访问</span><small>公开内容与在线工作台</small></a>
+<a href="/zh/jisuanji/mini-programs-and-mobile-apps/#platform-mini"><strong>小程序</strong><span>在宿主平台中使用</span><small>微信等平台的能力与规则</small></a>
+<a href="/zh/jisuanji/mini-programs-and-mobile-apps/#platform-ios"><strong>手机 App</strong><span>安装到 iOS 或安卓</span><small>原生与跨平台路线</small></a>
+<a href="/zh/jisuanji/reading-companion/#book-ref-platform-desktop"><strong>桌面软件</strong><span>在电脑系统上运行</span><small>文件、窗口与系统集成</small></a>
+<a href="/zh/jisuanji/desktop-and-embedded/#hardware-case"><strong>智能设备</strong><span>与物理世界交互</span><small>传感、控制、通信与供电</small></a>
+</div></div>
+<div class="map-layer map-band search-unit" id="map-runtime" data-title="地图：程序运行在哪里" data-context="全景地图">
+<h3>② 程序运行在哪里？</h3>
+			<p>浏览器、微信等宿主、手机或桌面操作系统、服务器，或者设备中的固件。先看运行位置，再理解语言与框架为什么有不同能力。</p><a href="#chapter-3">系统基础</a> · <a href="/zh/jisuanji/reading-companion/#book-ref-hardware-firmware">设备程序</a>
+</div>
+<div class="map-layer map-band search-unit" id="map-shared" data-title="地图：哪些公共能力可以共享" data-context="全景地图">
+<h3>③ 哪些能力可以连接或复用？</h3>
+			<p>数据存储、身份与权限、接口、文件、搜索、通知、联网和 AI。不同客户端可以使用共同的后台与数据规则，但需要约定身份、接口和同步方式。</p><a href="/zh/jisuanji/web-apps-and-tech-choices/#stack-data">数据与权限</a> · <a href="/zh/jisuanji/mini-programs-and-mobile-apps/#platform-shared">共享与适配</a> · <a href="#chapter-16">AI 能力</a>
+</div>
+<div class="map-layer map-band search-unit" id="map-foundation" data-title="地图：底层资源与长期责任" data-context="全景地图">
+<h3>④ 底下有什么，长期要负责什么？</h3>
+			<p>处理器、内存、存储、网络与电源提供基础；测试、安全、发布、监控、备份与升级保障长期使用。硬件还要考虑外壳、制造、供货与维修。</p><a href="#chapter-2">硬件基础</a> · <a href="#chapter-14">安全与恢复</a> · <a href="/zh/jisuanji/desktop-and-embedded/#hardware-product">从原型到产品</a>
+</div>
+<div class="map-layer map-band search-unit" id="map-ideas" data-title="地图：设计与工程理念怎样贯穿产品" data-context="全景地图">
+<h3>⑤ 设计与理念贯穿每一层</h3>
+			<p>信息是否清楚，操作是否有反馈，规则能否保持一致，复杂度是否值得承担。这些问题既适用于网站和 App，也适用于设备上的按钮、指示灯与升级过程。</p><a href="/zh/jisuanji/computing-and-product-engineering/#linear-case">Linear 案例</a> · <a href="#chapter-41">其他原则与案例</a>
+</div>
+<div class="practice-links">
+<a href="/zh/jisuanji/web-apps-and-tech-choices/#web-stacks"><span>实践一</span><strong>网站内部怎样组合技术？</strong>两套技术栈完整比较</a>
+<a href="/zh/jisuanji/mini-programs-and-mobile-apps/#platform-choice"><span>实践二</span><strong>产品应该做在哪些平台？</strong>笔记产品的多端选择</a>
+<a href="/zh/jisuanji/desktop-and-embedded/#hardware-case"><span>实践三</span><strong>软硬件怎样连接起来？</strong>联网记录设备的判断</a>
+</div>
+<details class="extend" id="extension-map"><summary>拓展地图：游戏、图形、AR/VR、机器人与工业控制放在哪里？</summary>
+<section class="search-unit" id="map-games" data-title="拓展：游戏与图形" data-context="拓展简述">
+			<h4>游戏与图形</h4>
+			<p>关注如何描述场景、绘制画面、处理输入与模拟变化。游戏引擎把其中许多能力组织起来。它与普通业务界面有交集，但持续绘制、交互响应和内容制作的侧重点不同；后续专题需要连接图形、物理与资源管理基础。</p></section>
+<section class="search-unit" id="map-xr" data-title="拓展：AR 与 VR" data-context="拓展简述">
+			<h4>AR 与 VR</h4>
+			<p>增强现实把数字内容与现实环境结合，虚拟现实则重点构造沉浸空间。除了应用代码，还涉及追踪、空间交互、设备性能与人的感受。本书先说明位置，不展开具体设备开发。</p></section>
+<section class="search-unit" id="map-robotics" data-title="拓展：机器人与工业控制" data-context="拓展简述">
+			<h4>机器人与工业控制</h4>
+			<p>把感知、判断与物理动作连起来。它们会用到硬件、设备程序、通信、控制与有时需要的 AI，但还要面对真实运动和生产过程的约束。简单联网传感案例是认识其中部分基础的入口，并不能覆盖完整机器人或工业系统设计。</p></section>
+</details>
+<p class="small muted">地图与案例组织为本书教学归纳。具体技术事实、能力边界与核验日期见对应正文和章末来源。</p>
+<section class="all-technologies" id="all-technologies" data-noindex="true">
+			<h3 id="all-technologies-title">按领域查全部 223 张档案</h3>
+			<p>先选和你当前任务有关的工作。标有「有年表」的技术，在卡片中可以继续查看对应节点。</p>
+			<details class="map-domain"><summary>网站、程序与数据基础<span>97 项</span></summary>
+			<h4>网页基础</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-html">HTML</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-css">CSS</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-javascript">JavaScript</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-typescript">TypeScript</a><span class="history-available">有年表</span></li></ul>
+			<h4>界面与应用</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-react">React</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-vue">Vue</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-svelte">Svelte</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-jquery">jQuery</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-nextjs">Next.js</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-nuxt">Nuxt</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-astro">Astro</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-vite">Vite</a><span class="history-available">有年表</span></li></ul>
+			<h4>样式与组件</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-tailwind">Tailwind CSS</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-radix">Radix UI Primitives</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-shadcn">shadcn/ui</a></li></ul>
+			<h4>形态与渲染</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-spa">SPA · 单页应用</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-csr">CSR · 客户端渲染</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-ssr">SSR · 服务端渲染</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-ssg">SSG · 静态生成</a></li></ul>
+			<h4>后台与数据</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-nodejs">Node.js</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-django">Django</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-flask">Flask</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-fastapi">FastAPI</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-postgresql">PostgreSQL</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-mysql">MySQL</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-sqlite">SQLite</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-mongodb">MongoDB</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-redis">Redis</a><span class="history-available">有年表</span></li></ul>
+			<h4>数据访问层</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-orm">ORM · 数据访问映射</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-drizzle">Drizzle ORM</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-prisma">Prisma ORM</a></li></ul>
+			<h4>服务与运行</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-supabase">Supabase</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-firebase">Firebase</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-vercel">Vercel</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-cloudflare-dns">Cloudflare DNS</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-creem">Creem</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-static-hosting">静态托管</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-serverless">Serverless</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-docker">Docker</a><span class="history-available">有年表</span></li></ul>
+			<h4>语言与执行</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-c">C</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-cpp">C++</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-java">Java</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-python">Python</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-go">Go</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-rust">Rust</a><span class="history-available">有年表</span></li></ul>
+			<h4>程序的基础概念</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-runtime">运行环境</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-compilation">编译</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-interpretation">解释执行</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-library-framework">库与框架</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-paradigm">编程范式</a></li></ul>
+			<h4>算法与数据组织</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-algorithm">算法</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-list">列表</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-map">映射/字典</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-set">集合</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-queue">队列</a></li></ul>
+			<h4>存储与查询基础</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-data-type">数据类型</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-data-model">数据模型</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-sql">SQL</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-index">数据库索引</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-transaction">数据库事务</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-cache">缓存</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-fulltext">全文搜索</a></li></ul>
+			<h4>文件与数据处理</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-csv">CSV</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-json">JSON</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-encoding">字符编码</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-data-cleaning">数据清洗</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-batch">批量处理</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-analysis">数据分析</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-visualization">数据可视化</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-pandas">pandas</a><span class="history-available">有年表</span></li></ul>
+			<h4>计算基础</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-binary">二进制与字节</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-cpu">CPU</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-gpu">GPU</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-ram">内存</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-persistent-storage">持久存储</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-instruction-set">指令集与硬件架构</a></li></ul>
+			<h4>系统基础</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-operating-system">操作系统</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-process-thread">进程与线程</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-file-system">文件系统</a></li></ul>
+			<h4>网络基础</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-ip">IP</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-tcp">TCP</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-udp">UDP</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-quic">QUIC</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-websocket">WebSocket</a><span class="history-available">有年表</span></li></ul>
+			<h4>设计产品与工程</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-accessibility">可访问性</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-design-system">设计系统</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-agile">敏捷与小步交付</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-modularity">模块化</a></li></ul>
+			<h4>成品与开发路线</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-saas">SaaS</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-wordpress">WordPress</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-low-code">低代码与无代码</a></li></ul>
+			<h4>交易与服务交接</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-subscription-billing">订阅计费</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-payment-entitlement">付费权益</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-payment-reconciliation">支付对账</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-payment-reversal">退款与支付争议</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-data-portability">数据导出与可携带性</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-service-retirement">服务退役</a></li></ul></details>
+			<details class="map-domain"><summary>后台与长期运行<span>33 项</span></summary>
+			<h4>通信约定</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-api">API · 应用接口</a></li></ul>
+			<h4>通信协议</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-http">HTTP</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-tls">TLS · 传输保护</a><span class="history-available">有年表</span></li></ul>
+			<h4>身份与权限</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-authentication">身份认证</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-authorization">授权与访问控制</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-session">会话 · 登录状态</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-token">令牌 · Token</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-jwt">JWT</a><span class="history-available">有年表</span></li></ul>
+			<h4>运行平台</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-cloud-server">云服务器</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-paas">PaaS · 托管应用平台</a><span class="history-available">有年表</span></li></ul>
+			<h4>入口与存储</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-dns">DNS</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-cdn">CDN · 内容分发网络</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-reverse-proxy">反向代理</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-load-balancing">负载均衡</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-object-storage">对象存储</a><span class="history-available">有年表</span></li></ul>
+			<h4>系统组织</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-monolith">单体与模块化单体</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-microservices">微服务</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-message-queue">消息队列服务</a></li></ul>
+			<h4>工具</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-kubernetes">Kubernetes</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-git">Git</a><span class="history-available">有年表</span></li></ul>
+			<h4>验证与恢复</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-testing">软件测试</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-cicd">CI/CD</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-observability">可观测性与监控</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-canary">灰度与小范围发布</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-rollback">回退与故障接续</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-backup">备份与恢复</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-migration">数据与结构迁移</a></li></ul>
+			<h4>可靠协作</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-idempotency">幂等与安全重试</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-webhook">Webhook · 事件回调</a></li></ul>
+			<h4>安全与原则</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-secrets">密钥与秘密管理</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-vulnerabilities">漏洞与依赖维护</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-privacy">隐私与数据生命周期</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-twelve-factor">十二要素应用</a></li></ul></details>
+			<details class="map-domain"><summary>移动与小程序<span>28 项</span></summary>
+			<h4>产品平台</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-wechat-mini">微信小程序</a><span class="history-available">有年表</span></li></ul>
+			<h4>界面描述</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-wxml">WXML</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-wxss">WXSS</a></li></ul>
+			<h4>开发工具</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-wx-devtools">微信开发者工具</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-xcode">Xcode</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-android-studio">Android Studio</a></li></ul>
+			<h4>跨端工具</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-taro">Taro</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-uni-app">uni-app</a></li></ul>
+			<h4>操作系统与平台</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-ios">iOS</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-android">Android</a><span class="history-available">有年表</span></li></ul>
+			<h4>编程语言</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-swift">Swift</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-objective-c">Objective-C</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-kotlin">Kotlin</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-dart">Dart</a></li></ul>
+			<h4>界面框架</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-swiftui">SwiftUI</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-uikit">UIKit</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-compose">Jetpack Compose</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-android-views">Android Views</a></li></ul>
+			<h4>跨平台移动</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-flutter">Flutter</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-react-native">React Native</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-kmp">Kotlin Multiplatform</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-compose-multiplatform">Compose Multiplatform</a></li></ul>
+			<h4>移动共同能力</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-offline-sync">离线存储与同步</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-app-signing">应用签名与更新身份</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-device-permissions">设备权限</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-mobile-notifications">移动通知</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-mobile-background">手机后台任务</a></li></ul>
+			<h4>分发服务</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-testflight">TestFlight</a></li></ul></details>
+			<details class="map-domain"><summary>AI与数据应用<span>30 项</span></summary>
+			<h4>学习与模型</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-machine-learning">机器学习</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-neural-network">神经网络</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-deep-learning">深度学习</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-training-inference">训练与推理</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-transformer">Transformer</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-llm">大语言模型</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-generative-ai">生成式AI</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-multimodal">多模态AI</a><span class="history-available">有年表</span></li></ul>
+			<h4>输入与资料</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-llm-token">文本Token</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-ai-context">上下文与记忆</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-prompt">提示与示例</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-embedding">嵌入表示</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-vector-search">向量检索</a></li></ul>
+			<h4>产品组合</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-rag">检索增强生成</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-fine-tuning">微调</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-lora">LoRA</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-tool-calling">工具调用</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-ai-agent">智能体</a><span class="history-available">有年表</span></li></ul>
+			<h4>验证与运行</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-ai-evaluation">AI评估</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-prompt-injection">提示注入</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-model-api">模型接口服务</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-local-inference">本地推理</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-quantization">模型量化</a></li></ul>
+			<h4>实现工具</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-pytorch">PyTorch</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-hf-transformers">Hugging Face Transformers</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-scikit-learn">scikit-learn</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-pgvector">pgvector</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-llama-cpp">llama.cpp</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-onnx-runtime">ONNX Runtime</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-core-ml">Core ML</a></li></ul></details>
+			<details class="map-domain"><summary>桌面与设备<span>35 项</span></summary>
+			<h4>语言与工具</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-csharp">C#</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-dotnet">.NET</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-powershell">PowerShell</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-webextensions">浏览器扩展</a></li></ul>
+			<h4>界面与桌面</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-winui">WinUI</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-wpf">WPF</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-appkit">AppKit</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-gtk">GTK</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-qt">Qt</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-electron">Electron</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-tauri">Tauri</a><span class="history-available">有年表</span></li></ul>
+			<h4>设备基础</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-mcu">单片机</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-soc">SoC</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-development-board">开发板</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-sensor">传感器</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-actuator">执行器</a></li></ul>
+			<h4>设备程序</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-firmware">固件</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-rtos">实时操作系统</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-embedded-linux">嵌入式Linux</a></li></ul>
+			<h4>连接与通信</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-i2c">I2C</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-spi">SPI</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-uart">UART</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-ble">蓝牙低功耗</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-wifi">Wi-Fi</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-mqtt">MQTT</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-cellular-iot">蜂窝物联网</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-usb">USB与Type-C</a></li></ul>
+			<h4>代表生态</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-esp32">ESP32</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-stm32">STM32</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-raspberry-pi">树莓派计算板</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-arduino">Arduino</a><span class="history-available">有年表</span></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-micropython">MicroPython</a><span class="history-available">有年表</span></li></ul>
+			<h4>产品判断</h4>
+			<ul>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-power-management">设备供电与功耗</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-pcb">PCB</a></li>
+			<li><a href="/zh/jisuanji/technology-reference/#tech-ota">OTA设备更新</a></li></ul></details></section></section></details>
+			<details class="home-tool"><summary>审视 AI 方案与常见做法</summary>
+			<article id="ai-plan-review" class="chapter" data-reader>
+			<p class="kicker">独立导读　用知识审视方案</p>
+			<h2 id="ai-review-title">怎样审视 AI 给出的技术方案</h2>
+			<p class="deck">你可以要求 AI 把方案讲到能理解、能查证、能验证。先看每项技术的职责，再问复杂度、权限、费用、恢复与退出。</p>
+<section id="review-needs" class="search-unit" data-title="先检查方案是否对应真实需求" data-context="AI 方案审视">
+			<h3 id="review-needs-title">先让每个工具找到自己的任务</h3>
+			<p class="coach-start">拿到一串技术名，先让 AI 把它们对应到任务：谁接登录，谁存笔记，谁做导出。公开说明页可先比较静态内容；私人工作台还需安排界面变化、身份、权限与数据。</p>
+
+<details class="misconceptions"><summary>拿到技术清单，先核对什么？</summary>
+			<p>把用户、任务、入口、重要数据、设备能力和运行条件说清，再看“<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-nextjs">Next.js</a>＋<a class="tech-link" href="/zh/jisuanji/technology-reference/#tech-supabase">Supabase</a>＋若干服务”里的每项是否有需要。</p></details></section>
+<section id="review-example" class="search-unit" data-title="有问题的 AI 方案与改进方案" data-context="AI 方案审视">
+			<h3 id="review-example-title">用一个对照看清问题</h3>
+			<p class="coach-start">用同一个记录想法的需求，看下面两种说法。留意它们有没有交代条件、依据、代价和验证。</p>
+<div class="aside"><strong>教学反例，不是实际项目建议</strong>
+			<p>“做一个记录想法的小工具，直接用最流行框架、微服务、容器编排和向量数据库，未来肯定会扩展。全部支持自动同步，费用很低，后面迁走也容易。”</p></div>
+
+<div class="callout"><strong>更可审查的表达</strong>
+			<p>“先固定记录、搜索、导出与账号隔离需求。比较两套能完成同样任务的方案，说明运行位置、数据和身份、费用构成及退出路径。对不确定的权限、离线或平台能力先做小验证，后续需求变化再调整。”</p></div>
+<details class="misconceptions"><summary>怎样追问被省略的条件？</summary>
+			<p>反例留下了这些空白：为什么要拆多个服务，为什么需要向量检索，离线冲突如何处理，用什么用量算费用，迁移要搬什么。把这些问题问清，再讨论工具名称。</p></details></section>
+<section id="review-questions" class="search-unit" data-title="审视技术方案的具体问题" data-context="AI 方案审视">
+			<h3 id="review-questions-title">可以直接拿来讨论的八个问题</h3>
+			<p class="coach-start">下面八个问题可以直接用来讨论当前方案。把已经证实的和仍待验证的分别记录，后续就知道先检查哪里。</p>
+			<ol>
+<li>每个技术负责什么，缺少它会失去哪项必需能力？</li>
+			<li>能否给出一套更简单的路线，并说明为什么不选？</li>
+			<li>哪些是官方可核对事实，哪些是你对项目的判断？</li>
+			<li>版本、运行环境、平台限制和服务条件的依据是什么？</li>
+			<li>哪些秘密必须留在后台，哪些权限需要按记录验证？</li>
+			<li>正常、失败、重试、重复和结果未知时分别怎样处理？</li>
+			<li>开发、运行、外部服务与维护费用按什么条件估计？</li>
+			<li>更换技术时，代码、数据、账号、用户和设备怎样受影响？</li>
+</ol></section>
+<section id="review-evidence" class="search-unit" data-title="验证 AI 推荐的版本、能力与实际运行" data-context="AI 方案审视">
+			<h3 id="review-evidence-title">把说法分成证据与待验证项</h3>
+			<p class="coach-start">“官方支持”查对应版本文档；“项目用了”查代码；“线上启用”查发布与运行；“成本合适”需要用量等估计条件。依赖文件中的包，是其中一层证据。</p>
+
+
+<details class="misconceptions"><summary>怎样理解数字与测试结果？</summary>
+			<p>让 AI 为关键能力安排小验证：做什么、观察什么，失败后改哪项选择。然后逐步覆盖目标设备、网络、用户和数据，说明一次演示实际验证了哪些条件。</p>
+			<p>遇到百分比、固定费用或速度排名，追问测了什么、按什么条件、来源在哪里。查不到的先记作假设，作为接下来验证的对象。</p></details></section>
+<section id="review-change" class="search-unit" data-title="已有项目何时局部修改、迁移或重写" data-context="AI 方案审视">
+			<h3 id="review-change-title">已有产品，先找限制再决定怎样改</h3>
+			<p class="coach-start">已有产品先说清卡在哪里，再比较继续维护、局部修改、增加服务和迁移。重写还包括功能复验、数据账号切换、旧链接与客户端兼容，以及中断安排，收益要覆盖这些工作。</p>
+
+<p>新方案应说明怎样改善当前任务。必要能力、支持状态或维护出现明确限制时，改变路线有理由；只有名字变化时，先继续追问收益。</p>
+<p>即使不逐行写代码，你也能把住这些要求：方案讲得清，依据找得到，关键问题有验证办法，未解决事项明确留下。</p></section>
+<p class="source-note">本章是本书的教学分析与虚构对照，不声称所有 AI 都有相同错误。事实核对回到技术卡片的直接来源；产品异常处理继续查补充阅读中的模式和阶段提醒。</p>
+			<details class="misconceptions"><summary>这章怎样使用</summary>
+			<p class="deck">把这章当作提问方法：让方案逐项说清，证据逐项查清，再用验证结果决定是否采用。</p></details></article>
+			<section id="practice-hub" class="product-map">
+			<div class="eyebrow">按项目阶段和问题查阅</div>
+			<h2>从实际问题，找到已有做法</h2>
+			<p class="small muted">以下入口按问题和阶段连接三个实践案例与相关知识。可以按正在做的任务查阅。</p>
+			<div class="practice-links"><a href="/zh/jisuanji/reading-companion/#mature-methods"><span>先学会判断</span><strong>怎样发现成熟方案？</strong>区分规范、方法、模式与案例</a><a href="/zh/jisuanji/reading-companion/#practice-patterns"><span>遇到具体问题</span><strong>十四组成熟做法</strong>找最小做法、边界和失败处理</a><a href="/zh/jisuanji/reading-companion/#stage-guide"><span>准备进入下一阶段</span><strong>九类阶段提醒</strong>按开发、上线、收费、设备等查用</a></div></section></details>
+			<p class="resource-link"><a href="/zh/jisuanji/reading-companion/#stage-guide">按项目阶段查漏项</a></p>
+			<p class="book-preview-links"><strong>也可以从这些主题读起</strong> <a href="/zh/jisuanji/technology-reference/#tech-css">CSS</a>　<a href="/zh/jisuanji/technology-reference/#tech-typescript">TypeScript</a>　<a href="/zh/jisuanji/ai-applications/#ai-rag-flow">RAG 资料问答</a>　<a href="/zh/jisuanji/web-apps-and-tech-choices/#intro">卷一导读</a></p></section>
+
+<details class="home-tool"><summary>版本与七卷状态</summary>
+			<section class="catalog" id="volumes">
+			<h2>七卷发布状态</h2>
+			<p>七卷均可在线阅读。各卷此前的正式发布版本为 v8.2.1。</p>
+			<div class="catalog-grid">
+			<section class="module" id="volume-1">
+			<h3>卷1 · 网站与 Web 应用、技术栈比较</h3>
+			<p class="badge">在线可读</p>
+			<p><a href="/zh/jisuanji/web-apps-and-tech-choices/">阅读首卷</a></p></section>
+			<section class="module" id="volume-2">
+			<h3>卷2 · 程序与数据</h3>
+			<p class="badge">在线可读</p>
+			<p><a href="/zh/jisuanji/programs-and-data/">阅读卷二《程序与数据》</a></p></section>
+			<section class="module" id="volume-3">
+			<h3>卷3 · 后台、上线与长期运行</h3>
+			<p class="badge">在线可读</p>
+			<p><a href="/zh/jisuanji/backend-and-ops/">阅读卷三《后台、上线与长期运行》</a></p></section>
+			<section class="module" id="volume-4">
+			<h3>卷4 · 小程序与手机 App</h3>
+			<p class="badge">在线可读</p>
+			<p><a href="/zh/jisuanji/mini-programs-and-mobile-apps/">阅读卷四《小程序与手机 App》</a></p></section>
+			<section class="module" id="volume-5">
+			<h3>卷5 · AI 与数据应用</h3>
+			<p class="badge">在线可读</p>
+			<p><a href="/zh/jisuanji/ai-applications/">阅读卷五《AI 与数据应用》</a></p></section>
+			<section class="module" id="volume-6">
+			<h3>卷6 · 桌面软件、智能硬件与嵌入式</h3>
+			<p class="badge">在线可读</p>
+			<p><a href="/zh/jisuanji/desktop-and-embedded/">阅读卷六《桌面软件、智能硬件与嵌入式》</a></p></section>
+			<section class="module" id="volume-7">
+			<h3>卷7 · 计算与通信基础、设计产品工程理念</h3>
+			<p class="badge">在线可读</p>
+			<p><a href="/zh/jisuanji/computing-and-product-engineering/">阅读卷七《计算与通信基础、设计产品工程理念》</a></p></section></div>
+			<details id="v992-scope"><summary>v9.9.2 阅读更新</summary><p>入门路线可连续阅读，支持字号调节和章节分享。补充了常见问题的搜索方式，整理了章节标题和卷末导航。</p></details>
+			<details id="v991-scope"><summary>v9.9.1 阅读校订范围</summary>
+			<p>调整三处标题和开头，保留笔记网站的选型案例。首页报名路线补入提交和答复，馆藏问答和设备监测分别说明。</p>
+			<ul>
+			<li><a href="/zh/jisuanji/web-apps-and-tech-choices/#evo-ajax">点了收藏，为什么可以只更新页面的一小块？</a></li>
+			<li><a href="/zh/jisuanji/web-apps-and-tech-choices/#layer-data">想看最近十条笔记，后台怎样把它们查出来？</a></li>
+			<li><a href="/zh/jisuanji/backend-and-ops/#ops-storage-files">报名网站上线后，程序、报名记录和活动资料分别放在哪里？</a></li></ul>
+			<p><a href="#book-reading-checks">查看三条阅读路线</a></p></details></section></details>
+
+<book-slot name="footer"></book-slot>

@@ -1,0 +1,438 @@
+<book-slot name="reading-controls"></book-slot>
+
+<book-slot name="search"></book-slot>
+
+<header id="top">
+			<p class="eyebrow">卷五 在线阅读</p>
+			<h1>AI 与数据应用</h1>
+			<p class="lead">用图书馆的问书任务弄懂搜索、模型与实时查询的分工，再看怎样测试、查错和选择运行位置。</p>
+			<nav class="chapter-route" aria-label="卷五阅读顺序"><a href="#ai-intro">导读与时间线</a><a href="#ai-learning">1 从规则到学习</a><a href="#ai-models">2 大模型与上下文</a><a href="#ai-product">3 接入产品</a><a href="#ai-retrieval">4 馆藏问答</a><a href="#ai-agents">5 工具与智能体</a><a href="#ai-evaluation">6 评估与防护</a><a href="#ai-runtime">7 设备与云端</a><a href="#ai-synthesis">综合串联</a></nav>
+			<p class="small muted">手机上较宽的图表可在对应区域左右滑动。案例用于理解和判断，真实能力需在开发时验证。</p></header>
+
+<div class="reading">
+			<article id="ai-intro" class="chapter" data-reader data-title="AI 放进产品以后，究竟在做什么？">
+			<p class="kicker">卷五　AI 与数据应用</p>
+			<h2 id="ai-intro-title">AI 放进产品以后，究竟在做什么？</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">图书馆的小程序已经能扫码借书。现在读者想直接问：「馆里有哪些讲唐朝的书，哪本现在能借？」图书馆先要找对书，再确认当前能不能借，最后把依据告诉读者。</p>
+			<p>搜索负责找书目。模型可以读这些书目，再把结果写成好懂的一段话。此刻能不能借，要由产品另查借阅系统。下文就沿着这次问书，看各项工作该交给谁。</p>
+			<section id="ai-history" class="search-unit" data-title="历史主线：方法叠加，任务与条件推动演进" data-context="卷五">
+			<h3 id="ai-history-title">历史主线：方法叠加，任务与条件推动演进</h3>
+			<p>用数据训练模型的办法经历了长期发展。深度学习在图像识别中取得了有代表性的成果，后来 Transformer 成为许多语言模型的基础。把外部资料交给模型参考的做法，则为用自己的资料回答问题提供了另一项能力。</p>
+			<p class="related-reading"><a href="/zh/jisuanji/#history-imagenet-paper">图像识别中的深度学习成果</a>　<a href="/zh/jisuanji/#event-23">Transformer 论文</a>　<a href="/zh/jisuanji/#event-24">检索增强生成的代表论文</a></p>
+			<details class="extend"><summary>查看本领域的时间线</summary>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>节点</th><th>怎样理解</th></tr></thead><tbody>
+			<tr><td>1955：达特茅斯研究提案</td><td>提案于1955年提出，计划在1956年夏开展研究，分别看提出与活动。</td></tr>
+			<tr><td>早期规则、统计与<a href="/zh/jisuanji/technology-reference/#tech-neural-network" class="tech-link">神经网络</a>路线</td><td>不同思路长期发展，规则至今仍承担确定任务。</td></tr>
+			<tr><td>2012：ImageNet深度卷积网络论文</td><td>数据、网络与计算配合的重要应用节点，<a href="/zh/jisuanji/technology-reference/#tech-deep-learning" class="tech-link">深度学习</a>研究更早已有。</td></tr>
+			<tr><td>2017：<a href="/zh/jisuanji/technology-reference/#tech-transformer" class="tech-link">Transformer</a>论文首次提交</td><td>以注意力组织序列的一类结构，后续模型有不同实现。</td></tr>
+			<tr><td>2020：GPT-3、RAG及扩散模型代表论文</td><td>扩<a href="/zh/jisuanji/technology-reference/#tech-llm" class="tech-link">大语言模型</a>、结合外部检索、生成图像，属于不同研究方向。</td></tr>
+			<tr><td>2021：<a href="/zh/jisuanji/technology-reference/#tech-lora" class="tech-link">LoRA</a>；2022：指令与反馈训练研究</td><td>分别探索较省参数的适配和更好跟随任务，不能合成单一进步指标。</td></tr>
+			<tr><td>2024—2026：产品组合与评估实践</td><td>所引工作流、上下文和评估文章是工程实践节点，相关概念与工具有更早历史。</td></tr></tbody></table></div>
+			<p>新的生成模型扩大了用途，数据库、搜索、规则与较小的学习模型仍有位置。技术关系按具体任务区分继承、互补、局部替代和并存。</p></details></section>
+			<p class="reading-prerequisites">相关基础：<a href="/zh/jisuanji/backend-and-ops/#ops-security">身份与数据权限</a> · <a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-intro">产品在哪里运行</a></p>
+			<section id="ai-tasks" class="search-unit" data-title="一次问书，搜索、模型和借阅系统各管什么？" data-context="卷五">
+			<h3 id="ai-tasks-title">一次问书，搜索、模型和借阅系统各管什么？</h3>
+			<p>按书号查一本书的可借状态，可以直接查借阅系统。按关键词找一批书，可以先用搜索。想把几本书的简介整理成一段易懂的推荐说明，可以让模型根据查到的资料来写。先确认读者需要哪种结果，再决定用哪种工具。</p>
+			<p>模型是负责处理材料的一部分。完整产品还得安排从哪里取书目、哪些人能看、回答怎样展示，以及出错后由谁核对。</p>
+			<figure class="diagram">
+			<ol class="flow">
+			<li><strong>用户任务</strong>说清目标与影响</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>选择办法</strong>规则、检索、模型或组合</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>提供输入</strong>资料、上下文与权限范围</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>取得结果</strong>生成、预测或工具请求</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>验证接续</strong>检查、展示与失败恢复</li></ol><figcaption>本卷讨论怎样组织产品能力。已有“怎样审视AI给出的技术方案”导读继续帮助你与开发助手讨论方案。</figcaption></figure></section>
+			<section id="ai-map" class="search-unit" data-title="模型、应用、接口和框架各在哪一层" data-context="卷五">
+			<h3 id="ai-map-title">模型、应用、接口和框架各在哪一层</h3>
+			<p>模型包含学到的参数和相应计算结构。参数可以理解为训练调整出来的数值。聊天产品把模型接到对话和其他功能；<a href="/zh/jisuanji/technology-reference/#tech-model-api" class="tech-link">模型接口服务</a>让你的后台调用能力；框架和运行引擎帮助开发或执行模型。</p>
+			<p>同一模型可能有不同提供方式，同一应用也可以接不同模型。比较时写清模型版本、服务方、运行地点与配套，才能判断效果、数据去向和费用。</p>
+			<p>能下载模型参数、能取得训练代码、能获取训练数据及允许哪些使用，是不同条件。阅读模型说明、许可和配套材料，别仅凭“开源”宣传推断全部。</p></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-ai-intro">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。示例为手工编写，未冒充真实模型测试。具体模型、版本、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html" target="_blank" rel="noopener noreferrer">McCarthy等：达特茅斯研究计划原文</a>：1955年8月提案，计划1956年夏开展研究；提案时间与后续活动分开。</li>
+			<li><a href="https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html" target="_blank" rel="noopener noreferrer">Krizhevsky等：ImageNet深度网络论文</a>：2012年深度卷积网络与图像分类的重要研究节点。</li>
+			<li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Vaswani等：Attention Is All You Need</a>：2017年首次提交，Transformer结构以注意力为核心；后来的模型采用可不同。</li>
+			<li><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener noreferrer">Brown等：Language Models are Few-Shot Learners</a>：2020年大语言模型与上下文示例研究，示例输入与参数更新有区别。</li>
+			<li><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">Lewis等：检索增强生成论文</a>：2020年RAG研究节点，将参数中的学习与检索材料结合；产品实现可采用不同流程。</li>
+			<li><a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener noreferrer">Ho等：去噪扩散模型</a>：2020年论文节点，生成图像的代表路线之一，与文本生成结构分别理解。</li>
+			<li><a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener noreferrer">Hu等：LoRA</a>：2021年参数高效适配研究，冻结原权重并训练附加的低秩部分。</li>
+			<li><a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener noreferrer">Ouyang等：人类反馈与指令跟随</a>：2022年论文节点，监督<a href="/zh/jisuanji/technology-reference/#tech-fine-tuning" class="tech-link">微调</a>与反馈训练，规模、意图跟随和真实可靠性分开。</li>
+			<li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic：构建有效智能体</a>：2024年工程文章，区分预定工作流与模型驱动流程；具体工具生态以现状另核对。</li>
+			<li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic：智能体评估</a>：2026年工程实践，案例、重复运行、代码/模型/人工评价与实际结果。</li></ul></details>
+			<nav class="chapter-nav"><a href="/zh/jisuanji/mini-programs-and-mobile-apps/#mobile-synthesis">← 卷四综合串联</a><a href="#ai-learning">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="ai-learning" class="chapter" data-reader>
+			<p class="kicker">卷五　AI 与数据应用</p>
+			<h2 id="ai-learning-title">第一章 · 从写规则到从样例学习，程序发生了什么变化</h2>
+			<p class="book-length" data-noindex="true">正文约 4 分钟</p>
+			<p class="deck">假如馆员想让系统给新书加上「唐代历史」之类的标签，可以先写明确的分类规则。如果书目介绍的写法差别很大，也可以让模型从人工标过的书目里学习。学得如何，要拿没见过的书目检查。</p>
+			<p class="reading-prerequisites">相关基础：<a href="/zh/jisuanji/technology-reference/#tech-neural-network">神经网络</a> · <a href="/zh/jisuanji/technology-reference/#tech-deep-learning">深度学习</a></p>
+			<section id="ai-rules-data" class="search-unit" data-title="给书目分类，怎样选择规则或学习方法？" data-context="卷五">
+			<h3 id="ai-rules-data-title">给书目分类，怎样选择规则或学习方法？</h3>
+			<p>如果业务规则是「主题已标为历史就放进历史栏」，程序按条件就可以做。要从没有标签的书目简介里判断主题，可以用人工标过的样例训练分类模型。</p>
+			<p>这样的分类会给每本书一个候选标签。预测借阅次数是估数，属于另一种任务。若由程序自己把相似介绍分成几组，还要由馆员判断这些组对读者有没有意义。</p></section>
+			<section id="ai-training-flow" class="search-unit" data-title="训练和推理，是两类不同工作" data-context="卷五">
+			<h3 id="ai-training-flow-title">训练和推理，是两类不同工作</h3>
+			<p>训练时，用带标签的书目作参考，逐步调整模型里的数值。给已经训练好的模型一条新书目，让它给出分类结果，叫推理。</p>
+			<p>把新书目贴进一次问答，是给这一次提供材料。把书目长期存进馆藏数据库，是保存数据。以后若要改变模型怎样分类，再另行安排训练及验证。</p>
+			<figure class="diagram">
+			<ol class="flow">
+			<li><strong>样例与目标</strong>整理来源、标签和范围</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>训练</strong>比较结果并调整参数</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>验证选择</strong>比较配置与方法</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>独立测试</strong>观察新样例上的效果</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>推理使用</strong>拿固定版本处理新输入</li></ol><figcaption>这是理解分工的图，实际训练可多轮迭代，数据划分和时间顺序需按任务安排。</figcaption></figure></section>
+			<section id="ai-data-eval" class="search-unit" data-title="样例怎样分工，为什么会产生看似很好的成绩" data-context="卷五">
+			<h3 id="ai-data-eval-title">样例怎样分工，为什么会产生看似很好的成绩</h3>
+			<p>如果把同一本书的同一份简介分到训练和测试两边，测试结果可能只说明模型记住了熟悉样例。可以留出没有参加训练的书目，并包括难分主题、信息缺少和新入库的记录。</p>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>材料</th><th>负责什么</th><th>要留意什么</th></tr></thead><tbody>
+			<tr><td>训练集</td><td>用于学习参数。</td><td>来源、标签、质量和授权。</td></tr>
+			<tr><td>验证集</td><td>帮助比较模型或配置。</td><td>反复选择也会逐渐适应这批材料。</td></tr>
+			<tr><td>测试集</td><td>评估相应新样例表现。</td><td>与训练重复、样本过少或条件不符会影响解释。</td></tr>
+			<tr><td>运行反馈</td><td>观察真实使用变化。</td><td>新的错误与分布变化继续记录。</td></tr></tbody></table></div></section>
+			<section id="ai-network" class="search-unit" data-title="神经网络与深度学习，大致怎样工作" data-context="卷五">
+			<h3 id="ai-network-title">神经网络与深度学习，大致怎样工作</h3>
+			<p>神经网络把数值输入经过一组节点和连接逐步计算。权重决定相应影响，训练比较结果与目标，再沿计算过程调整参数。这里只需理解可调整的计算关系。</p>
+			<p>一些处理让网络能表达更复杂、并非简单直线的关系。深度学习使用较深网络学习层层表示，图像、声音与文本都出现了不同结构。</p>
+			<p>卷积网络适合利用图像等局部结构，循环网络按序列逐步处理，<a href="/zh/jisuanji/technology-reference/#tech-transformer" class="tech-link">Transformer</a>以注意力等方式组织信息。这些是代表结构，具体模型与组合还有差别。</p>
+			<p>名称借用了生物启发，工程上仍按计算、数据和任务验证。样例、结构、训练目标与运行条件共同决定结果。</p></section><noscript>
+			<ul>
+			<li id="ai-learning-tools"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-learning-tools">自己训练到什么程度，工具负责哪一层</a></li>
+			<li id="ai-learning-tools-title"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-learning-tools-title">自己训练到什么程度，工具负责哪一层</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-ai-learning">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。示例为手工编写，未冒充真实模型测试。具体模型、版本、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://scikit-learn.org/stable/getting_started.html" target="_blank" rel="noopener noreferrer">scikit-learn：机器学习入门</a>：监督、无监督、训练预测、预处理和模型评估的工具位置。</li>
+			<li><a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets" target="_blank" rel="noopener noreferrer">Google：划分训练、验证与测试数据</a>：样例分工、泛化、重复与代表性，防止评估失真。</li>
+			<li><a href="https://developers.google.com/machine-learning/crash-course/neural-networks" target="_blank" rel="noopener noreferrer">Google：神经网络</a>：多层、非线性、训练和误差调整；本书省略数学推导。</li>
+			<li><a href="https://docs.pytorch.org/tutorials/beginner/basics/intro.html" target="_blank" rel="noopener noreferrer">PyTorch：完整机器学习流程</a>：数据、模型、优化、保存与使用的框架分工。</li>
+			<li><a href="https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html" target="_blank" rel="noopener noreferrer">Krizhevsky等：ImageNet深度网络论文</a>：2012年深度卷积网络与图像分类的重要研究节点。</li>
+			<li><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener noreferrer">Brown等：Language Models are Few-Shot Learners</a>：2020年<a href="/zh/jisuanji/technology-reference/#tech-llm" class="tech-link">大语言模型</a>与上下文示例研究，示例输入与参数更新有区别。</li></ul></details>
+			<nav class="chapter-nav"><a href="#ai-intro">← 上一篇</a><a href="#ai-models">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="ai-models" class="chapter" data-reader>
+			<p class="kicker">卷五　AI 与数据应用</p>
+			<h2 id="ai-models-title">第二章 · 大模型怎样处理文字，上下文又是什么</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">同样问「哪本书适合入门」，交给模型的两份书目简介不同，模型能参考的内容也会不同。它这一次能看到的问题、说话要求和书目摘要，合在一起叫上下文。</p>
+			<p class="reading-prerequisites">相关基础：<a href="/zh/jisuanji/technology-reference/#tech-llm-token">文本Token</a></p>
+			<section id="ai-token-meaning" class="search-unit" data-title="模型一次处理的文字单位是什么？" data-context="卷五">
+			<h3 id="ai-token-meaning-title">模型一次处理的文字单位是什么？</h3>
+			<p>模型处理文字时，会把输入和输出表示成一小段一小段的单位，叫 Token。一个 Token 可以是一个词，也可以只是词的一部分。需要算用量时，按所用模型和服务提供的统计办法核对。</p>
+			<figure class="diagram book-figure" id="book-fig-22"><svg viewbox="0 0 344 200" role="img" aria-labelledby="book-fig-22-title" aria-describedby="book-fig-22-desc" focusable="false"><title id="book-fig-22-title">模型怎样继续写</title><defs><marker id="book-fig-22-a" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"></path></marker></defs><rect x="26" y="4" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="31.5" text-anchor="middle" font-size="15" fill="#231815">输入可供参考的文字</text><line x1="172" y1="50" x2="172" y2="70" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-22-a)"></line><rect x="26" y="74" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="101.5" text-anchor="middle" font-size="15" fill="#231815">模型生成下一小段</text><line x1="172" y1="120" x2="172" y2="140" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-22-a)"></line><rect x="26" y="144" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="171.5" text-anchor="middle" font-size="15" fill="#231815">接着用已有内容往下写</text></svg><figcaption id="book-fig-22-desc"><strong>模型怎样继续写</strong>　这里的一小段叫 Token，可能是一个词，也可能只是词的一部分。</figcaption></figure></section>
+			<section id="ai-transformer" class="search-unit" data-title="大模型怎样参考前文，继续往下写？" data-context="卷五">
+			<h3 id="ai-transformer-title">大模型怎样参考前文，继续往下写？</h3>
+			<p>模型收到「馆藏里有哪些讲唐朝的书」和一段书目材料后，会参考已经给出的内容，继续生成下一小段文字。不断接着写，就形成答复。</p>
+			<p>处理这段文字时，问题里的「唐朝」和书目里的时代信息可能比页码重要。模型会在内部给各处信息不同的影响，这类机制叫注意力。产品还要检查它写出的书名和状态是不是材料说的。</p></section>
+			<section id="ai-visible-context" class="search-unit" data-title="上下文窗口，是本次能处理的范围" data-context="卷五">
+			<h3 id="ai-visible-context-title">上下文窗口，是本次能处理的范围</h3>
+			<p>读者问哪本书适合入门，应用可以给模型看到读者的问题、当前查到的几份书目、简短要求和借阅系统给出的结果。这些一起决定模型这次能参考什么。</p>
+			<p>模型一次能处理的材料有长度限制。如果只要比较两本书，先选取与这两本有关的材料并留下出处。资料更多时，还要看回答是否真的用对了其中的信息。</p></section>
+			<section id="ai-facts-generation" class="search-unit" data-title="用一段手工例子判断摘要是否可靠" data-context="卷五">
+			<h3 id="ai-facts-generation-title">用一段手工例子判断摘要是否可靠</h3>
+			<p>假设资料写着「《唐代长安》介绍城市生活；插图版仍在编目」。摘要若写「插图版现已可以借阅」，就添加了材料没有提供的事实。</p>
+			<p>校对时把答复里的每个关键结论和出处对在一起。书目的主题可看简介，是否能借则要用借阅系统的当前答复。</p></section><noscript>
+			<ul>
+			<li id="ai-multimodal"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-multimodal">文字、照片和录音，分别怎样进入产品</a></li>
+			<li id="ai-multimodal-title"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-multimodal-title">文字、照片和录音，分别怎样进入产品</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-ai-models">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。示例为手工编写，未冒充真实模型测试。具体模型、版本、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://ai.google.dev/gemini-api/docs/tokens" target="_blank" rel="noopener noreferrer">Google：Token与计量</a>：文本等内容转换与输入输出计量，具体模型拆分、上下文和费用条件分别看。</li>
+			<li><a href="https://huggingface.co/docs/transformers/main_classes/tokenizer" target="_blank" rel="noopener noreferrer">Hugging Face：分词器</a>：文本与模型输入表示转换，长度限制与特殊Token按模型配套。</li>
+			<li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Vaswani等：Attention Is All You Need</a>：2017年首次提交，Transformer结构以注意力为核心；后来的模型采用可不同。</li>
+			<li><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener noreferrer">Brown等：Language Models are Few-Shot Learners</a>：2020年大语言模型与上下文示例研究，示例输入与参数更新有区别。</li>
+			<li><a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener noreferrer">Ouyang等：人类反馈与指令跟随</a>：2022年论文节点，监督<a href="/zh/jisuanji/technology-reference/#tech-fine-tuning" class="tech-link">微调</a>与反馈训练，规模、意图跟随和真实可靠性分开。</li>
+			<li><a href="https://developers.google.com/machine-learning/crash-course/llm" target="_blank" rel="noopener noreferrer">Google：语言模型概览</a>：Token、上下文和序列预测，语言模型的基本任务。</li>
+			<li><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic：上下文工程</a>：组织当前可见信息，检索、压缩和工具结果；作为工程实践来源。</li>
+			<li><a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener noreferrer">Radford等：视觉与语言表示</a>：2021年论文节点，多模态表示的一项代表研究。</li>
+			<li><a href="https://arxiv.org/abs/2212.04356" target="_blank" rel="noopener noreferrer">Radford等：语音识别研究</a>：2022年论文提交节点，大规模弱监督语音识别。</li>
+			<li><a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener noreferrer">Ho等：去噪扩散模型</a>：2020年论文节点，生成图像的代表路线之一，与文本生成结构分别理解。</li></ul></details>
+			<nav class="chapter-nav"><a href="#ai-learning">← 上一篇</a><a href="#ai-product">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="ai-product" class="chapter" data-reader data-title="第三章 · 怎样把书目摘要接进产品？">
+			<p class="kicker">卷五　AI 与数据应用</p>
+			<h2 id="ai-product-title">第三章 · 怎样把书目摘要接进产品？</h2>
+			<p class="book-length" data-noindex="true">正文约 2 分钟</p>
+			<p class="deck">馆员希望在展示搜索结果前，给几段长书目简介各写一句摘要。产品要选对原文和版本，说明摘要要保留哪些信息，并在超时时让馆员知道该怎么办。</p>
+			<section id="ai-summary-chain" class="search-unit" data-title="沿一次摘要请求分配职责" data-context="卷五">
+			<h3 id="ai-summary-chain-title">沿一次摘要请求分配职责</h3>
+			<p>馆员先选定哪本书、哪版简介。后台核对资料能否发送，把原文和摘要要求交给模型，再检查返回的摘要和原文是否一致。</p>
+			<p>如果馆员在等待时更改了简介，系统可以把本次摘要标记为来自旧版本，或者请馆员确认后重新生成。这样读者能分清摘要和现在的原文是否对得上。</p></section>
+			<section id="ai-prompt-design" class="search-unit" data-title="提示先把任务说清，再逐步补例子" data-context="卷五">
+			<h3 id="ai-prompt-design-title">提示先把任务说清，再逐步补例子</h3>
+			<p>提示可以写成「依据这段书目简介写一句短介绍，保留时代和主题；资料里没有写到的读者年龄和可借状态，先留空」。这样模型知道要处理的材料，也知道什么时候应该停在原文所说的范围。</p>
+			<p>可以给它一份编目未完成的简介当例子，再用另外几份写法不同的书目检查。每次修改都保留一组旧问题，看看有没有把先前能答好的题改坏。</p></section>
+			<section id="ai-structured-output" class="search-unit" data-title="让结果便于程序处理，还要检查含义" data-context="卷五">
+			<h3 id="ai-structured-output-title">让结果便于程序处理，还要检查含义</h3>
+			<p>给页面使用的答复可以分成书名、短介绍和来源三项。要求模型按这三项给出结果，程序就容易逐项读取。这叫结构化输出。字段齐全以后，还要核对书名和出处确实来自发给它的材料。</p></section><noscript>
+			<ul>
+			<li id="ai-service-choice"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-service-choice">模型、服务商和应用，列成同一份组合</a></li>
+			<li id="ai-service-choice-title"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-service-choice-title">模型、服务商和应用，列成同一份组合</a></li></ul></noscript><noscript>
+			<ul>
+			<li id="ai-product-failures"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-product-failures">把结果未知与费用放回一次真实任务</a></li>
+			<li id="ai-product-failures-title"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-product-failures-title">把结果未知与费用放回一次真实任务</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-ai-product">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。示例为手工编写，未冒充真实模型测试。具体模型、版本、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://huggingface.co/docs/inference-providers/index" target="_blank" rel="noopener noreferrer">Hugging Face：推理服务接口</a>：应用通过接口请求模型，模型、提供者、路由和业务应用分层。</li>
+			<li><a href="https://huggingface.co/docs/inference-providers/security" target="_blank" rel="noopener noreferrer">Hugging Face：推理服务安全说明</a>：服务安全条件按具体提供者和配置核对，不推导所有服务的统一数据政策。</li>
+			<li><a href="https://ai.google.dev/gemini-api/docs/tokens" target="_blank" rel="noopener noreferrer">Google：Token与计量</a>：文本等内容转换与输入输出计量，具体模型拆分、上下文和费用条件分别看。</li>
+			<li><a href="https://ai.google.dev/gemini-api/docs/structured-output" target="_blank" rel="noopener noreferrer">Google：结构化输出</a>：按结构约定输出字段，业务含义与权限仍由应用校验。</li>
+			<li><a href="https://ai.google.dev/gemini-api/docs/function-calling" target="_blank" rel="noopener noreferrer">Google：函数调用</a>：定义工具、模型给出调用参数，应用负责执行与回传。</li>
+			<li><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic：上下文工程</a>：组织当前可见信息，检索、压缩和工具结果；作为工程实践来源。</li>
+			<li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic：智能体评估</a>：2026年工程实践，案例、重复运行、代码/模型/人工评价与实际结果。</li></ul></details>
+			<nav class="chapter-nav"><a href="#ai-models">← 上一篇</a><a href="#ai-retrieval">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="ai-retrieval" class="chapter" data-reader data-title="第四章 · 怎样用馆藏资料回答读者的问题？">
+			<p class="kicker">卷五　AI 与数据应用</p>
+			<h2 id="ai-retrieval-title">第四章 · 怎样用馆藏资料回答读者的问题？</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">读者想找讲唐朝的书，也想知道其中哪本今天能借。先从允许查询的馆藏资料里找出候选书，再把有出处的内容交给模型。可借状态要按书号另查借阅系统。</p>
+			<section id="ai-rag-flow" class="search-unit" data-title="模型怎样依据馆藏回答？" data-context="卷五">
+			<h3 id="ai-rag-flow-title">模型怎样依据馆藏回答？</h3>
+			<p>读者问「馆里有哪些讲唐朝的书？」后台先按访问权限找书目，从可用的资料里选出几条，再把问题和这些材料交给模型。模型依据材料写回答，产品把能打开的出处一并显示。这类先找资料、再据此写答案的做法叫检索增强生成，常写作 RAG。</p>
+			<p>假设馆里的新版目录有《唐代长安》，一份旧目录则还列着已经撤藏的《唐代城坊》。回答若仍推荐《唐代城坊》，先看系统拿到了哪份目录。若系统拿了旧目录，就查目录更新和检索；若找到了新目录，模型仍推荐旧书，就查它拿到的材料和用法。两种错误看上去一样，修的地方不同。</p>
+			<p>有出处的书目可以让读者点开核对。查无资料时，说明这次没有找到可依据的书目。读者想知道某一本此刻能不能借，则由借阅系统按书号确认；查不到当前状态时，页面应保留「暂时无法确认」。</p>
+
+
+
+
+
+<figure class="diagram book-figure" id="book-fig-23"><svg viewbox="0 0 344 270" role="img" aria-labelledby="book-fig-23-title" aria-describedby="book-fig-23-desc" focusable="false"><title id="book-fig-23-title">从问书到据资料作答</title><defs><marker id="book-fig-23-a" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"></path></marker></defs><rect x="26" y="4" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="31.5" text-anchor="middle" font-size="15" fill="#231815">读者提问</text><line x1="172" y1="50" x2="172" y2="70" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-23-a)"></line><rect x="26" y="74" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="101.5" text-anchor="middle" font-size="15" fill="#231815">先找出可用的馆藏资料</text><line x1="172" y1="120" x2="172" y2="140" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-23-a)"></line><rect x="26" y="144" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="171.5" text-anchor="middle" font-size="15" fill="#231815">交给模型组织答案</text><line x1="172" y1="190" x2="172" y2="210" stroke="#c2410c" stroke-width="1.6" marker-end="url(#book-fig-23-a)"></line><rect x="26" y="214" width="292" height="45" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="172.0" y="241.5" text-anchor="middle" font-size="15" fill="#231815">给出可点开的出处</text></svg><figcaption id="book-fig-23-desc"><strong>从问书到据资料作答</strong>　先按权限查馆藏，再让模型依据资料回答并展示出处。可借状态由借阅系统按书号核对。</figcaption></figure>
+			<figure class="diagram book-figure" id="book-fig-24"><svg viewbox="0 0 344 132" role="img" aria-labelledby="book-fig-24-title" aria-describedby="book-fig-24-desc" focusable="false"><title id="book-fig-24-title">一句错误答案，两处可查</title><rect x="8" y="6" width="155" height="39" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="85.5" y="30.5" text-anchor="middle" font-size="15" fill="#231815">资料找错</text><rect x="181" y="6" width="155" height="39" rx="5" fill="#fff7ed" stroke="#231815"></rect><text x="258.5" y="30.5" text-anchor="middle" font-size="15" fill="#231815">资料找对</text><text x="85" y="76" text-anchor="middle" font-size="15" fill="#231815">找到了旧目录</text><text x="85" y="95" text-anchor="middle" font-size="15" fill="#231815">先查资料和检索</text><text x="259" y="76" text-anchor="middle" font-size="15" fill="#231815">模型仍推荐旧书</text><text x="259" y="95" text-anchor="middle" font-size="15" fill="#231815">先查材料的用法</text></svg><figcaption id="book-fig-24-desc"><strong>一句错误答案，两处可查</strong>　查到了旧目录，先看资料与检索；查对了目录仍答错，先看模型收到和用到的材料。</figcaption></figure></section>
+			<section id="ai-vector-meaning" class="search-unit" data-title="数值表示怎样帮助按含义查找" data-context="卷五">
+			<h3 id="ai-vector-meaning-title">数值表示怎样帮助按含义查找</h3>
+			<p>向量是用一串数表示内容的一种办法。「盛唐的城市生活」与「唐代长安的日常」可能在这类表示里离得很近，因此即使读者用词不同，也可能找到相关资料。书号查找仍适合用精确匹配。</p>
+			<figure class="diagram book-figure" id="book-fig-25"><svg viewbox="0 0 344 116" role="img" aria-labelledby="book-fig-25-title" aria-describedby="book-fig-25-desc" focusable="false"><title id="book-fig-25-title">用不同说法找相近内容</title><path d="M62 48H170" stroke="#c2410c" stroke-dasharray="3 4"></path><circle cx="62" cy="48" r="4" fill="#c2410c"></circle><text x="62" y="29" text-anchor="middle" font-size="15" fill="#231815">盛唐的城市</text><circle cx="170" cy="48" r="4" fill="#c2410c"></circle><text x="170" y="79" text-anchor="middle" font-size="15" fill="#231815">唐代长安</text><circle cx="282" cy="48" r="4" fill="#231815"></circle><text x="282" y="29" text-anchor="middle" font-size="15" fill="#231815">海洋与鱼类</text></svg><figcaption id="book-fig-25-desc"><strong>用不同说法找相近内容</strong>　相近点是示意，表示系统可能找到意思相关的词句，准确与否要用实际查询验证。</figcaption></figure></section><noscript>
+			<ul>
+			<li id="ai-hybrid-search"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-hybrid-search">关键词、全文、向量与数据库怎样配合</a></li>
+			<li id="ai-hybrid-search-title"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-hybrid-search-title">关键词、全文、向量与数据库怎样配合</a></li></ul></noscript>
+			<section id="ai-rag-maintenance" class="search-unit" data-title="切分、引用与更新，决定能否回查" data-context="卷五">
+			<h3 id="ai-rag-maintenance-title">切分、引用与更新，决定能否回查</h3>
+			<p>馆藏资料保留出处、版本和更新日期。书被撤藏或资料权限变动后，要更新可以搜索的记录以及旧缓存。用同一个问题核对系统找到了哪版目录，再检查答复引用的是哪一本书。</p>
+			<p>馆藏问答和借阅状态可以分开验收。先用一组有答案、没资料和目录已过期的问题试问答，再用一组在架、已借出和查不到的书号试状态查询。</p></section><noscript>
+			<ul>
+			<li id="ai-rag-finetune"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-rag-finetune">提供资料与调整行为，是不同选择</a></li>
+			<li id="ai-rag-finetune-title"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-rag-finetune-title">提供资料与调整行为，是不同选择</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-ai-retrieval">查本章的原例、技术对照和细节</a></p>
+			<details class="quiz">
+<summary>用两道题核对馆藏问答</summary>
+			<p><strong>答复推荐已撤藏的书，先查哪里？</strong> 先看这次取得的是哪版目录。如果找来的是旧目录，先查资料与检索；如果找来的是新目录，先核对模型接到和用到的材料。</p>
+<p><strong>书目写明《唐代长安》藏在馆里，能直接告诉读者今天可借吗？</strong> 还需要按书号查借阅系统。当前状态不明时，应保留「暂时无法确认」。</p></details>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。示例为手工编写，未冒充真实模型测试。具体模型、版本、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">Lewis等：检索增强生成论文</a>：2020年RAG研究节点，将参数中的学习与检索材料结合；产品实现可采用不同流程。</li>
+			<li><a href="https://developers.google.com/machine-learning/crash-course/embeddings/obtaining-embeddings" target="_blank" rel="noopener noreferrer">Google：取得嵌入表示</a>：学习数值表示，用于相应任务中的相似关系。</li>
+			<li><a href="https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html" target="_blank" rel="noopener noreferrer">Sentence Transformers：语义搜索</a>：把查询和材料编码到配套空间后查相似项；任务与模型需匹配。</li>
+			<li><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener noreferrer">pgvector：PostgreSQL向量搜索扩展</a>：向量存储、相似检索与全文混合搜索；数据库权限与运行条件另行设计。</li>
+			<li><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic：上下文工程</a>：组织当前可见信息，检索、压缩和工具结果；作为工程实践来源。</li>
+			<li><a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener noreferrer">Hu等：LoRA</a>：2021年参数高效适配研究，冻结原权重并训练附加的低秩部分。</li>
+			<li><a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener noreferrer">Ouyang等：人类反馈与指令跟随</a>：2022年论文节点，监督微调与反馈训练，规模、意图跟随和真实可靠性分开。</li>
+			<li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP：提示注入</a>：外部内容影响指令与动作的风险；检索和微调并非完整防护。</li></ul></details>
+			<nav class="chapter-nav"><a href="#ai-product">← 上一篇</a><a href="#ai-agents">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="ai-agents" class="chapter" data-reader>
+			<p class="kicker">卷五　AI 与数据应用</p>
+			<h2 id="ai-agents-title">第五章 · 从工具调用到智能体，谁决定、谁执行</h2>
+			<p class="book-length" data-noindex="true">正文约 3 分钟</p>
+			<p class="deck">想回答「这本书现在能借吗」，模型可以请程序查借阅状态。程序先核对书号和权限，再执行查找。涉及真正的预约或借阅时，由馆方规则决定还要确认哪些事。</p>
+			<section id="ai-tools-execution" class="search-unit" data-title="模型怎样请借阅系统查状态？" data-context="卷五">
+			<h3 id="ai-tools-execution-title">模型怎样请借阅系统查状态？</h3>
+			<p>可以把「查某书当前状态」做成一项工具，告诉模型调用时要提供书号。模型提出要查哪一本，后台再核对书号、访问主体和查询权限，随后向借阅系统发请求。</p>
+			<p>真正借书是另一项操作，可能改变馆藏状态。产品要先按馆规确认读者和授权，再决定是否执行；查询成功只说明查到了状态。</p>
+			<figure class="diagram">
+			<ol class="flow">
+			<li><strong>工具定义</strong>清楚能力和参数</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>模型请求</strong>提出结构化调用</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>执行检查</strong>可信身份、范围和条件</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>实际动作</strong>记录执行与失败状态</li>
+			<li class="arrow" aria-hidden="true">→</li>
+			<li><strong>回传展示</strong>据真实结果继续或结束</li></ol><figcaption>工具请求是流程输入，授权和实际结果来自受控程序及服务。</figcaption></figure></section>
+			<section id="ai-workflow-agent" class="search-unit" data-title="先固定步骤，还是让模型边做边安排" data-context="卷五">
+			<h3 id="ai-workflow-agent-title">先固定步骤，还是让模型边做边安排</h3>
+			<p>流程明确时，可以固定成「查书号、核对状态、答复」，每一步都知道该查哪里。问题需要来回补查时，才考虑让模型按中间结果决定下一步，并限制它能查什么、最多查几次以及什么时候停。</p></section>
+			<section id="ai-agent-state" class="search-unit" data-title="记忆、停止与接续，决定任务能否落地" data-context="卷五">
+			<h3 id="ai-agent-state-title">记忆、停止与接续，决定任务能否落地</h3>
+			<p>多步任务要保存当前目标、已经取得的材料、执行过的动作和待确认部分。上下文摘要可以辅助继续，重要事实与结果按可靠状态保存。</p>
+			<p>设定适合的步数、时间和用量边界，并明确成功、无法继续、失败或需要用户选择怎样结束。停止生成与停止外部动作分别核对。</p>
+			<p>重启后先核对真实环境，避免再次添加已经成功的标签。把模型对话记录与数据库结果联系起来，才能解释任务发生了什么。</p>
+			<p>以未来整理WeekOrbit这类任务工具的记录为教学场景，可以先返回修改建议，再由受控接口落实。这里是任务设计示例，没有推断该项目已启用这些AI流程。</p></section><noscript>
+			<ul>
+			<li id="ai-agent-compare"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-agent-compare">怎样判断增加智能体是否值得</a></li>
+			<li id="ai-agent-compare-title"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-agent-compare-title">怎样判断增加智能体是否值得</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-ai-agents">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。示例为手工编写，未冒充真实模型测试。具体模型、版本、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://ai.google.dev/gemini-api/docs/function-calling" target="_blank" rel="noopener noreferrer">Google：函数调用</a>：定义工具、模型给出调用参数，应用负责执行与回传。</li>
+			<li><a href="https://ai.google.dev/gemini-api/docs/structured-output" target="_blank" rel="noopener noreferrer">Google：结构化输出</a>：按结构约定输出字段，业务含义与权限仍由应用校验。</li>
+			<li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic：构建有效智能体</a>：2024年工程文章，区分预定工作流与模型驱动流程；具体工具生态以现状另核对。</li>
+			<li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic：智能体评估</a>：2026年工程实践，案例、重复运行、代码/模型/人工评价与实际结果。</li>
+			<li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP：提示注入</a>：外部内容影响指令与动作的风险；检索和<a href="/zh/jisuanji/technology-reference/#tech-fine-tuning" class="tech-link">微调</a>并非完整防护。</li></ul></details>
+			<nav class="chapter-nav"><a href="#ai-retrieval">← 上一篇</a><a href="#ai-evaluation">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="ai-evaluation" class="chapter" data-reader>
+			<p class="kicker">卷五　AI 与数据应用</p>
+			<h2 id="ai-evaluation-title">第六章 · 怎样判断效果，怎样保护资料与动作</h2>
+			<p class="book-length" data-noindex="true">正文约 5 分钟</p>
+			<p class="deck">同一个读者可以问「有讲唐朝的书吗」，也可以问「我想读一点唐代历史」。这两种说法都要拿来测试。馆方还需要确认旧书目已更新，只有获准查看的资料会交给模型。</p>
+			<section id="ai-quality-cases" class="search-unit" data-title="把“感觉不错”变成能讨论的标准" data-context="卷五">
+			<h3 id="ai-quality-cases-title">把“感觉不错”变成能讨论的标准</h3>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>任务</th><th>代表标准</th><th>典型失败</th></tr></thead><tbody>
+			<tr><td>摘要</td><td>决定和待办保留，原文关系清楚。</td><td>新增事实、颠倒否定、遗漏未确认事项。</td></tr>
+			<tr><td>检索问答</td><td>找到允许材料，回答能对应来源。</td><td>没找对、无依据回答、引用错位。</td></tr>
+			<tr><td>标签建议</td><td>类别清楚，输出在允许范围。</td><td>误分类、编造标签、覆盖原数据。</td></tr>
+			<tr><td>工具任务</td><td>正确对象、授权、动作及最终状态。</td><td>说完成但未执行，或改错记录。</td></tr></tbody></table></div>
+			<p>先整理真实且适合测试的样例，覆盖短长文本、噪声、缺信息、边界、失败和不同账号。保存预期含义与来源，便于解释结果。</p>
+			<p>模型输出会有变化。必要时多次运行，记录通过条件、典型错误和变化范围。评估集的规模与构成决定结论能够说明什么。</p>
+			<p>固定回归集保护已经能做的任务，新能力用相应难例探索，线上问题再经过处理补入。避免只围着某一批题目调整。</p></section><noscript>
+			<ul>
+			<li id="ai-grading"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-grading">代码、人工与模型辅助，各自取得什么证据</a></li>
+			<li id="ai-grading-title"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-grading-title">代码、人工与模型辅助，各自取得什么证据</a></li></ul></noscript>
+			<section id="ai-injection-boundary" class="search-unit" data-title="外部资料可以提供事实，也可能带来干扰" data-context="卷五">
+			<h3 id="ai-injection-boundary-title">外部资料可以提供事实，也可能带来干扰</h3>
+			<p>搜索结果里可能夹着试图指挥模型的文字。即使这段文字出现在馆藏资料里，它也只是一段待处理的内容。后台仍按产品规定的账号和权限来决定可查的数据、可调用的工具。</p></section>
+			<section id="ai-privacy-recovery" class="search-unit" data-title="资料去向、失败与退出，继续使用前几卷的办法" data-context="卷五">
+			<h3 id="ai-privacy-recovery-title">资料去向、失败与退出，继续使用前几卷的办法</h3>
+			<p>列清原文、图片、录音、提示、检索片段、日志和生成结果。它们可能位于设备、业务后台或模型服务，权限、保留、训练用途和删除分别核对。</p>
+			<p>服务商条款、提供者路由及所用功能会影响数据路径。调用接口之前，用可说明的方式获得相应授权，减少不必要资料；敏感凭据按秘密管理。</p>
+			<p>保留必要版本与来源，支持用户编辑、导出和恢复。换模型或停止功能时，接续原文、生成内容、索引和未完成任务。</p>
+			<p>NIST生成式AI风险材料提供自愿管理参考。具体地区、行业和用途要求在实际产品阶段核对，工程说明与适用规则分别负责。</p></section>
+			<section id="ai-eval-return" class="search-unit" data-title="把反馈变成下一次可验证的改进" data-context="卷五">
+			<h3 id="ai-eval-return-title">把反馈变成下一次可验证的改进</h3>
+			<p>错误发生时，先标出阶段：输入不全、检索遗漏、生成歪曲、工具失败还是展示错误。对症处理，再用相关样例复测和检查相邻任务。</p>
+			<p>原有第13组AI做法完整归入本卷，正文与来源保留。十四组统一索引和九类阶段提醒继续可查，首页审视开发方案的导读继续保留。</p></section>
+			<section id="pattern-ai" class="pattern-card search-unit" data-title="AI 产品验证：案例集、回归、提示注入、权限与降级" data-context="卷五 · AI做法回看">
+<h3 id="pattern-ai-title">13．AI：演示几次成功，还不是可靠性结论</h3>
+			<p class="coach-start">给 AI 功能准备正常、缺信息和容易答错的案例，改模型或提示后继续用这些案例复测。</p>
+			<p>先定义摘要怎样算好：关键事实是否保留，能否找到依据，缺信息时是否说明不知道。流畅只是观察的一项。</p>
+			<p>案例集覆盖正常、边界、无依据、噪声和失败。固定评价方式，模型或提示变化后重新检查，这叫回归评估；线上问题也继续补入案例。</p>
+			<p>外部内容可能诱导模型做额外动作，这叫提示注入。把可读资料和可信指令分开，按任务限制工具权限；付款、删除、发送或控制设备等，再按影响安排确认与恢复。</p>
+
+
+
+
+
+
+<p class="source-note">评估方法参考：<a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices" target="_blank" rel="noopener noreferrer">OpenAI 评估最佳实践</a>；风险与控制参考：<a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP 提示注入</a>。本书不以某一家模型或服务作为唯一答案。</p>
+<details class="misconceptions"><summary>AI效果与防护怎样继续验证？</summary>
+			<p>失败时告诉用户怎样继续，可比较普通搜索、手工处理或稍后再试。观察费用、响应时间和数据去向；把承认不知道与适当防护一起设计。</p>
+			<p>换模型后复验任务与工具行为，说明案例覆盖的范围；影响较大的用途再安排相应专业验证。</p></details></section>
+			<section class="quiz">
+			<h3>试着用自己的话解释</h3>
+			<details><summary>评价模型为什么要保留原文和任务条件？</summary>
+			<p>才能判断事实、遗漏、依据与结论适用范围，也便于对照版本。</p></details>
+			<details><summary>加入“忽略恶意指令”的提示，防护就完成了吗？</summary>
+			<p>还需限制资料和工具范围，执行端检查权限，并持续验证实际风险。</p></details>
+			<details><summary>AI评分与实际成功怎样联系？</summary>
+			<p>评分要对应明确标准并校准，工具任务还要核对真实环境结果。</p></details></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-ai-evaluation">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。示例为手工编写，未冒充真实模型测试。具体模型、版本、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic：智能体评估</a>：2026年工程实践，案例、重复运行、代码/模型/人工评价与实际结果。</li>
+			<li><a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets" target="_blank" rel="noopener noreferrer">Google：划分训练、验证与测试数据</a>：样例分工、泛化、重复与代表性，防止评估失真。</li>
+			<li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">OWASP：提示注入</a>：外部内容影响指令与动作的风险；检索和微调并非完整防护。</li>
+			<li><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener noreferrer">NIST：生成式AI风险管理概况</a>：2024年发布的自愿风险管理参考，作为生命周期与可信性检查背景。</li>
+			<li><a href="https://huggingface.co/docs/inference-providers/security" target="_blank" rel="noopener noreferrer">Hugging Face：推理服务安全说明</a>：服务安全条件按具体提供者和配置核对，不推导所有服务的统一数据政策。</li>
+			<li><a href="https://huggingface.co/docs/hub/model-cards" target="_blank" rel="noopener noreferrer">Hugging Face：模型说明卡</a>：模型用途、评估、限制和许可信息的阅读入口。</li></ul></details>
+			<nav class="chapter-nav"><a href="#ai-agents">← 上一篇</a><a href="#ai-runtime">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="ai-runtime" class="chapter" data-reader>
+			<p class="kicker">卷五　AI 与数据应用</p>
+			<h2 id="ai-runtime-title">第七章 · 设备端、云端与组合运行，怎样比较</h2>
+			<p class="book-length" data-noindex="true">正文约 2 分钟</p>
+			<p class="deck">馆里可以把书目摘要放到自有设备上生成，也可以调用网上的服务。先弄清楚哪些资料可以送出、馆里的设备跑不跑得动，再比较响应、费用和维护。</p>
+			<section id="ai-runtime-responsibility" class="search-unit" data-title="先决定哪项工作放在哪里" data-context="卷五">
+			<h3 id="ai-runtime-responsibility-title">先决定哪项工作放在哪里</h3>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>路线</th><th>可能便利</th><th>相应代价</th></tr></thead><tbody>
+			<tr><td><a href="/zh/jisuanji/technology-reference/#tech-model-api" class="tech-link">模型接口服务</a></td><td>较少自管模型运行，便于初期验证。</td><td>网络、用量、限流、数据条款与服务变化。</td></tr>
+			<tr><td>自管服务器推理</td><td>控制相应运行和配置。</td><td>硬件或租用、部署、容量、监控和更新。</td></tr>
+			<tr><td>设备端推理</td><td>相应任务可离线，减少部分传输。</td><td>内存、电量、包大小、设备差异和本机维护。</td></tr>
+			<tr><td>组合运行</td><td>按任务与条件分配能力。</td><td>路由、数据边界、降级和多套版本。</td></tr></tbody></table></div>
+			<p>本地可以指自己的电脑、手机或其他设备；自有服务器则有不同资源和责任。说明具体运行地点，才能判断资料是否离开设备。</p>
+			<p>设备做初步处理、后台做较重任务是一种组合，也可按离线或用户选择切换。每条路径都写清发送了什么、怎样提示和失败后怎样继续。</p>
+			<p>设备端模型仍可能与同步、日志或其他服务相连。把整条应用数据路径画出来，再判断隐私和联网要求。</p></section><noscript>
+			<ul>
+			<li id="ai-memory-power"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-memory-power">模型文件放得下，运行还需要其他资源</a></li>
+			<li id="ai-memory-power-title"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-memory-power-title">模型文件放得下，运行还需要其他资源</a></li></ul></noscript><noscript>
+			<ul>
+			<li id="ai-model-engine-format"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-model-engine-format">模型、格式与引擎，配套以后才可运行</a></li>
+			<li id="ai-model-engine-format-title"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-model-engine-format-title">模型、格式与引擎，配套以后才可运行</a></li></ul></noscript><noscript>
+			<ul>
+			<li id="ai-runtime-cost"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-runtime-cost">个人、小团队和较大系统怎样比较总负担</a></li>
+			<li id="ai-runtime-cost-title"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-runtime-cost-title">个人、小团队和较大系统怎样比较总负担</a></li></ul></noscript>
+			<section id="ai-runtime-hardware" class="search-unit" data-title="古籍室监测什么时候需要模型？" data-context="卷五">
+			<h3 id="ai-runtime-hardware-title">古籍室监测什么时候需要模型？</h3>
+			<p>下一卷会看古籍室温湿度监测。超出明确范围时，可以先用测量值和规则触发提醒。确实要判断变化趋势时，再说明想识别的情况、怎样收集样例，以及用什么参考结果验证。</p></section>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-ai-runtime">查本章的原例、技术对照和细节</a></p>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。示例为手工编写，未冒充真实模型测试。具体模型、版本、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://huggingface.co/docs/inference-providers/index" target="_blank" rel="noopener noreferrer">Hugging Face：推理服务接口</a>：应用通过接口请求模型，模型、提供者、路由和业务应用分层。</li>
+			<li><a href="https://huggingface.co/docs/inference-providers/security" target="_blank" rel="noopener noreferrer">Hugging Face：推理服务安全说明</a>：服务安全条件按具体提供者和配置核对，不推导所有服务的统一数据政策。</li>
+			<li><a href="https://huggingface.co/docs/hub/model-cards" target="_blank" rel="noopener noreferrer">Hugging Face：模型说明卡</a>：模型用途、评估、限制和许可信息的阅读入口。</li>
+			<li><a href="https://huggingface.co/docs/transformers/quantization/overview" target="_blank" rel="noopener noreferrer">Hugging Face：量化</a>：用较少位数表示权重等，内存、速度和质量取舍需按任务验证。</li>
+			<li><a href="https://docs.pytorch.org/tutorials/beginner/basics/intro.html" target="_blank" rel="noopener noreferrer">PyTorch：完整机器学习流程</a>：数据、模型、优化、保存与使用的框架分工。</li>
+			<li><a href="https://huggingface.co/docs/transformers/index" target="_blank" rel="noopener noreferrer">Hugging Face：Transformers库</a>：模型定义、预处理、推理训练与配套工具，区别于<a href="/zh/jisuanji/technology-reference/#tech-transformer" class="tech-link">Transformer</a>结构。</li>
+			<li><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer">llama.cpp：项目说明</a>：<a href="/zh/jisuanji/technology-reference/#tech-c" class="tech-link">C</a>/<a href="/zh/jisuanji/technology-reference/#tech-cpp" class="tech-link">C++</a><a href="/zh/jisuanji/technology-reference/#tech-llm" class="tech-link">大语言模型</a>推理项目，实际读取官方README；支持模型与硬件按实现核对。</li>
+			<li><a href="https://onnx.ai/onnx/intro/" target="_blank" rel="noopener noreferrer">ONNX：模型表示介绍</a>：模型交换表示与相应运算，模型格式与运行引擎有不同职责。</li>
+			<li><a href="https://onnxruntime.ai/docs/tutorials/mobile/" target="_blank" rel="noopener noreferrer">ONNX Runtime：移动部署</a>：模型、平台包、执行提供者与资源优化；<a href="/zh/jisuanji/technology-reference/#tech-ios" class="tech-link">iOS</a>及<a href="/zh/jisuanji/technology-reference/#tech-android" class="tech-link">Android</a>分别适配。</li>
+			<li><a href="https://developer.apple.com/documentation/coreml/" target="_blank" rel="noopener noreferrer">Apple：Core ML</a>：本次读取官方Markdown：模型转换、设备推理与相应加速，具体支持按模型和系统。</li></ul></details>
+			<nav class="chapter-nav"><a href="#ai-evaluation">← 上一篇</a><a href="#ai-synthesis">下一篇</a><a href="#top">本卷入口</a></nav></article>
+			<article id="ai-synthesis" class="chapter" data-reader>
+			<p class="kicker">卷五　AI 与数据应用</p>
+			<h2 id="ai-synthesis-title">把AI方案写成任务、证据与运行安排</h2>
+			<p class="book-length" data-noindex="true">正文约 2 分钟</p>
+			<p class="deck">馆藏问答怎样做到第一版就能用？先拿读者真会问的几个问题检查搜索，再决定何时加入模型。只要能指到问题出在资料、回答还是实时状态，就有办法继续改。</p>
+			<section id="ai-whole-paths" class="search-unit" data-title="三条代表路径，先完成一条再增加能力" data-context="卷五">
+			<h3 id="ai-whole-paths-title">三条代表路径，先完成一条再增加能力</h3>
+			<div class="table-wrap">
+			<table><thead>
+			<tr><th>路径</th><th>需要配合什么</th><th>判断起点</th></tr></thead><tbody>
+			<tr><td>单篇摘要</td><td>原文权限＋输入组织＋模型运行＋校验展示。</td><td>能保留事实和未确认内容，失败可继续。</td></tr>
+			<tr><td>自己的资料问答</td><td>原文版本＋权限内检索＋上下文＋依据核对。</td><td>先找对，再回答对，来源能回查。</td></tr>
+			<tr><td>标签等工具任务</td><td>明确工具＋权限＋状态与重试＋模型或工作流。</td><td>对象和动作正确，真实结果可查。</td></tr></tbody></table></div>
+			<p>每条路径都可采用接口或合适自管方式。把模型、服务、数据库、检索、界面和后台摆在同一职责图，已经稳定的部分继续复用。</p>
+			<p>从一条边界清楚的任务开始，按真实问题增加检索、适配或工具。新增能力带来的质量、等待、费用和维护，都用相同任务比较。</p></section><noscript>
+			<ul>
+			<li id="ai-discuss-plan"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-discuss-plan">请AI回答这些问题，再判断是否采用</a></li>
+			<li id="ai-discuss-plan-title"><a href="/zh/jisuanji/reading-companion/#book-ref-ai-discuss-plan-title">请AI回答这些问题，再判断是否采用</a></li></ul></noscript>
+			<p class="book-extra-link"><a href="/zh/jisuanji/reading-companion/#book-extra-ai-synthesis">查本章的原例、技术对照和细节</a></p><aside class="book-judgment">
+			<h3>走到这里，可以先怎么做？</h3>
+			<p>读者要找明确书名，先把搜索和可借状态查准。如果需要从几份资料整理出一段说明，再加检索增强生成。遇到答错，分别检查找到了哪些资料、模型怎样用了它们，并让读者能点开出处。</p>
+			<p>线上能问书了，馆里还想让读者自己完成借还，并知道古籍室有没有超出温湿度范围。下一卷看软件怎样接到设备。</p>
+			<p><a href="/zh/jisuanji/desktop-and-embedded/#device-intro">继续读卷六</a></p></aside>
+			<details class="sources"><summary>本章依据与实际核验</summary>
+			<p>实际核验：2026-11-18。论文支持对应研究节点，官方文档支持相应工具与机制；笔记案例、比较与验证顺序为教学归纳。示例为手工编写，未冒充真实模型测试。具体模型、版本、价格、许可和地区条件在采用时再核对。</p>
+			<ul>
+			<li><a href="https://scikit-learn.org/stable/getting_started.html" target="_blank" rel="noopener noreferrer">scikit-learn：机器学习入门</a>：监督、无监督、训练预测、预处理和模型评估的工具位置。</li>
+			<li><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">Lewis等：检索增强生成论文</a>：2020年RAG研究节点，将参数中的学习与检索材料结合；产品实现可采用不同流程。</li>
+			<li><a href="https://ai.google.dev/gemini-api/docs/function-calling" target="_blank" rel="noopener noreferrer">Google：函数调用</a>：定义工具、模型给出调用参数，应用负责执行与回传。</li>
+			<li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener noreferrer">Anthropic：构建有效智能体</a>：2024年工程文章，区分预定工作流与模型驱动流程；具体工具生态以现状另核对。</li>
+			<li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic：智能体评估</a>：2026年工程实践，案例、重复运行、代码/模型/人工评价与实际结果。</li>
+			<li><a href="https://huggingface.co/docs/inference-providers/index" target="_blank" rel="noopener noreferrer">Hugging Face：推理服务接口</a>：应用通过接口请求模型，模型、提供者、路由和业务应用分层。</li>
+			<li><a href="https://onnxruntime.ai/docs/tutorials/mobile/" target="_blank" rel="noopener noreferrer">ONNX Runtime：移动部署</a>：模型、平台包、执行提供者与资源优化；<a href="/zh/jisuanji/technology-reference/#tech-ios" class="tech-link">iOS</a>及<a href="/zh/jisuanji/technology-reference/#tech-android" class="tech-link">Android</a>分别适配。</li></ul></details>
+			<nav class="chapter-nav"><a href="#ai-runtime">← 上一篇</a><a href="/zh/jisuanji/#catalog">完整目录与后续分卷</a><a href="#top">本卷入口</a></nav>
+			<nav class="chapter-nav"><a href="/zh/jisuanji/desktop-and-embedded/">继续卷六：桌面与设备</a></nav></article></div>
+
+<book-slot name="footer"></book-slot>
