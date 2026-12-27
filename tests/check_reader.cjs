@@ -234,6 +234,8 @@ async function main() {
     details.pass=false;
     details.error=error.message;
     evidence.errors.push(name);
+    console.error('Failed:', name, error.stack || error.message);
+    console.error('Reader state:', JSON.stringify({details, log}));
    } finally {
     results.push(details);
     await page.close();
